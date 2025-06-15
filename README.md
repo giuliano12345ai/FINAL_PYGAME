@@ -7,7 +7,7 @@ Desarrollar un juego de preguntas y respuestas, primero en consola y luego en en
 Deberán pensar en la temática del juego y la estructura del mismo (serpientes y escaleras, programa de tv de preguntas y respuestas, juego de la oca, preguntados, pasapalabra, etc)
 Presentar un pequeño boceto de la idea del juego (jugabilidad en consola: cómo se juega) y luego cómo se vería con una interfaz gráfica (que se implementará en pygame). De esta manera se definirá el alcance del juego.
 📚 Sprints de desarrollo
-🔹 Sprint 1 – Versión básica en consola
+🔹 Sprint 1 – Versión básica en consola . 
 Desarrollar el núcleo del juego en consola. El juego debe:
 Contener al menos 7 preguntas en total, organizadas en una lista de diccionarios.
 Cada pregunta tendrá una categoría (las categorías tienen que tener relación con la temática que eligieron del juego, por ejemplo superhéroes) y dificultad (otorga más o menos puntaje).
