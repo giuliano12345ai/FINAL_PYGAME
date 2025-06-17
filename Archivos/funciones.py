@@ -7,7 +7,6 @@ import sys
 def abrir_menu():
     
     
-    
     print("1 - Comenzar Juego")
     print("2 - Guia")
     print("3 - Ajustes")
