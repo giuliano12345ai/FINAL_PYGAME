@@ -34,26 +34,12 @@ def abrir_menu():
                 print("elegi una opcion valida ... : ")    
 
 
-    
-
-
-    
 def extraer_frases_populares():
     
     for i in range(len(preguntas_frases_populares)):
-        pregunta = preguntas_frases_populares[i]
+        print(i)
 
-        # Lista de claves conocidas
-        claves = ["enunciado", "opciones"]
-
-        for j in range(len(claves)):
-            clave = claves[j]
-            valor = pregunta[clave]
-            print(clave)
-
-        print()  # Línea en blanco entre preguntas
-        
-    
+     
     
     
 def elegir_tematica():
