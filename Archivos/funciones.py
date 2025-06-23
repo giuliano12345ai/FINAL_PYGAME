@@ -1,9 +1,16 @@
 # aca vamos a programar las funciones basicas.
 from datos import *
-from funciones_minimas import *
+
 import sys
 
 
+def comenzar_juego():
+    print("JUEGO COMNEZADO !!! ")
+    print("Elegi la tematica... ")
+        
+    elegir_tematica()
+    elegir_dificultad()
+    extraer_frases_populares()
 
 def abrir_menu():
     
@@ -43,51 +50,55 @@ def extraer_frases_populares():
     
     
 def elegir_tematica():
-    
-    print("Deportes, Cultura General o Frases Populares")
-    
-    tematica = input("Elegi: ")
-    
-    match tematica:
-        case "Deportes":
-            print("en procesoo...")
-            
-        case "Cultura General":
-            print("en proceso... ")
-        
-        case "Frases Populares":
-            print(f"Tematica elegida: {tematica}")    
-            
-        case _:
-            print("Elegi una opcion valida")   
-            
-    return tematica    
+    tematica_valida = False
+
+    while tematica_valida == False:
+        print("Deportes, Cultura General o Frases Populares")
+        tematica = input("Elegí una temática: ")
+
+        if tematica == "Deportes":
+            print("Temática elegida: Deportes")
+            tematica_valida = True
+
+        elif tematica == "Cultura General":
+            print("Temática elegida: Cultura General")
+            tematica_valida = True
+
+        elif tematica == "Frases Populares":
+            print("Temática elegida: Frases Populares")
+            tematica_valida = True
+
+        else:
+            print("⚠ Opción no válida. Intentá de nuevo.")
+            print("")
+
+    return tematica
+
     
     
     
     
 def elegir_dificultad():
+    dificultad_valida = False
+    while dificultad_valida == False:
+        dificultad = input("elegi la dificultad (Facil / Pro / Experto): ")
     
-    dificultad = input("elegi la dificultad (Facil / Pro / Experto): ")
-    
-    match dificultad:
+        if dificultad == "Facil":
+            print("Tematica elegida: Facil")
+            dificultad_valida = True
+
+        elif dificultad == "Pro":
+            print("Tematica elegida:" "Pro")
+            dificultad_valida = True
+
         
-        case "Facil":
-            print(f"dificultad elegida: {dificultad}")
-            print("")
-            print("Multiple choise, 4 opciones.. +1 pista por ronda")
-            
-            
-        case "Pro":
-            print(f"dificultad elegida: {dificultad}")
-            print("")
-            print("Multiple choise, 4 opciones.. Sin pistas")
+        elif dificultad == "Experto":
+            print("Tematica elegida:" "Experto")
+            dificultad_valida = True
         
-        case "Experto":
-            print(f"dificultad elegida: {dificultad}")
+        else:
+            print("⚠ Opción no válida. Intentá de nuevo.")
             print("")
-            print("Completa la palabra")    
-            
     return dificultad
     
     

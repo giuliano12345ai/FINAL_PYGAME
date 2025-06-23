@@ -1,3 +1,3 @@
-from funciones_minimas import *
+from funciones import *
 
 abrir_menu()
