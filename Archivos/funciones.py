@@ -138,7 +138,7 @@ def iniciar_juego_facil():
         else:
             print(Fore.RED + f"Incorrecto !! La correcta era: ({respuesta_correcta}) {i['respuesta_correcta']}" + Style.RESET_ALL)
         
-        print(Fore.LIGHTWHITE_EX + "\nLOADING" + Style.RESET_ALL)  
+        print(Fore.LIGHTMAGENTA_EX + "\nLOADING" + Style.RESET_ALL)  
         time.sleep(1.5)
             
     limpiar_pantalla()
