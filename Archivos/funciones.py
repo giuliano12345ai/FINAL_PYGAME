@@ -1,192 +1,151 @@
-# aca vamos a programar las funciones basicas.
-from datos import *
-from funciones_minimas import *
-import sys
+from datos import preguntas_frases_populares
 import os
-from colorama import *
+import sys
 import time
+from colorama import Fore, Style
+from funciones_minimas import *
 
-def limpiar_pantalla():
-      os.system('cls')
+respuestas = ("a", "b", "c", "d")
+respuestas_correctas = 0
 
 def abrir_menu():
-    
     while True:
         
         print("1 - Comenzar Juego")
         print("2 - Guia")
         print("3 - Ajustes")
         print("4 - Salir")
-        
-        respuesta = input("Elegi una opcion ... : ")
-        
-        
+        respuesta = input("Elegi una opcion: ")
+
         match respuesta:
             case "1":
                 comenzar_juego()
-                print("")
             case "2":
                 abrir_guia()
-                print("")
             case "3":
                 abrir_ajustes()
-                print("")
             case "4":
+                print("Nos vemoss!! ")
                 break
-                        
             case _:
-                print("elegi una opcion valida ... : ")    
-
-respuestas = ("a","b","c","d")
-respuestas_correctas = 0
-
-def crear_loading():
-    
-    load = "LOADING"
-
-    for j in range(3):
-        for i in range(3):
-            
-        
-            load += (".")
-            print(load)
-            time.sleep(0.08)
-            limpiar_pantalla()
-
-        for i in range(3):
-        
-            
-            load = load[:-1]
-            print(load)
-            time.sleep(0.2)
-            limpiar_pantalla()
-            
-    Style.RESET_ALL
+                print("Elegi una opcion valida")
 
 
 def comenzar_juego():
     
-    print("JUEGO COMNEZADO !!! ")
-    print("Elegi la tematica... ")
+    limpiar_pantalla()
+    print("--- JUEGO COMENZADO ---")
     
-    elegir_tematica()
-    elegir_dificultad()
-
+    tematica = elegir_tematica()
+    dificultad = elegir_dificultad()
     
     crear_loading()
     
     limpiar_pantalla()
-    
-    
-def extraer_frases_populares():
-    
-    for i in range(len(preguntas_frases_populares)):
-        print(preguntas_frases_populares[i]["enunciado"])
-        for j in range(4):
-            
-            if preguntas_frases_populares[i]["opciones"][j] == preguntas_frases_populares[i]["respuesta_correcta"]:
-                respuesta_correcta = respuestas[j]
-        
-                
-            print(f"({respuestas[j]}) {preguntas_frases_populares[i]["opciones"][j]}")
-    return respuesta_correcta
-        
-    
+
+    if tematica == "Frases Populares" and dificultad == "Facil":
+        iniciar_juego_facil()
+
+
 def elegir_tematica():
-    
-    print("Deportes, Cultura General o Frases Populares")
-    
-    tematica = input("Elegi: ")
-    
-    match tematica:
-        case "Deportes":
-            print("en procesoo...")
-            
-        case "Cultura General":
-            print("en proceso... ")
-        
-        case "Frases Populares":
-            print(f"Tematica elegida: {tematica}")    
-            
-        case _:
-            print("Elegi una opcion valida")   
-            
-    return tematica    
-    
-    
-def elegir_dificultad():
-    
-    dificultad = input("elegi la dificultad (Facil / Pro / Experto): ")
-    
-    match dificultad:
-        
-        case "Facil":
-            print(f"dificultad elegida: {dificultad}")
-            print("")
-            print("Multiple choise, 4 opciones.. +1 pista por ronda")
-            print()
-            iniciar_juego_facil()
-                     
-        case "Pro":
-            print(f"dificultad elegida: {dificultad}")
-            print("")
-            print("Multiple choise, 4 opciones.. Sin pistas")
-        
-        case "Experto":
-            print(f"dificultad elegida: {dificultad}")
-            print("")
-            print("Completa la palabra")    
-            
-    return dificultad
-    
-    
-def abrir_guia():
-    print("Guia Abierta")
-        
-def abrir_ajustes():
-    print("Ajustes Abiertos")
-        
-
-def iniciar_juego_facil():
-
-    limpiar_pantalla()
-    extraer_frases_populares()
-    
-    respuesta_correcta = extraer_frases_populares()
+    print("Tematicas Disponibles : Deportes, Cultura General o Frases Populares")
     
     while True:
-        respuesta = input("respuesta: ")
+        tematica = input("Elegi la tematica: ")
+        
+        match tematica:
+            
+            case "Frases Populares":
+                print(f"Temática elegida: {tematica}")
+                return tematica 
+            
+            case "Cultura General":
+                print(f"Temática elegida: {tematica}")
+                return tematica 
+            
+            case "Deportes":
+                print(f"Temática elegida: {tematica}")
+                return tematica 
+            
+            case _:
+                print("Elegi una opcion valida! ")
+            
+                
+      
+        
+def elegir_dificultad():
+    print("Dificultades disponibles: Facil / Pro / Experto")
     
+    while True:
+        dificultad = input("Elegí la dificultad: ")
+        match dificultad:
+            case "Facil":
+                print("Modo Fácil: Multiple choice con pistas")
+                return dificultad
+            case "Pro":
+                print("Modo Pro: Multiple choice sin pistas")
+                return dificultad
+            case "Experto":
+                print("Modo Experto: Completá la palabra")
+                return dificultad
+            case _:
+                print(Fore.RED + "Elegi una dificultad valida ! " + Style.RESET_ALL)
+
+
+def abrir_guia():
+    limpiar_pantalla()
+    
+    print("--- GUIA ---")
+    print(" ACA HAY QUE PONER UN TEXTO CON LA GUIA ")
+    input("\n ENTER para volver al menu...")
+    
+    limpiar_pantalla()
+
+
+def abrir_ajustes():
+    limpiar_pantalla()
+    
+    print("--- AJUSTES ---")
+    print(" EN DESARROLLO ")
+    input("\n ENTER para volver al menu...")
+    
+    limpiar_pantalla()
+
+
+def iniciar_juego_facil():
+    
+    respuestas_correctas = 0  
+
+    for i in preguntas_frases_populares:
+        
+        limpiar_pantalla()
+        respuesta_correcta = ""
+
+        print("Pregunta:")
+        print(Fore.BLUE + i["enunciado"] + Style.RESET_ALL)
         print()
+
+        for j in range(4):
+            print(f"({respuestas[j]}) {i['opciones'][j]}")
+            
+            if i["opciones"][j] == i["respuesta_correcta"]:
+                respuesta_correcta = respuestas[j]
+
+        respuesta = validar_respuesta()
         
         if respuesta == respuesta_correcta:
-            
-            print(Fore.BLUE , f"respuesta correcta: {respuesta_correcta}" , Style.RESET_ALL)
-            respuestas_correctas += 1
-            
-            time.sleep(2)
-            limpiar_pantalla()
-            
-            break
-    
-        elif respuesta not in respuestas:
-            print(Fore.RED , "elige una opcion valida!! " , Style.RESET_ALL)
-        
-    
-        
+            print(Fore.GREEN + "Correcto !!" + Style.RESET_ALL) 
         else:
-            print(Fore.GREEN , "pasamos a la siguiente..." , Style.RESET_ALL)
-            time.sleep(2)
-            limpiar_pantalla()
-            break    
-    
-
-print(f"le atinaste: {respuestas_correctas} veces !! ")
-    
-
-
-
-
-    
-                    
+            print(Fore.RED + f"Incorrecto !! La correcta era: ({respuesta_correcta}) {i['respuesta_correcta']}" + Style.RESET_ALL)
         
+        print(Fore.LIGHTWHITE_EX + "\nLOADING" + Style.RESET_ALL)  
+        time.sleep(1.5)
+            
+    limpiar_pantalla()
+    print(Fore.YELLOW + f"Juego TERMINADO! Acertaste {respuestas_correctas} de {len(preguntas_frases_populares)} preguntas." + Style.RESET_ALL)
+    input("\nENTER para volver al menu...")
+    limpiar_pantalla()
+
+
+
+
