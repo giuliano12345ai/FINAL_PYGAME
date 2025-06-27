@@ -38,6 +38,7 @@ Realizar las validaciones pertinentes a la hora de leer/escribir en archivos.
 Se evaluará:
 Lectura/escritura de archivos.
 Modularización.
+
 🔹 Sprint 3 – Estadísticas y modos de juego
 Mejorar la jugabilidad y agregar análisis del desempeño del jugador:
 Mostrar estadísticas de aciertos, errores, tiempo promedio, etc.
@@ -59,6 +60,8 @@ Se evaluará:
 Integración completa de funciones, archivos, estructuras.
 Coherencia entre el archivo de configuración y el comportamiento del juego.
 Uso de sets, tuplas y funciones genéricas y reutilizables para cálculo estadístico.
+
+
 🔹 Sprint 5 – Versión gráfica con Pygame
 Transformar el juego en una aplicación gráfica con Pygame:
 Crear un menú interactivo con botones.
