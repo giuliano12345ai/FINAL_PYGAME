@@ -40,4 +40,11 @@ def crear_loading():
             print(Fore.LIGHTMAGENTA_EX + load + Style.RESET_ALL)
             time.sleep(0.2)
             limpiar_pantalla()         
-       
+
+def terminar_juego(puntaje_acumulado,respuestas_correctas):
+    limpiar_pantalla()
+    print(f"tu puntaje fue de: {puntaje_acumulado}")
+    print(Fore.YELLOW + f"Juego TERMINADO! Acertaste {respuestas_correctas} de {len(preguntas_frases_populares)} preguntas." + Style.RESET_ALL)
+
+    input("\nENTER para volver al menu...")
+    limpiar_pantalla()       

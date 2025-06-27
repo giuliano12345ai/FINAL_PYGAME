@@ -33,7 +33,6 @@ def abrir_menu():
             case _:
                 print("Elegi una opcion valida")
 
-
 def comenzar_juego():
     
     limpiar_pantalla()
@@ -51,7 +50,6 @@ def comenzar_juego():
         iniciar_juego_pro(tematica,puntaje_acumulado)
     elif dificultad == "Experto":
         iniciar_juego_experto(tematica,puntaje_acumulado)          
-
 
 def elegir_tematica():
     print(Fore.BLUE + "Tematicas Disponibles : Deportes, Cultura General o Frases Populares" + Style.RESET_ALL)
@@ -75,8 +73,7 @@ def elegir_tematica():
             
             case _:
                 print("Elegi una opcion valida! ")
-            
-        
+              
 def elegir_dificultad():
     print(Fore.GREEN + "Dificultades disponibles: Facil / Pro / Experto" + Style.RESET_ALL)
 
@@ -95,7 +92,6 @@ def elegir_dificultad():
             case _:
                 print(Fore.RED + "Elegi una dificultad valida ! " + Style.RESET_ALL)
 
-
 def abrir_guia():
     limpiar_pantalla()
     
@@ -104,7 +100,6 @@ def abrir_guia():
     input("\n ENTER para volver al menu...")
     
     limpiar_pantalla()
-
 
 def abrir_ajustes():
     limpiar_pantalla()
@@ -127,7 +122,7 @@ def matchear_tematica(tematica):
             
     return tematica        
 
-
+#################################################################################################
 def iniciar_juego_facil(tematica,puntaje_acumulado):
     
     respuestas_correctas = 0 
@@ -162,20 +157,13 @@ def iniciar_juego_facil(tematica,puntaje_acumulado):
         
         print(Fore.LIGHTMAGENTA_EX + "\nLOADING" + Style.RESET_ALL)  
         time.sleep(1.5)
+        
+    terminar_juego(puntaje_acumulado,respuestas_correctas)
             
-    limpiar_pantalla()
-    print(f"tu puntaje fue de: {puntaje_acumulado}")
-    print(Fore.YELLOW + f"Juego TERMINADO! Acertaste {respuestas_correctas} de {len(preguntas_frases_populares)} preguntas." + Style.RESET_ALL)
-
-    input("\nENTER para volver al menu...")
-    limpiar_pantalla()
-
-
 def iniciar_juego_pro(tematica,puntaje_acumulado):
     
     respuestas_correctas = 0 
     tematica_nueva = matchear_tematica(tematica)
-    
     
     for i in tematica_nueva:
         
@@ -207,13 +195,7 @@ def iniciar_juego_pro(tematica,puntaje_acumulado):
         print(Fore.LIGHTMAGENTA_EX + "\nLOADING" + Style.RESET_ALL)  
         time.sleep(1.5)
             
-    limpiar_pantalla()
-    print(f"tu puntaje fue de: {puntaje_acumulado}")
-    print(Fore.YELLOW + f"Juego TERMINADO! Acertaste {respuestas_correctas} de {len(preguntas_frases_populares)} preguntas." + Style.RESET_ALL)
-
-    input("\nENTER para volver al menu...")
-    limpiar_pantalla()
-
+    terminar_juego(puntaje_acumulado,respuestas_correctas)
 
 def iniciar_juego_experto(tematica,puntaje_acumulado):
     
@@ -235,15 +217,13 @@ def iniciar_juego_experto(tematica,puntaje_acumulado):
             if i["opciones"][j] == i["respuesta_correcta"]:
                 respuesta_correcta = respuestas[j]
         
-                
-
         respuesta = validar_respuesta_experto(i)
         
         if respuesta == i["respuesta_correcta"]:
             print(Fore.GREEN + "Siguiente !!" + Style.RESET_ALL)
             respuestas_correctas += 1  
                   
-            puntaje = i["puntos"] * 1.96
+            puntaje = i["puntos"] * 5
             puntaje_acumulado += puntaje
         
         else:
@@ -252,11 +232,6 @@ def iniciar_juego_experto(tematica,puntaje_acumulado):
         print(Fore.LIGHTMAGENTA_EX + "\nLOADING" + Style.RESET_ALL)  
         time.sleep(1.5)
             
-    limpiar_pantalla()
-    print(f"tu puntaje fue de: {puntaje_acumulado}")
-    print(Fore.YELLOW + f"Juego TERMINADO! Acertaste {respuestas_correctas} de {len(preguntas_frases_populares)} preguntas." + Style.RESET_ALL)
-
-    input("\nENTER para volver al menu...")
-    limpiar_pantalla()
+    terminar_juego(puntaje_acumulado,respuestas_correctas)
 
 
