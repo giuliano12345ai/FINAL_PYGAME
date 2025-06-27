@@ -4,7 +4,7 @@ import sys
 from datos import *
 from colorama import *
 
-respuestas = ("a", "b", "c", "d")
+respuestas = ["a", "b", "c", "d"]  
 
 def limpiar_pantalla():
     os.system('cls')
@@ -17,7 +17,15 @@ def validar_respuesta():
         for i in range(4):
             if respuesta_usuario == respuestas[i]:       
                return respuesta_usuario
-                  
+           
+def validar_respuesta_experto(i):
+    while True:
+        print(Fore.YELLOW + "Escriba la respuesta correcta: " + Style.RESET_ALL) 
+        respuesta_usuario = input("\nTu respuesta: ")
+        
+        return respuesta_usuario                 
+    
+                
 def crear_loading():
     limpiar_pantalla()
     load = "LOADING"
