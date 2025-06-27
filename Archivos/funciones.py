@@ -122,7 +122,8 @@ def matchear_tematica(tematica):
             
     return tematica        
 
-#################################################################################################
+#-  INICIAR JUEGOS  -################################################################################################
+
 def iniciar_juego_facil(tematica,puntaje_acumulado):
     
     respuestas_correctas = 0 

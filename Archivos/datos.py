@@ -1,72 +1,70 @@
-
-
 preguntas_cultura_general = [
     {
-        "enunciado": "Cual es el pais con mas habitantes del mundo?",
+        "enunciado": "El país con más habitantes del mundo es...",
         "opciones": ["Estados Unidos", "India", "China", "Brasil"],
         "respuesta_correcta": "India",
         "categoria": "Cultura general",
         "puntos": 2
     },
     {
-        "enunciado": "Que planeta es conocido como el planeta rojo?",
-        "opciones": ["Venus", "Marte", "Jupiter", "Saturno"],
+        "enunciado": "El planeta conocido como el planeta rojo es...",
+        "opciones": ["Venus", "Marte", "Júpiter", "Saturno"],
         "respuesta_correcta": "Marte",
         "categoria": "Cultura general",
         "puntos": 2
     },
     {
-        "enunciado": "Quien escribio *Cien anos de soledad*?",
-        "opciones": ["Mario Vargas Llosa", "Julio Cortazar", "Gabriel Garcia Marquez", "Isabel Allende"],
-        "respuesta_correcta": "Gabriel Garcia Marquez",
+        "enunciado": "El autor de *Cien años de soledad* es...",
+        "opciones": ["Mario Vargas Llosa", "Julio Cortázar", "Gabriel García Márquez", "Isabel Allende"],
+        "respuesta_correcta": "Gabriel García Márquez",
         "categoria": "Cultura general",
         "puntos": 2
     },
     {
-        "enunciado": "En que continente esta Egipto?",
-        "opciones": ["Asia", "Africa", "Europa", "Oceania"],
-        "respuesta_correcta": "Africa",
+        "enunciado": "El continente en el que se encuentra Egipto es...",
+        "opciones": ["Asia", "África", "Europa", "Oceanía"],
+        "respuesta_correcta": "África",
         "categoria": "Cultura general",
         "puntos": 2
     },
     {
-        "enunciado": "Cual es el rio mas largo del mundo?",
-        "opciones": ["Amazonas", "Nilo", "Yangtse", "Misisipi"],
+        "enunciado": "El río más largo del mundo es...",
+        "opciones": ["Amazonas", "Nilo", "Yangtsé", "Misisipi"],
         "respuesta_correcta": "Amazonas",
         "categoria": "Cultura general",
         "puntos": 2
     },
     {
-        "enunciado": "Cual es el idioma mas hablado en el mundo por numero de hablantes nativos?",
-        "opciones": ["Ingles", "Hindi", "Espanol", "Chino mandarin"],
-        "respuesta_correcta": "Chino mandarin",
+        "enunciado": "El idioma más hablado en el mundo por número de hablantes nativos es...",
+        "opciones": ["Inglés", "Hindi", "Español", "Chino mandarín"],
+        "respuesta_correcta": "Chino mandarín",
         "categoria": "Cultura general",
         "puntos": 2
     },
     {
-        "enunciado": "Que cientifico desarrollo la teoria de la relatividad?",
+        "enunciado": "El científico que desarrolló la teoría de la relatividad es...",
         "opciones": ["Isaac Newton", "Galileo Galilei", "Albert Einstein", "Nikola Tesla"],
         "respuesta_correcta": "Albert Einstein",
         "categoria": "Cultura general",
         "puntos": 2
     },
     {
-        "enunciado": "Que instrumento mide los movimientos sismicos?",
-        "opciones": ["Barometro", "Telurometro", "Sismografo", "Anemometro"],
-        "respuesta_correcta": "Sismografo",
+        "enunciado": "El instrumento que mide los movimientos sísmicos se llama...",
+        "opciones": ["Barómetro", "Telurometro", "Sismógrafo", "Anemómetro"],
+        "respuesta_correcta": "Sismógrafo",
         "categoria": "Cultura general",
         "puntos": 2
     },
     {
-        "enunciado": "Cual es el oceano mas grande del planeta?",
-        "opciones": ["Atlantico", "Pacifico", "Indico", "Artico"],
-        "respuesta_correcta": "Pacifico",
+        "enunciado": "El océano más grande del planeta es...",
+        "opciones": ["Atlántico", "Pacífico", "Índico", "Ártico"],
+        "respuesta_correcta": "Pacífico",
         "categoria": "Cultura general",
         "puntos": 2
     },
     {
-        "enunciado": "En que pais nacio el filosofo Socrates?",
-        "opciones": ["Italia", "Turquia", "Grecia", "Egipto"],
+        "enunciado": "El país en el que nació el filósofo Sócrates es...",
+        "opciones": ["Italia", "Turquía", "Grecia", "Egipto"],
         "respuesta_correcta": "Grecia",
         "categoria": "Cultura general",
         "puntos": 2

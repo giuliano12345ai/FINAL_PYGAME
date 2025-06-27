@@ -24,8 +24,7 @@ def validar_respuesta_experto(i):
         respuesta_usuario = input("\nTu respuesta: ")
         
         return respuesta_usuario                 
-    
-                
+              
 def crear_loading():
     limpiar_pantalla()
     load = "LOADING"
