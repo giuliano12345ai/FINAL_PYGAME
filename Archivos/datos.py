@@ -1,72 +1,72 @@
-# los datos de las preguntas
+
 
 preguntas_cultura_general = [
     {
-        "enunciado": "¿Cuál es el país con más habitantes del mundo?",
+        "enunciado": "Cual es el pais con mas habitantes del mundo?",
         "opciones": ["Estados Unidos", "India", "China", "Brasil"],
         "respuesta_correcta": "India",
         "categoria": "Cultura general",
         "puntos": 2
     },
     {
-        "enunciado": "¿Qué planeta es conocido como el planeta rojo?",
-        "opciones": ["Venus", "Marte", "Júpiter", "Saturno"],
+        "enunciado": "Que planeta es conocido como el planeta rojo?",
+        "opciones": ["Venus", "Marte", "Jupiter", "Saturno"],
         "respuesta_correcta": "Marte",
         "categoria": "Cultura general",
         "puntos": 2
     },
     {
-        "enunciado": "¿Quién escribió *Cien años de soledad*?",
-        "opciones": ["Mario Vargas Llosa", "Julio Cortázar", "Gabriel García Márquez", "Isabel Allende"],
-        "respuesta_correcta": "Gabriel García Márquez",
+        "enunciado": "Quien escribio *Cien anos de soledad*?",
+        "opciones": ["Mario Vargas Llosa", "Julio Cortazar", "Gabriel Garcia Marquez", "Isabel Allende"],
+        "respuesta_correcta": "Gabriel Garcia Marquez",
         "categoria": "Cultura general",
         "puntos": 2
     },
     {
-        "enunciado": "¿En qué continente está Egipto?",
-        "opciones": ["Asia", "África", "Europa", "Oceanía"],
-        "respuesta_correcta": "África",
+        "enunciado": "En que continente esta Egipto?",
+        "opciones": ["Asia", "Africa", "Europa", "Oceania"],
+        "respuesta_correcta": "Africa",
         "categoria": "Cultura general",
         "puntos": 2
     },
     {
-        "enunciado": "¿Cuál es el río más largo del mundo?",
-        "opciones": ["Amazonas", "Nilo", "Yangtsé", "Misisipi"],
+        "enunciado": "Cual es el rio mas largo del mundo?",
+        "opciones": ["Amazonas", "Nilo", "Yangtse", "Misisipi"],
         "respuesta_correcta": "Amazonas",
         "categoria": "Cultura general",
         "puntos": 2
     },
     {
-        "enunciado": "¿Cuál es el idioma más hablado en el mundo por número de hablantes nativos?",
-        "opciones": ["Inglés", "Hindi", "Español", "Chino mandarín"],
-        "respuesta_correcta": "Chino mandarín",
+        "enunciado": "Cual es el idioma mas hablado en el mundo por numero de hablantes nativos?",
+        "opciones": ["Ingles", "Hindi", "Espanol", "Chino mandarin"],
+        "respuesta_correcta": "Chino mandarin",
         "categoria": "Cultura general",
         "puntos": 2
     },
     {
-        "enunciado": "¿Qué científico desarrolló la teoría de la relatividad?",
+        "enunciado": "Que cientifico desarrollo la teoria de la relatividad?",
         "opciones": ["Isaac Newton", "Galileo Galilei", "Albert Einstein", "Nikola Tesla"],
         "respuesta_correcta": "Albert Einstein",
         "categoria": "Cultura general",
         "puntos": 2
     },
     {
-        "enunciado": "¿Qué instrumento mide los movimientos sísmicos?",
-        "opciones": ["Barómetro", "Telurómetro", "Sismógrafo", "Anemómetro"],
-        "respuesta_correcta": "Sismógrafo",
+        "enunciado": "Que instrumento mide los movimientos sismicos?",
+        "opciones": ["Barometro", "Telurometro", "Sismografo", "Anemometro"],
+        "respuesta_correcta": "Sismografo",
         "categoria": "Cultura general",
         "puntos": 2
     },
     {
-        "enunciado": "¿Cuál es el océano más grande del planeta?",
-        "opciones": ["Atlántico", "Pacífico", "Índico", "Ártico"],
-        "respuesta_correcta": "Pacífico",
+        "enunciado": "Cual es el oceano mas grande del planeta?",
+        "opciones": ["Atlantico", "Pacifico", "Indico", "Artico"],
+        "respuesta_correcta": "Pacifico",
         "categoria": "Cultura general",
         "puntos": 2
     },
     {
-        "enunciado": "¿En qué país nació el filósofo Sócrates?",
-        "opciones": ["Italia", "Turquía", "Grecia", "Egipto"],
+        "enunciado": "En que pais nacio el filosofo Socrates?",
+        "opciones": ["Italia", "Turquia", "Grecia", "Egipto"],
         "respuesta_correcta": "Grecia",
         "categoria": "Cultura general",
         "puntos": 2
@@ -75,43 +75,43 @@ preguntas_cultura_general = [
 
 preguntas_frases_deportivas = [
     {
-        "enunciado": "El fútbol es la cosa más importante...",
-        "opciones": ["para los hinchas", "de las cosas menos importantes", "en la vida", "después del amor"],
+        "enunciado": "El futbol es la cosa mas importante...",
+        "opciones": ["para los hinchas", "de las cosas menos importantes", "en la vida", "despues del amor"],
         "respuesta_correcta": "de las cosas menos importantes",
         "categoria": "Frases deportivas",
         "puntos": 3
     },
     {
         "enunciado": "Un equipo es tan fuerte como...",
-        "opciones": ["su delantero estrella", "su último partido", "su eslabón más débil", "su motivación"],
-        "respuesta_correcta": "su eslabón más débil",
+        "opciones": ["su delantero estrella", "su ultimo partido", "su eslabon mas debil", "su motivacion"],
+        "respuesta_correcta": "su eslabon mas debil",
         "categoria": "Frases deportivas",
         "puntos": 3
     },
     {
-        "enunciado": "La presión no existe, es solo...",
-        "opciones": ["mental", "para los que no entrenan", "fuerza externa", "falta de preparación"],
-        "respuesta_correcta": "falta de preparación",
+        "enunciado": "La presion no existe, es solo...",
+        "opciones": ["mental", "para los que no entrenan", "fuerza externa", "falta de preparacion"],
+        "respuesta_correcta": "falta de preparacion",
         "categoria": "Frases deportivas",
         "puntos": 3
     },
     {
         "enunciado": "No se gana por ser el mejor, sino por ser...",
-        "opciones": ["constante", "disciplinado", "el que nunca se rinde", "el más inteligente"],
+        "opciones": ["constante", "disciplinado", "el que nunca se rinde", "el mas inteligente"],
         "respuesta_correcta": "el que nunca se rinde",
         "categoria": "Frases deportivas",
         "puntos": 2
     },
     {
-        "enunciado": "Un campeón se entrena cuando...",
-        "opciones": ["todos descansan", "hay motivación", "el cuerpo no da más", "es temporada"],
+        "enunciado": "Un campeon se entrena cuando...",
+        "opciones": ["todos descansan", "hay motivacion", "el cuerpo no da mas", "es temporada"],
         "respuesta_correcta": "todos descansan",
         "categoria": "Frases deportivas",
         "puntos": 3
     },
     {
-        "enunciado": "La diferencia entre ganar y perder está en...",
-        "opciones": ["el último minuto", "una decisión", "los detalles", "el árbitro"],
+        "enunciado": "La diferencia entre ganar y perder esta en...",
+        "opciones": ["el ultimo minuto", "una decision", "los detalles", "el arbitro"],
         "respuesta_correcta": "los detalles",
         "categoria": "Frases deportivas",
         "puntos": 2
@@ -131,8 +131,8 @@ preguntas_frases_deportivas = [
         "puntos": 2
     },
     {
-        "enunciado": "Cuando estás cansado, ahí es cuando...",
-        "opciones": ["hay que rendirse", "empieza el entrenamiento", "sos más vulnerable", "el cuerpo te protege"],
+        "enunciado": "Cuando estas cansado, ahi es cuando...",
+        "opciones": ["hay que rendirse", "empieza el entrenamiento", "sos mas vulnerable", "el cuerpo te protege"],
         "respuesta_correcta": "empieza el entrenamiento",
         "categoria": "Frases deportivas",
         "puntos": 3
@@ -148,7 +148,7 @@ preguntas_frases_deportivas = [
 
 preguntas_frases_populares = [
     {
-        "enunciado": "Más vale pájaro en mano que...",
+        "enunciado": "Mas vale pajaro en mano que...",
         "opciones": ["cien en la casa", "dos volando", "uno en el cielo", "ninguno en el aire"],
         "respuesta_correcta": "dos volando",
         "categoria": "Frases populares",
@@ -156,7 +156,7 @@ preguntas_frases_populares = [
     },
     {
         "enunciado": "El que madruga...",
-        "opciones": ["duerme más", "encuentra oro", "Dios lo ayuda", "trabaja doble"],
+        "opciones": ["duerme mas", "encuentra oro", "Dios lo ayuda", "trabaja doble"],
         "respuesta_correcta": "Dios lo ayuda",
         "categoria": "Frases populares",
         "puntos": 1
@@ -169,7 +169,7 @@ preguntas_frases_populares = [
         "puntos": 1
     },
     {
-        "enunciado": "Más vale tarde que...",
+        "enunciado": "Mas vale tarde que...",
         "opciones": ["nunca", "siempre", "temprano", "mal"],
         "respuesta_correcta": "nunca",
         "categoria": "Frases populares",
@@ -191,8 +191,8 @@ preguntas_frases_populares = [
     },
     {
         "enunciado": "Ojos que no ven...",
-        "opciones": ["corazón que se engaña", "mente que inventa", "corazón que no siente", "todo lo imagina"],
-        "respuesta_correcta": "corazón que no siente",
+        "opciones": ["corazon que se engana", "mente que inventa", "corazon que no siente", "todo lo imagina"],
+        "respuesta_correcta": "corazon que no siente",
         "categoria": "Frases populares",
         "puntos": 1
     },
@@ -204,16 +204,16 @@ preguntas_frases_populares = [
         "puntos": 1
     },
     {
-        "enunciado": "Más sabe el diablo por viejo que por...",
+        "enunciado": "Mas sabe el diablo por viejo que por...",
         "opciones": ["sabio", "malo", "mentiroso", "diablo"],
         "respuesta_correcta": "diablo",
         "categoria": "Frases populares",
         "puntos": 2
     },
     {
-        "enunciado": "Cría cuervos y te...",
-        "opciones": ["cantarán", "alabarán", "sacarán los ojos", "abandonarán"],
-        "respuesta_correcta": "sacarán los ojos",
+        "enunciado": "Cria cuervos y te...",
+        "opciones": ["cantaran", "alabaran", "sacaran los ojos", "abandonaran"],
+        "respuesta_correcta": "sacaran los ojos",
         "categoria": "Frases populares",
         "puntos": 2
     }
