@@ -1,103 +1,114 @@
 import os
 import time
-import sys
 from datos import *
 from colorama import *
 
-respuestas = ["a", "b", "c", "d"]  
+respuestas = ["a", "b", "c", "d"]   # Lista de opciones 'a', 'b', 'c', 'd'
 
 def limpiar_pantalla():
-    os.system('cls')
-    print(Back.RED + "ESTAS JUGANDO  `DESAFIO MENTAL`" + Style.RESET_ALL)
+    os.system('cls' if os.name == 'nt' else 'clear') # Mejorado para compatibilidad con Windows y Linux/macOS
+    print(Back.RED + "ESTAS JUGANDO `DESAFIO MENTAL`" + Style.RESET_ALL)
 
 def validar_respuesta():     
     while True:
         print(Fore.YELLOW + "Elegi una opción válida (a, b, c, d)." + Style.RESET_ALL) 
-        respuesta_usuario = input("\nTu respuesta: ")
+        respuesta_usuario = input("\nTu respuesta: ").lower() # Convertir a minúsculas
         
-        for i in range(4):
-            if respuesta_usuario == respuestas[i]:       
-               return respuesta_usuario
-           
-def validar_respuesta_experto():
+        if respuesta_usuario in respuestas: 
+            return respuesta_usuario
+        else:
+            print(Fore.RED + "Opción inválida. Intenta de nuevo." + Style.RESET_ALL)
+            
+def validar_respuesta_experto(): # Se eliminaron parámetros que no se usaban o que causaban mutaciones globales inconsistentes
     respuesta_usuario = input("\nTu respuesta: ")
     return respuesta_usuario
                         
 def crear_loading():
     limpiar_pantalla()
-    load = "LOADING"  #modularizar
+    load_text = "LOADING" # Renombrado para claridad
     for i in range(3):
-        agregar_puntos_loading(load)
-        quitar_puntos_loading(load)
+        agregar_puntos_loading(load_text)
+        quitar_puntos_loading(load_text)
             
-def agregar_puntos_loading(load):
+def agregar_puntos_loading(load_text): # Recibe el texto base
+    temp_load = load_text # Usamos una variable temporal para construir los puntos
     for j in range(3):
-                load += "."
-                print(Fore.LIGHTMAGENTA_EX + load + Style.RESET_ALL)
-                time.sleep(0.08)
-                limpiar_pantalla()
+        temp_load += "."
+        print(Fore.LIGHTMAGENTA_EX + temp_load + Style.RESET_ALL)
+        time.sleep(0.08)
+        limpiar_pantalla()
                 
-def quitar_puntos_loading(load):
+def quitar_puntos_loading(load_text): # Recibe el texto base
+    temp_load = load_text + "..." # Aseguramos que tenga los puntos para quitar
     for j in range(3):
-            load = load[:-1]
-            print(Fore.LIGHTMAGENTA_EX + load + Style.RESET_ALL)
-            time.sleep(0.2)
-            limpiar_pantalla()                                   
+        temp_load = temp_load[:-1]
+        print(Fore.LIGHTMAGENTA_EX + temp_load + Style.RESET_ALL)
+        time.sleep(0.2)
+        limpiar_pantalla()          
 
-def calcular_puntaje(dificultad,pregunta):
-    
+def calcular_puntaje(dificultad, pregunta):
+    # Esta función calcula el puntaje base por pregunta según la dificultad.
+    # Es llamada por preguntar_por_respuesta_pro_facil.
     if dificultad == "Facil": 
         puntaje = pregunta["puntos"] * 0.75
     elif dificultad == "Pro":
         puntaje = pregunta["puntos"] * 1.96
-    else:
+    else: 
         puntaje = 0
     
     return puntaje    
 
-def preguntar_por_respuesta_experto(dificultad,pregunta):
-    bandera = False
-    if dificultad == "Experto":
-        bandera = True    
-        respuesta = validar_respuesta_experto()
-        correcta = respuesta == pregunta["respuesta_correcta"]
+def preguntar_por_respuesta_experto(pregunta): 
+    
+    # Esta función devuelve el puntaje ganado por la pregunta en modo Experto.
+    puntaje_ganado = 0
+    respuesta_usuario = validar_respuesta_experto()
+    
+    # Comparamos la respuesta del usuario (ignorando mayúsculas/minúsculas con el lower)
+    if respuesta_usuario.lower() == pregunta["respuesta_correcta"].lower():
+        print(Fore.GREEN + "¡Correcto!" + Style.RESET_ALL)
+        puntaje_ganado = pregunta["puntos"] * 5 # Se calcula el puntaje directamente aquí
+    else:
+        print(Fore.RED + f"Incorrecto. La respuesta correcta era: {pregunta['respuesta_correcta']}" + Style.RESET_ALL)
 
-        if correcta:
-            respuestas_correctas += 1
-            puntaje_acumulado += pregunta["puntos"] * 5
-
-        print(Fore.CYAN + "Siguiente !!" + Style.RESET_ALL)   
-    return bandera             
-
-def preguntar_por_respuesta_pro_facil(respuesta_correcta,dificultad,pregunta,bandera):
-    if bandera == False:
-        respuesta = validar_respuesta()
-        correcta = respuesta == respuesta_correcta
-
-        puntaje = calcular_puntaje(dificultad,pregunta)
-        printear_respuesta_correcta_en_facil_pro(correcta,dificultad,puntaje,pregunta)
-        
-  
-def printear_respuesta_correcta_en_facil_pro(correcta,dificultad,puntaje,pregunta):
-    if correcta: # agregar algo extra para la jugabilidad
-                print(Fore.GREEN + "¡Correcto!" + Style.RESET_ALL)
-                respuestas_correctas += 1
-                puntaje_acumulado += puntaje
+    print(Fore.CYAN + "Siguiente !!" + Style.RESET_ALL)  
+    return puntaje_ganado # Devolver el puntaje ganado por esta pregunta
+            
+def preguntar_por_respuesta_pro_facil(respuesta_correcta_opcion, dificultad, pregunta):
+    # Esta funcion devuelve el puntaje ganado por la pregunta en modo Facil/Pro.
+    puntaje_ganado = 0
+    respuesta_usuario = validar_respuesta() #'a', 'b', 'c', 'd'
+    
+    if respuesta_usuario == respuesta_correcta_opcion: # Compara la opcion elegida con la correcta
+        print(Fore.GREEN + "¡Correcto!" + Style.RESET_ALL)
+        puntaje_ganado = calcular_puntaje(dificultad, pregunta) # Calcula el puntaje
     else:
         if dificultad == "Facil":
             print(Fore.RED + f"Incorrecto. La respuesta correcta era: {pregunta['respuesta_correcta']}" + Style.RESET_ALL)
         elif dificultad == "Pro":
             print(Fore.RED + "Incorrecto." + Style.RESET_ALL)
- 
-def printear_respuestas(dificultad,pregunta):
+            
+    return puntaje_ganado # Devolver el puntaje ganado por esta pregunta
+        
+def printear_respuestas(dificultad, pregunta):
+    # Esta función imprime las opciones y devuelve la letra de la opción 
+    # correcta si no es Experto.
+    
+    respuesta_correcta_opcion = ""
     if dificultad != "Experto":
-        for j in range(4): #cambiar al len
-            print(f"({respuestas[j]}) {pregunta['opciones'][j]}")
-            if pregunta["opciones"][j] == pregunta["respuesta_correcta"]:
-                respuesta_correcta = respuestas[j]
+        for j in range(len(respuestas)):
+            
+            if 'opciones' in pregunta and j < len(pregunta['opciones']):
+                print(f"({respuestas[j]}) {pregunta['opciones'][j]}")
+                if pregunta["opciones"][j] == pregunta["respuesta_correcta"]:
+                    respuesta_correcta_opcion = respuestas[j]
+            else:
+                print(Fore.RED + "Error: La pregunta no tiene opciones válidas." + Style.RESET_ALL)
+                break # Salir del bucle si no hay opciones
     else:
         print(Fore.LIGHTCYAN_EX + "Recordá: escribí la respuesta exacta, sin opciones múltiples." + Style.RESET_ALL)
-    return respuesta_correcta
+    
+    return respuesta_correcta_opcion # Devuelve la letra de la opción correcta ('a', 'b', 'c', 'd')
 
 def loading_quieto():
     print(Fore.LIGHTMAGENTA_EX + "\nLOADING..." + Style.RESET_ALL)
@@ -107,14 +118,13 @@ def printear_enunciado(pregunta):
     print("Pregunta:")
     print(Fore.BLUE + pregunta["enunciado"] + Style.RESET_ALL)
     print() 
-  
-def terminar_juego(puntaje_acumulado,respuestas_correctas):  
-          
+ 
+# La función terminar_juego debe recibir el número total de preguntas para la temática
+def terminar_juego(puntaje_acumulado, respuestas_correctas, total_preguntas_tematica):    
+             
     limpiar_pantalla()
-    print(f"tu puntaje fue de: {puntaje_acumulado}")
-    print(Fore.YELLOW + f"Juego TERMINADO! Acertaste {respuestas_correctas} de {len(preguntas_frases_populares)} preguntas." + Style.RESET_ALL)
-    
-    # guardar,mostrar estadisticas
+    print(f"Tu puntaje fue de: {puntaje_acumulado:.2f}") 
+    print(Fore.YELLOW + f"Juego TERMINADO! Acertaste {respuestas_correctas} de {total_preguntas_tematica} preguntas." + Style.RESET_ALL)
     
     input("\nENTER para volver al menu...")
-    limpiar_pantalla()       
+    limpiar_pantalla()

@@ -1,3 +1,7 @@
+respuestas = ("a", "b", "c", "d")
+respuestas_correctas = 0
+puntaje_acumulado = 0.00   
+
 preguntas_cultura_general = [ 
     {
         "enunciado": "El país con más habitantes del mundo es...",

@@ -1,15 +1,9 @@
-from datos import preguntas_frases_populares
+from datos import preguntas_frases_populares, preguntas_frases_deportivas, preguntas_cultura_general
 import os
 import sys
 import time
 from colorama import Fore, Style
 from funciones_minimas import *
-
-respuestas = ("a", "b", "c", "d")
-respuestas_correctas = 0
-
-
-puntaje_acumulado = 0.00                  
 
 def abrir_menu():
     while True:
@@ -34,10 +28,13 @@ def abrir_menu():
             case _:
                 print("Elegi una opcion valida")
 
+# PARTE DEL MENU
+
 def comenzar_juego():
     
     limpiar_pantalla()
     print(Fore.RED + "--- JUEGO COMENZADO ---" + Style.RESET_ALL)
+    # Inicializamos el puntaje aquí para cada juego nuevo
     puntaje_acumulado = 0.00
     tematica = elegir_tematica()
     dificultad = elegir_dificultad()
@@ -45,9 +42,11 @@ def comenzar_juego():
     crear_loading()
     limpiar_pantalla()
 
+    # Pasar los acumuladores para que puedan ser actualizados por referencia si fueran mutables
+    # o para que se actualicen en el bucle si las funciones devuelven el valor incrementado.
+    # En este caso, iniciar_juego acumulará los retornos de las funciones de pregunta.
     iniciar_juego(dificultad, tematica, puntaje_acumulado)
- 
-                 
+                   
 def elegir_tematica():
     print(Fore.BLUE + "Tematicas Disponibles : Deportes, Cultura General o Frases Populares" + Style.RESET_ALL)
     
@@ -99,6 +98,8 @@ def abrir_guia():
     limpiar_pantalla()
 
 def abrir_ajustes():
+
+
     limpiar_pantalla()
     
     print("--- AJUSTES ---")
@@ -107,41 +108,46 @@ def abrir_ajustes():
     
     limpiar_pantalla()
 
+######################
+
 def matchear_tematica(tematica):
     
         match tematica:
             case "Frases Populares":
-                tematica = preguntas_frases_populares
+                tematica_preguntas = preguntas_frases_populares
             case "Deportes":
-                tematica = preguntas_frases_deportivas
+                tematica_preguntas = preguntas_deportes # Corregido: se importan como 'preguntas_deportes'
             case "Cultura General":
-                tematica = preguntas_cultura_general    
+                tematica_preguntas = preguntas_cultura_general    
                 
-        return tematica        
+        return tematica_preguntas        
 
-#-  INICIAR JUEGO  -################################################################################################
+#-   INICIAR JUEGO   - ################################################################################################
 
-def iniciar_juego(dificultad, tematica, puntaje_acumulado):
+def iniciar_juego(dificultad, tematica, puntaje_acumulado_inicial):
     
-    respuestas_correctas = 0
+    puntaje_total_juego = puntaje_acumulado_inicial
+    respuestas_correctas_juego = 0
     tematica_nueva = matchear_tematica(tematica)
 
     for pregunta in tematica_nueva:
-            limpiar_pantalla()
-            respuesta_correcta = ""
-            
-            # printea el enunciado.
-            printear_enunciado(pregunta)
-            
-            # printea respuestas.
-            printear_respuestas(dificultad,pregunta)
-            
-            # preguntar la dificultad
-            bandera = preguntar_por_respuesta_experto(dificultad,pregunta) # si es experto.
-            preguntar_por_respuesta_pro_facil(respuesta_correcta,dificultad,pregunta,bandera)
+        limpiar_pantalla()
+        
+        printear_enunciado(pregunta)
+        
+        respuesta_correcta_opcion = printear_respuestas(dificultad, pregunta)
+        puntaje_ganado_pregunta = 0 
+        
+        if dificultad == "Experto":
+            puntaje_ganado_pregunta = preguntar_por_respuesta_experto(pregunta) 
+        else: # Facil o Pro
+            puntaje_ganado_pregunta = preguntar_por_respuesta_pro_facil(respuesta_correcta_opcion, dificultad, pregunta)
+        
+        if puntaje_ganado_pregunta > 0:
+            respuestas_correctas_juego += 1
+        
+        puntaje_total_juego += puntaje_ganado_pregunta
 
-            loading_quieto()
+        loading_quieto()
 
-    terminar_juego(puntaje_acumulado, respuestas_correctas)
-
- 
+    terminar_juego(puntaje_total_juego, respuestas_correctas_juego, len(tematica_nueva))
