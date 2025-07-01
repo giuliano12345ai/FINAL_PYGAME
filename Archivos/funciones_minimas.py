@@ -18,13 +18,10 @@ def validar_respuesta():
             if respuesta_usuario == respuestas[i]:       
                return respuesta_usuario
            
-def validar_respuesta_experto(i):
-    while True:
-        print(Fore.YELLOW + "Escriba la respuesta correcta: " + Style.RESET_ALL) 
-        respuesta_usuario = input("\nTu respuesta: ")
-        
-        return respuesta_usuario                 
-              
+def validar_respuesta_experto():
+    respuesta_usuario = input("\nTu respuesta: ")
+    return respuesta_usuario
+                        
 def crear_loading():
     limpiar_pantalla()
     load = "LOADING"
