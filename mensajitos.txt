@@ -1,0 +1,17 @@
+        <<--- PASOS QUE NOS QUEDAN --->>
+
+- LEER PREGUNTAS CSV y pasarlo a las funciones.
+- CARGAR CONFIGURACION desde JSON.
+- Pasar la configuracion al juego.
+- Crear ESTADISTICAS, y guardarlas en JSON.
+- Modularizar (si es necesario).
+
+- Mejorar Jugabilidad (si es necesario).
+- Mostrar STATS, ERRORES, ACIERTOS, TIEMPO PROMEDIO, AL FINAL.
+- En PRO, al finalizar, intentar preguntas incorrectas.
+
+- JUGAR y verificar Jugabilidad.
+- AGREGAR PERFILES DE JUGADOR DESDE JSON.
+
+- agregar STATS al menu, y al MENU de usuarios.
+- perfiles de jugador (ya tenemos). historial de estadisticas c/u.
