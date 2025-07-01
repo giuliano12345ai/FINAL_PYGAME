@@ -1,4 +1,4 @@
-preguntas_cultura_general = [
+preguntas_cultura_general = [ 
     {
         "enunciado": "El país con más habitantes del mundo es...",
         "opciones": ["Estados Unidos", "India", "China", "Brasil"],
