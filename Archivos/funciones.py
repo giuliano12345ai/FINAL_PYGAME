@@ -50,7 +50,7 @@ def comenzar_juego():
         iniciar_juego(dificultad, tematica, puntaje_acumulado)
     elif dificultad == "Experto":
         iniciar_juego(dificultad, tematica, puntaje_acumulado)
-         
+                 
 def elegir_tematica():
     print(Fore.BLUE + "Tematicas Disponibles : Deportes, Cultura General o Frases Populares" + Style.RESET_ALL)
     
@@ -112,15 +112,15 @@ def abrir_ajustes():
 
 def matchear_tematica(tematica):
     
-    match tematica:
-        case "Frases Populares":
-            tematica = preguntas_frases_populares
-        case "Deportes":
-            tematica = preguntas_frases_deportivas
-        case "Cultura General":
-            tematica = preguntas_cultura_general    
-            
-    return tematica        
+        match tematica:
+            case "Frases Populares":
+                tematica = preguntas_frases_populares
+            case "Deportes":
+                tematica = preguntas_frases_deportivas
+            case "Cultura General":
+                tematica = preguntas_cultura_general    
+                
+        return tematica        
 
 #-  INICIAR JUEGOS  -################################################################################################
 
@@ -128,56 +128,56 @@ def iniciar_juego(dificultad, tematica, puntaje_acumulado):
     respuestas_correctas = 0
     tematica_nueva = matchear_tematica(tematica)
 
+    
     for pregunta in tematica_nueva:
-        limpiar_pantalla()
-        respuesta_correcta = ""
+            limpiar_pantalla()
+            respuesta_correcta = ""
 
-        print("Pregunta:")
-        print(Fore.BLUE + pregunta["enunciado"] + Style.RESET_ALL)
-        print()
+            print("Pregunta:")
+            print(Fore.BLUE + pregunta["enunciado"] + Style.RESET_ALL)
+            print()
 
-        if dificultad != "Experto":
-            for j in range(4):
-                print(f"({respuestas[j]}) {pregunta['opciones'][j]}")
-                if pregunta["opciones"][j] == pregunta["respuesta_correcta"]:
-                    respuesta_correcta = respuestas[j]
-        else:
-            print(Fore.LIGHTCYAN_EX + "Recordá: escribí la respuesta exacta, sin opciones múltiples." + Style.RESET_ALL)
-
-        
-        if dificultad == "Experto":
-            respuesta = validar_respuesta_experto()
-            correcta = respuesta == pregunta["respuesta_correcta"]
-
-            if correcta:
-                respuestas_correctas += 1
-                puntaje_acumulado += pregunta["puntos"] * 5
-
-            print(Fore.CYAN + "Siguiente !!" + Style.RESET_ALL)
-
-        else:
-            respuesta = validar_respuesta()
-            correcta = respuesta == respuesta_correcta
-
-            if dificultad == "Facil":
-                puntaje = pregunta["puntos"] * 0.75
-            elif dificultad == "Pro":
-                puntaje = pregunta["puntos"] * 1.96
+            if dificultad != "Experto":
+                for j in range(4):
+                    print(f"({respuestas[j]}) {pregunta['opciones'][j]}")
+                    if pregunta["opciones"][j] == pregunta["respuesta_correcta"]:
+                        respuesta_correcta = respuestas[j]
             else:
-                puntaje = 0
+                print(Fore.LIGHTCYAN_EX + "Recordá: escribí la respuesta exacta, sin opciones múltiples." + Style.RESET_ALL)
 
-            if correcta:
-                print(Fore.GREEN + "¡Correcto!" + Style.RESET_ALL)
-                respuestas_correctas += 1
-                puntaje_acumulado += puntaje
+            
+            if dificultad == "Experto":
+                respuesta = validar_respuesta_experto()
+                correcta = respuesta == pregunta["respuesta_correcta"]
+
+                if correcta:
+                    respuestas_correctas += 1
+                    puntaje_acumulado += pregunta["puntos"] * 5
+
+                print(Fore.CYAN + "Siguiente !!" + Style.RESET_ALL)
+
             else:
+                respuesta = validar_respuesta()
+                correcta = respuesta == respuesta_correcta
+
                 if dificultad == "Facil":
-                    print(Fore.RED + f"Incorrecto. La respuesta correcta era: {pregunta['respuesta_correcta']}" + Style.RESET_ALL)
+                    puntaje = pregunta["puntos"] * 0.75
                 elif dificultad == "Pro":
-                    print(Fore.RED + "Incorrecto." + Style.RESET_ALL)
+                    puntaje = pregunta["puntos"] * 1.96
+                else:
+                    puntaje = 0
 
-        print(Fore.LIGHTMAGENTA_EX + "\nLOADING..." + Style.RESET_ALL)
-        time.sleep(1.5)
+                if correcta:
+                    print(Fore.GREEN + "¡Correcto!" + Style.RESET_ALL)
+                    respuestas_correctas += 1
+                    puntaje_acumulado += puntaje
+                else:
+                    if dificultad == "Facil":
+                        print(Fore.RED + f"Incorrecto. La respuesta correcta era: {pregunta['respuesta_correcta']}" + Style.RESET_ALL)
+                    elif dificultad == "Pro":
+                        print(Fore.RED + "Incorrecto." + Style.RESET_ALL)
+
+            loading_quieto()
 
     terminar_juego(puntaje_acumulado, respuestas_correctas)
 
