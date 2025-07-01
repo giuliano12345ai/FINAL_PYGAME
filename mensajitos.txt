@@ -15,3 +15,9 @@
 
 - agregar STATS al menu, y al MENU de usuarios.
 - perfiles de jugador (ya tenemos). historial de estadisticas c/u.
+
+
+
+        <<--- COSAS PARA AGREGAR --->>
+- AGREGAR RANGOS (BRONCE,PLATA,ORO,DIAMANTE) EL JUGADOR VA SUBIENDO DE RANGO A MEDIDA DE LOS PUNTOS Q SAQUE EN LAS CIERTAS DIFICULTADES
+- AGREGAR PARTIDAS JUGADAS

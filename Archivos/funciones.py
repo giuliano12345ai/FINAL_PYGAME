@@ -116,7 +116,7 @@ def matchear_tematica(tematica):
             case "Frases Populares":
                 tematica_preguntas = preguntas_frases_populares
             case "Deportes":
-                tematica_preguntas = preguntas_deportes # Corregido: se importan como 'preguntas_deportes'
+                tematica_preguntas = preguntas_frases_deportivas # Corregido: se importan como 'preguntas_deportes'
             case "Cultura General":
                 tematica_preguntas = preguntas_cultura_general    
                 

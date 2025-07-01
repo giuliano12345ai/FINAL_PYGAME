@@ -66,10 +66,8 @@ def preguntar_por_respuesta_experto(pregunta):
     
     # Comparamos la respuesta del usuario (ignorando mayúsculas/minúsculas con el lower)
     if respuesta_usuario.lower() == pregunta["respuesta_correcta"].lower():
-        print(Fore.GREEN + "¡Correcto!" + Style.RESET_ALL)
         puntaje_ganado = pregunta["puntos"] * 5 # Se calcula el puntaje directamente aquí
-    else:
-        print(Fore.RED + f"Incorrecto. La respuesta correcta era: {pregunta['respuesta_correcta']}" + Style.RESET_ALL)
+   
 
     print(Fore.CYAN + "Siguiente !!" + Style.RESET_ALL)  
     return puntaje_ganado # Devolver el puntaje ganado por esta pregunta

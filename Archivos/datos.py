@@ -2,73 +2,73 @@ respuestas = ("a", "b", "c", "d")
 respuestas_correctas = 0
 puntaje_acumulado = 0.00   
 
-preguntas_cultura_general = [ 
+preguntas_cultura_general = [
     {
-        "enunciado": "El país con más habitantes del mundo es...",
+        "enunciado": "Cual es el pais con mas habitantes del mundo?",
         "opciones": ["Estados Unidos", "India", "China", "Brasil"],
         "respuesta_correcta": "India",
         "categoria": "Cultura general",
         "puntos": 2
     },
     {
-        "enunciado": "El planeta conocido como el planeta rojo es...",
-        "opciones": ["Venus", "Marte", "Júpiter", "Saturno"],
+        "enunciado": "Que planeta es conocido como el planeta rojo?",
+        "opciones": ["Venus", "Marte", "Jupiter", "Saturno"],
         "respuesta_correcta": "Marte",
         "categoria": "Cultura general",
         "puntos": 2
     },
     {
-        "enunciado": "El autor de *Cien años de soledad* es...",
-        "opciones": ["Mario Vargas Llosa", "Julio Cortázar", "Gabriel García Márquez", "Isabel Allende"],
-        "respuesta_correcta": "Gabriel García Márquez",
+        "enunciado": "Quien escribio Cien anos de soledad?",
+        "opciones": ["Mario Vargas Llosa", "Julio Cortazar", "Gabriel Garcia Marquez", "Isabel Allende"],
+        "respuesta_correcta": "Gabriel Garcia Marquez",
         "categoria": "Cultura general",
         "puntos": 2
     },
     {
-        "enunciado": "El continente en el que se encuentra Egipto es...",
-        "opciones": ["Asia", "África", "Europa", "Oceanía"],
-        "respuesta_correcta": "África",
+        "enunciado": "En que continente esta Egipto?",
+        "opciones": ["Asia", "Africa", "Europa", "Oceania"],
+        "respuesta_correcta": "Africa",
         "categoria": "Cultura general",
         "puntos": 2
     },
     {
-        "enunciado": "El río más largo del mundo es...",
-        "opciones": ["Amazonas", "Nilo", "Yangtsé", "Misisipi"],
-        "respuesta_correcta": "Amazonas",
+        "enunciado": "Cual es el rio mas largo del mundo?",
+        "opciones": ["Amazonas", "Nilo", "Yangtse", "Misisipi"],
+        "respuesta_correcta": "Nilo",
         "categoria": "Cultura general",
         "puntos": 2
     },
     {
-        "enunciado": "El idioma más hablado en el mundo por número de hablantes nativos es...",
-        "opciones": ["Inglés", "Hindi", "Español", "Chino mandarín"],
-        "respuesta_correcta": "Chino mandarín",
+        "enunciado": "Cual es el idioma mas hablado en el mundo por numero de hablantes nativos?",
+        "opciones": ["Ingles", "Hindi", "Espanol", "Chino mandarin"],
+        "respuesta_correcta": "Chino mandarin",
         "categoria": "Cultura general",
         "puntos": 2
     },
     {
-        "enunciado": "El científico que desarrolló la teoría de la relatividad es...",
+        "enunciado": "Que cientifico desarrollo la teoria de la relatividad?",
         "opciones": ["Isaac Newton", "Galileo Galilei", "Albert Einstein", "Nikola Tesla"],
         "respuesta_correcta": "Albert Einstein",
         "categoria": "Cultura general",
         "puntos": 2
     },
     {
-        "enunciado": "El instrumento que mide los movimientos sísmicos se llama...",
-        "opciones": ["Barómetro", "Telurometro", "Sismógrafo", "Anemómetro"],
-        "respuesta_correcta": "Sismógrafo",
+        "enunciado": "Que instrumento mide los movimientos sismicos?",
+        "opciones": ["Barometro", "Telurometro", "Sismografo", "Anemometro"],
+        "respuesta_correcta": "Sismografo",
         "categoria": "Cultura general",
         "puntos": 2
     },
     {
-        "enunciado": "El océano más grande del planeta es...",
-        "opciones": ["Atlántico", "Pacífico", "Índico", "Ártico"],
-        "respuesta_correcta": "Pacífico",
+        "enunciado": "Cual es el oceano mas grande del planeta?",
+        "opciones": ["Atlantico", "Pacifico", "Indico", "Artico"],
+        "respuesta_correcta": "Pacifico",
         "categoria": "Cultura general",
         "puntos": 2
     },
     {
-        "enunciado": "El país en el que nació el filósofo Sócrates es...",
-        "opciones": ["Italia", "Turquía", "Grecia", "Egipto"],
+        "enunciado": "En que pais nacio el filosofo Socrates?",
+        "opciones": ["Italia", "Turquia", "Grecia", "Egipto"],
         "respuesta_correcta": "Grecia",
         "categoria": "Cultura general",
         "puntos": 2
