@@ -5,7 +5,9 @@ import time
 from colorama import Fore, Style
 from funciones_minimas import *
 
-def abrir_menu():
+
+def abrir_menu(nombre):
+    
     while True:
         
         print(Fore.RED + "-- DESAFIO MENTAL --" + Style.RESET_ALL)
@@ -17,20 +19,21 @@ def abrir_menu():
 
         match respuesta:
             case "1":
-                comenzar_juego()
+                comenzar_juego(nombre)
             case "2":
                 abrir_guia()
             case "3":
                 abrir_ajustes()
             case "4":
-                print("Nos vemoss!! ")
                 break
             case _:
                 print("Elegi una opcion valida")
+                limpiar_pantalla()
+                time.sleep(1)
 
 # PARTE DEL MENU
 
-def comenzar_juego():
+def comenzar_juego(nombre):
     
     limpiar_pantalla()
     print(Fore.RED + "--- JUEGO COMENZADO ---" + Style.RESET_ALL)
@@ -45,7 +48,7 @@ def comenzar_juego():
     # Pasar los acumuladores para que puedan ser actualizados por referencia si fueran mutables
     # o para que se actualicen en el bucle si las funciones devuelven el valor incrementado.
     # En este caso, iniciar_juego acumulará los retornos de las funciones de pregunta.
-    iniciar_juego(dificultad, tematica, puntaje_acumulado)
+    iniciar_juego(dificultad, tematica, puntaje_acumulado,nombre)
                    
 def elegir_tematica():
     print(Fore.BLUE + "Tematicas Disponibles : Deportes, Cultura General o Frases Populares" + Style.RESET_ALL)
@@ -103,7 +106,8 @@ def abrir_ajustes():
     limpiar_pantalla()
     
     print("--- AJUSTES ---")
-    print(" EN DESARROLLO ")
+    
+    
     input("\n ENTER para volver al menu...")
     
     limpiar_pantalla()
@@ -124,7 +128,7 @@ def matchear_tematica(tematica):
 
 #-   INICIAR JUEGO   - ################################################################################################
 
-def iniciar_juego(dificultad, tematica, puntaje_acumulado_inicial):
+def iniciar_juego(dificultad, tematica, puntaje_acumulado_inicial, nombre):
     
     puntaje_total_juego = puntaje_acumulado_inicial
     respuestas_correctas_juego = 0
@@ -150,4 +154,4 @@ def iniciar_juego(dificultad, tematica, puntaje_acumulado_inicial):
 
         loading_quieto()
 
-    terminar_juego(puntaje_total_juego, respuestas_correctas_juego, len(tematica_nueva))
+    terminar_juego(puntaje_total_juego, respuestas_correctas_juego, len(tematica_nueva) , nombre)
