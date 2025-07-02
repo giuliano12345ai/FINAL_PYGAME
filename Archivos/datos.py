@@ -20,70 +20,70 @@ ruta_archivo = "Preguntas_y_Respuestas/Archivos/archivos.json"
 
 preguntas_cultura_general = [
     {
-        "enunciado": "Cual es el pais con mas habitantes del mundo?",
+        "enunciado": "el pais con mas habitantes del mundo es...",
         "opciones": ["Estados Unidos", "India", "China", "Brasil"],
         "respuesta_correcta": "India",
         "categoria": "Cultura general",
         "puntos": 2
     },
     {
-        "enunciado": "Que planeta es conocido como el planeta rojo?",
+        "enunciado": "el planeta conocido como el planeta rojo es...",
         "opciones": ["Venus", "Marte", "Jupiter", "Saturno"],
         "respuesta_correcta": "Marte",
         "categoria": "Cultura general",
-        "puntos": 2
+        "puntos": 1
     },
     {
-        "enunciado": "Quien escribio Cien anos de soledad?",
+        "enunciado": "quien escribio Cien anos de soledad es...",
         "opciones": ["Mario Vargas Llosa", "Julio Cortazar", "Gabriel Garcia Marquez", "Isabel Allende"],
         "respuesta_correcta": "Gabriel Garcia Marquez",
         "categoria": "Cultura general",
         "puntos": 2
     },
     {
-        "enunciado": "En que continente esta Egipto?",
+        "enunciado": "el continente en el que esta Egipto es...",
         "opciones": ["Asia", "Africa", "Europa", "Oceania"],
         "respuesta_correcta": "Africa",
         "categoria": "Cultura general",
-        "puntos": 2
+        "puntos": 1
     },
     {
-        "enunciado": "Cual es el rio mas largo del mundo?",
+        "enunciado": "el rio mas largo del mundo es...",
         "opciones": ["Amazonas", "Nilo", "Yangtse", "Misisipi"],
         "respuesta_correcta": "Nilo",
         "categoria": "Cultura general",
-        "puntos": 2
+        "puntos": 3
     },
     {
-        "enunciado": "Cual es el idioma mas hablado en el mundo por numero de hablantes nativos?",
+        "enunciado": "el idioma mas hablado en el mundo por numero de hablantes nativos es...",
         "opciones": ["Ingles", "Hindi", "Espanol", "Chino mandarin"],
         "respuesta_correcta": "Chino mandarin",
         "categoria": "Cultura general",
         "puntos": 2
     },
     {
-        "enunciado": "Que cientifico desarrollo la teoria de la relatividad?",
+        "enunciado": "el cientifico que desarrollo la teoria de la relatividad es...",
         "opciones": ["Isaac Newton", "Galileo Galilei", "Albert Einstein", "Nikola Tesla"],
         "respuesta_correcta": "Albert Einstein",
         "categoria": "Cultura general",
-        "puntos": 2
+        "puntos": 1
     },
     {
-        "enunciado": "Que instrumento mide los movimientos sismicos?",
+        "enunciado": "el instrumento que mide los movimientos sismicos es...",
         "opciones": ["Barometro", "Telurometro", "Sismografo", "Anemometro"],
         "respuesta_correcta": "Sismografo",
         "categoria": "Cultura general",
-        "puntos": 2
+        "puntos": 3
     },
     {
-        "enunciado": "Cual es el oceano mas grande del planeta?",
+        "enunciado": "el oceano mas grande del planeta es...",
         "opciones": ["Atlantico", "Pacifico", "Indico", "Artico"],
         "respuesta_correcta": "Pacifico",
         "categoria": "Cultura general",
         "puntos": 2
     },
     {
-        "enunciado": "En que pais nacio el filosofo Socrates?",
+        "enunciado": "el pais en el que nacio el filosofo Socrates es...",
         "opciones": ["Italia", "Turquia", "Grecia", "Egipto"],
         "respuesta_correcta": "Grecia",
         "categoria": "Cultura general",
