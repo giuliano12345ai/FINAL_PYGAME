@@ -2,6 +2,8 @@ import os
 import time
 from datos import *
 from colorama import *
+import json
+
 
 respuestas = ["a", "b", "c", "d"]   # Lista de opciones 'a', 'b', 'c', 'd'
 
@@ -118,11 +120,52 @@ def printear_enunciado(pregunta):
     print() 
  
 # La función terminar_juego debe recibir el número total de preguntas para la temática
-def terminar_juego(puntaje_acumulado, respuestas_correctas, total_preguntas_tematica):    
+def terminar_juego(puntaje_acumulado, respuestas_correctas, total_preguntas_tematica, nombre):    
              
     limpiar_pantalla()
     print(f"Tu puntaje fue de: {puntaje_acumulado:.2f}") 
     print(Fore.YELLOW + f"Juego TERMINADO! Acertaste {respuestas_correctas} de {total_preguntas_tematica} preguntas." + Style.RESET_ALL)
     
+    calcular_y_guardar_estadisticas(puntaje_acumulado, respuestas_correctas, total_preguntas_tematica, nombre)
+    
     input("\nENTER para volver al menu...")
     limpiar_pantalla()
+   
+   
+def calcular_y_guardar_estadisticas(puntaje_acumulado, respuestas_correctas, total_preguntas_tematica, nombre):
+    with open(ruta_archivo, "r") as archivo:
+        datos = json.load(archivo)
+        
+        for intervalo in datos:
+            user = datos[intervalo]
+            nombre_user = user["nombre"]
+            if nombre_user == nombre:
+                user["ultimo_puntaje"] = puntaje_acumulado
+                user["total_respuestas_correctas"] += respuestas_correctas
+                user["total_puntaje_acumulado"] += puntaje_acumulado
+                user["total_de_veces_jugadas"] += 1
+                user["total_aciertos"] += respuestas_correctas
+                user["total_errores"] += (total_preguntas_tematica - respuestas_correctas)
+                if puntaje_acumulado > user["puntaje_max"]: 
+                    user["puntaje_max"] = puntaje_acumulado
+                
+                total_de_veces_jugadas = user["total_de_veces_jugadas"] 
+                total_aciertos = user["total_aciertos"]
+                
+                preguntas_respondidas_en_total = (total_de_veces_jugadas * total_preguntas_tematica)    
+                if preguntas_respondidas_en_total > 0:
+                    winrate = (total_aciertos / preguntas_respondidas_en_total) * 100
+                else:
+                    winrate = 0
+                user["porcentaje_winrate"] = round(winrate, 2)  
+
+                with open(ruta_archivo, "w") as archivo:
+                    json.dump(datos, archivo, indent=4) 
+                      
+     
+  
+                
+                
+             
+                
+                
