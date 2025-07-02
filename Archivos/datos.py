@@ -1,6 +1,22 @@
+# en general
 respuestas = ("a", "b", "c", "d")
+
+# en juego
 respuestas_correctas = 0
 puntaje_acumulado = 0.00   
+
+# para el jugador
+total_respuestas_correctas = 0
+total_puntaje_acumulado = 0
+total_de_veces_jugadas = 0
+total_aciertos = 0
+total_errores = 0
+puntaje_max = 0
+porcentaje_winrate = (total_aciertos * total_de_veces_jugadas) / 100 
+ultimo_puntaje = 0
+
+ruta_archivo = "Preguntas_y_Respuestas/Archivos/archivos.json"
+
 
 preguntas_cultura_general = [
     {
