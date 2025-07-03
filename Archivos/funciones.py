@@ -5,6 +5,7 @@ import time
 from colorama import Fore, Style
 from funciones_minimas import *
 
+tiempo = 120
 
 def abrir_menu(nombre):
     
@@ -133,7 +134,9 @@ def iniciar_juego(dificultad, tematica, puntaje_acumulado_inicial, nombre):
     puntaje_total_juego = puntaje_acumulado_inicial
     respuestas_correctas_juego = 0
     tematica_nueva = matchear_tematica(tematica)
-
+    
+    inicio = time.time()
+     
     for pregunta in tematica_nueva:
         limpiar_pantalla()
         
@@ -154,6 +157,7 @@ def iniciar_juego(dificultad, tematica, puntaje_acumulado_inicial, nombre):
 
         loading_quieto()
 
-        
-
-    terminar_juego(puntaje_total_juego, respuestas_correctas_juego, len(tematica_nueva) , nombre)
+    final = time.time()    
+    tiempo = final - inicio
+    
+    terminar_juego(puntaje_total_juego, respuestas_correctas_juego, len(tematica_nueva) , nombre, tiempo)

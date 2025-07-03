@@ -2,14 +2,14 @@
     "usuario1": {
         "nombre": "giuli",
         "contra": "giulo10waw",
-        "ultimo_puntaje": 107.0,
-        "total_respuestas_correctas": 29,
-        "total_puntaje_acumulado": 116.75,
-        "total_de_veces_jugadas": 6,
-        "total_aciertos": 29,
-        "total_errores": 51,
+        "ultimo_puntaje": 10.52,
+        "total_respuestas_correctas": 49,
+        "total_puntaje_acumulado": 121.52,
+        "total_de_veces_jugadas": 9,
+        "total_aciertos": 49,
+        "total_errores": 91,
         "puntaje_max": 107.0,
-        "porcentaje_winrate": 24.17,
+        "porcentaje_winrate": 27.0,
         "rango": "Plata\ud83e\udd48"
     },
     "usuario2": {
@@ -38,7 +38,7 @@
         "porcentaje_winrate": 0.0,
         "rango": "Unranked"
     },
-        "usuario4": {
+    "usuario4": {
         "nombre": "",
         "contra": "",
         "ultimo_puntaje": 0,
