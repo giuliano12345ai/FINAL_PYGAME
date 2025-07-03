@@ -3,6 +3,7 @@ import time
 from datos import *
 from colorama import *
 import json
+import csv
 
 
 respuestas = ["a", "b", "c", "d"]   # Lista de opciones 'a', 'b', 'c', 'd'
@@ -69,9 +70,14 @@ def preguntar_por_respuesta_experto(pregunta):
     # Comparamos la respuesta del usuario (ignorando mayúsculas/minúsculas con el lower)
     if respuesta_usuario.lower() == pregunta["respuesta_correcta"].lower():
         puntaje_ganado = pregunta["puntos"] * 5 # Se calcula el puntaje directamente aquí
+    else:
+        # Lógica para restar puntos cuando la respuesta es incorrecta en modo Experto
+        # Resta un punto fijo por respuesta incorrecta
+        puntaje_ganado = - (pregunta["puntos"] - 1)
+       
    
 
-    print(Fore.CYAN + "Siguiente !!" + Style.RESET_ALL)  
+        print(Fore.CYAN + "Siguiente !!" + Style.RESET_ALL)  
     return puntaje_ganado # Devolver el puntaje ganado por esta pregunta
             
 def preguntar_por_respuesta_pro_facil(respuesta_correcta_opcion, dificultad, pregunta):
@@ -83,6 +89,7 @@ def preguntar_por_respuesta_pro_facil(respuesta_correcta_opcion, dificultad, pre
         print(Fore.GREEN + "¡Correcto!" + Style.RESET_ALL)
         puntaje_ganado = calcular_puntaje(dificultad, pregunta) # Calcula el puntaje
     else:
+        puntaje_ganado = - (pregunta["puntos"] - 1)
         if dificultad == "Facil":
             print(Fore.RED + f"Incorrecto. La respuesta correcta era: {pregunta['respuesta_correcta']}" + Style.RESET_ALL)
         elif dificultad == "Pro":
@@ -162,10 +169,97 @@ def calcular_y_guardar_estadisticas(puntaje_acumulado, respuestas_correctas, tot
                 with open(ruta_archivo, "w") as archivo:
                     json.dump(datos, archivo, indent=4) 
                       
-     
-  
+
+todas = preguntas_cultura_general + preguntas_frases_deportivas + preguntas_frases_populares
+NOMBRE_ARCHIVO_CSV = "preguntas_juego.csv"
+
+def archivo_csv(texto):
+    # Convertir a cadena si no lo es (por ejemplo, si se pasa un número)
+    texto = str(texto)
+    if "," in texto or '"' in texto:
+        # Reemplazar comillas dobles por guiones para evitar conflictos
+        texto = texto.replace('"', "-")
+        # Si el texto aún contiene comas, encerrar el campo entre comillas dobles
+        if "," in texto:
+            texto = f'"{texto}"'
+    return texto
+
+with open(NOMBRE_ARCHIVO_CSV, "w", encoding="utf-8", newline="") as archivo:
+    # Crear un escritor CSV
+    escritor_csv = csv.writer(archivo)
+
+    # Escribir la fila de encabezado (nombres de las columnas)
+    encabezado = [
+        "enunciado",
+        "opcion1",
+        "opcion2",
+        "opcion3",
+        "opcion4",
+        "respuesta_correcta",
+        "categoria",
+        "puntos"
+    ]
+    escritor_csv.writerow(encabezado)
+
+    # Escribir cada pregunta en una nueva fila
+    for pregunta in todas:
+        # Preparar los datos de la fila
+        fila_datos = [
+            archivo_csv(pregunta["enunciado"]),
+            archivo_csv(pregunta["opciones"][0]),
+            archivo_csv(pregunta["opciones"][1]),
+            archivo_csv(pregunta["opciones"][2]),
+            archivo_csv(pregunta["opciones"][3]),
+            archivo_csv(pregunta["respuesta_correcta"]),
+            archivo_csv(pregunta["categoria"]),
+            archivo_csv(pregunta["puntos"]) # Los puntos se manejan como texto para archivo_csv
+        ]
+        escritor_csv.writerow(fila_datos) # Escribir la fila de datos
+
+PREGUNTAS_CSV_FILE = "preguntas_juego.csv"
+
+def cargar_preguntas_desde_csv():
+    """
+    Carga las preguntas desde el archivo CSV y las retorna como una lista de diccionarios.
+    Cada diccionario tendrá las claves: 'enunciado', 'opciones', 'respuesta_correcta',
+    'categoria', 'puntos'.
+    """
+    preguntas_cargadas = []
+    if not os.path.exists(PREGUNTAS_CSV_FILE):
+        print(Fore.RED + f"Error: El archivo '{PREGUNTAS_CSV_FILE}' no se encontró." + Style.RESET_ALL)
+        return []
+
+    with open(PREGUNTAS_CSV_FILE, 'r', encoding='utf-8', newline='') as archivo:
+        lector = csv.reader(archivo)
+        
+        for fila in lector:
+            if not fila: # Ignorar líneas en blanco
+                continue
+
+            if len(fila) >= 5: # Asegurarse de que la fila tenga suficientes columnas
+                enunciado = fila[0].strip()
+                opciones_str = fila[1].strip()
+                # Divide las opciones por " - " y limpia espacios
+                opciones = [opt.strip() for opt in opciones_str.split(' - ')]
                 
+                respuesta_correcta = fila[2].strip()
+                categoria = fila[3].strip()
                 
+                # Convierte los puntos a entero. Asume que siempre será un número válido.
+                puntos = int(fila[4].strip()) 
+
+                pregunta_dict = {
+                    "enunciado": enunciado,
+                    "opciones": opciones,
+                    "respuesta_correcta": respuesta_correcta,
+                    "categoria": categoria,
+                    "puntos": puntos
+                }
+                preguntas_cargadas.append(pregunta_dict)
+            else:
+                print(Fore.YELLOW + f"Advertencia: Fila incompleta o mal formateada en CSV: {fila}. Se omitirá." + Style.RESET_ALL)
+
+    return preguntas_cargadas
              
                 
                 

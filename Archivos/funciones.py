@@ -154,4 +154,6 @@ def iniciar_juego(dificultad, tematica, puntaje_acumulado_inicial, nombre):
 
         loading_quieto()
 
+        
+
     terminar_juego(puntaje_total_juego, respuestas_correctas_juego, len(tematica_nueva) , nombre)
