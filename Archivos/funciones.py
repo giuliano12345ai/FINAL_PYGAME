@@ -24,7 +24,7 @@ def abrir_menu(nombre):
             case "2":
                 abrir_guia()
             case "3":
-                abrir_ajustes()
+                abrir_ajustes(nombre)
             case "4":
                 break
             case _:
@@ -101,15 +101,29 @@ def abrir_guia():
     
     limpiar_pantalla()
 
-def abrir_ajustes():
-
-
+def abrir_ajustes(nombre):
     limpiar_pantalla()
     
-    print("--- AJUSTES ---")
+    with open(ruta_archivo, "r") as archivo:
+        datos = json.load(archivo)
+        
+    print(Fore.YELLOW +  "--- AJUSTES ---" + Style.RESET_ALL)
     
-    
-    input("\n ENTER para volver al menu...")
+    for intervalo in datos:
+        user = datos[intervalo]
+        nombre_us = user["nombre"]
+        if nombre == nombre_us:
+            print(Fore.RED + f"stats de {nombre} maestria: {user["rango"]}\n" + Style.RESET_ALL)
+            print(f"ultimo puntaje: {user["ultimo_puntaje"]}") 
+            print(f"respuestas correctas: {user["total_respuestas_correctas"]}")
+            print(f"puntaje: {user["total_puntaje_acumulado"]}")
+            print(f"veces jugadas: {user["total_de_veces_jugadas"]}")
+            print(f"aciertos en total: {user["total_aciertos"]}")
+            print(f"errores en total: {user["total_errores"]}")
+            print(f"maxima puntuacion: {user["puntaje_max"]}") 
+            print(f"porcentaje de winrate: {user["porcentaje_winrate"]}%") 
+
+    input(Fore.YELLOW + "\n ENTER para volver al menu..." + Style.RESET_ALL)
     
     limpiar_pantalla()
 
