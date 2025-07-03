@@ -88,8 +88,79 @@ preguntas_cultura_general = [
         "respuesta_correcta": "Grecia",
         "categoria": "Cultura general",
         "puntos": 2
+    },  
+    {
+        "enunciado": "¿En qué país se originaron los Juegos Olímpicos?",
+        "opciones": ["Italia", "Grecia", "Egipto", "Francia"],
+        "respuesta_correcta": "Grecia",
+        "categoria": "Cultura general",
+        "puntos": 2
+    },
+    {
+        "enunciado": "¿Quién pintó “La última cena”?",
+        "opciones": ["Miguel Ángel", "Rafael", "Leonardo da Vinci", "Caravaggio"],
+        "respuesta_correcta": "Leonardo da Vinci",
+        "categoria": "Cultura general",
+        "puntos": 2
+    },
+    {
+        "enunciado": "¿En qué año llegó el hombre a la Luna?",
+        "opciones": ["1965", "1969", "1972", "1959"],
+        "respuesta_correcta": "1969",
+        "categoria": "Cultura general",
+        "puntos": 2
+    },
+    {
+        "enunciado": "¿Cuál es el país más grande del mundo en superficie?",
+        "opciones": ["Canadá", "China", "Rusia", "Estados Unidos"],
+        "respuesta_correcta": "Rusia",
+        "categoria": "Cultura general",
+        "puntos": 2
+    },
+    {
+        "enunciado": "¿Cuál es la capital de Japón?",
+        "opciones": ["Osaka", "Kioto", "Tokio", "Hiroshima"],
+        "respuesta_correcta": "Tokio",
+        "categoria": "Cultura general",
+        "puntos": 2
+    },
+    {
+        "enunciado": "¿Qué continente no tiene desiertos?",
+        "opciones": ["Europa", "Oceanía", "América", "Asia"],
+        "respuesta_correcta": "Europa",
+        "categoria": "Cultura general",
+        "puntos": 2
+    },
+    {
+        "enunciado": "¿Cuántos planetas tiene el sistema solar?",
+        "opciones": ["7", "8", "9", "10"],
+        "respuesta_correcta": "8",
+        "categoria": "Cultura general",
+        "puntos": 2
+    },
+    {
+        "enunciado": "¿Quién fue el primer presidente de los Estados Unidos?",
+        "opciones": ["Abraham Lincoln", "George Washington", "Thomas Jefferson", "John Adams"],
+        "respuesta_correcta": "George Washington",
+        "categoria": "Cultura general",
+        "puntos": 2
+    },
+    {
+        "enunciado": "¿En qué ciudad se encuentra la Torre Eiffel?",
+        "opciones": ["Londres", "Madrid", "París", "Roma"],
+        "respuesta_correcta": "París",
+        "categoria": "Cultura general",
+        "puntos": 2
+    },
+    {
+        "enunciado": "¿Cuál es la capital de Australia?",
+        "opciones": ["Sídney", "Melbourne", "Canberra", "Brisbane"],
+        "respuesta_correcta": "Canberra",
+        "categoria": "Cultura general",
+        "puntos": 2
     }
 ]
+
 
 preguntas_frases_deportivas = [
     {
@@ -161,8 +232,80 @@ preguntas_frases_deportivas = [
         "respuesta_correcta": "los entrenamientos",
         "categoria": "Frases deportivas",
         "puntos": 2
+    },
+    {
+        "enunciado": "La famosa frase 'Yo no salgo a empatar un partido' fue dicha por...",
+        "opciones": ["Carlos Bilardo", "Diego Maradona", "César Luis Menotti", "Lionel Scaloni"],
+        "respuesta_correcta": "Carlos Bilardo",
+        "categoria": "Frases deportivas",
+        "puntos": 2
+    },
+    {
+        "enunciado": "'El fútbol es la cosa más importante de las cosas menos importantes' es una frase de...",
+        "opciones": ["Arrigo Sacchi", "Pep Guardiola", "Johan Cruyff", "José Mourinho"],
+        "respuesta_correcta": "Arrigo Sacchi",
+        "categoria": "Frases deportivas",
+        "puntos": 2
+    },
+    {
+        "enunciado": "'La pelota no se mancha' fue una frase célebre de...",
+        "opciones": ["Pelé", "Lionel Messi", "Diego Maradona", "Ronaldinho"],
+        "respuesta_correcta": "Diego Maradona",
+        "categoria": "Frases deportivas",
+        "puntos": 3
+    },
+    {
+        "enunciado": "'Prefiero perder un partido por goleada y no por cobardía' fue dicho por...",
+        "opciones": ["Marcelo Bielsa", "Pep Guardiola", "Carlo Ancelotti", "Luis Enrique"],
+        "respuesta_correcta": "Marcelo Bielsa",
+        "categoria": "Frases deportivas",
+        "puntos": 2
+    },
+    {
+        "enunciado": "'Ganar no es lo más importante, es lo único' es una frase atribuida a...",
+        "opciones": ["Zinedine Zidane", "Vince Lombardi", "Sir Alex Ferguson", "Luis Aragonés"],
+        "respuesta_correcta": "Vince Lombardi",
+        "categoria": "Frases deportivas",
+        "puntos": 2
+    },
+    {
+        "enunciado": "'Jugamos como nunca, perdimos como siempre' se usa comúnmente para referirse a...",
+        "opciones": ["Brasil", "Argentina", "México", "Colombia"],
+        "respuesta_correcta": "México",
+        "categoria": "Frases deportivas",
+        "puntos": 1
+    },
+    {
+        "enunciado": "'El fútbol es un deporte que inventaron los ingleses y en el que siempre ganan los alemanes' fue dicha por...",
+        "opciones": ["Gary Lineker", "David Beckham", "Franz Beckenbauer", "Bobby Charlton"],
+        "respuesta_correcta": "Gary Lineker",
+        "categoria": "Frases deportivas",
+        "puntos": 3
+    },
+    {
+        "enunciado": "'No hay nada más lindo que la sonrisa de un hincha' fue dicha por...",
+        "opciones": ["Lionel Messi", "Carlos Tévez", "Paulo Dybala", "Ángel Di María"],
+        "respuesta_correcta": "Carlos Tévez",
+        "categoria": "Frases deportivas",
+        "puntos": 1
+    },
+    {
+        "enunciado": "'Con trabajo y humildad se logran grandes cosas' fue una frase repetida por...",
+        "opciones": ["Lionel Messi", "Marcelo Gallardo", "Lionel Scaloni", "Javier Mascherano"],
+        "respuesta_correcta": "Lionel Scaloni",
+        "categoria": "Frases deportivas",
+        "puntos": 2
+    },
+    {
+        "enunciado": "'El fútbol es dinámica de lo impensado' fue una frase de...",
+        "opciones": ["Víctor Hugo Morales", "Osvaldo Zubeldía", "Dante Panzeri", "Ángel Labruna"],
+        "respuesta_correcta": "Dante Panzeri",
+        "categoria": "Frases deportivas",
+        "puntos": 3
     }
 ]
+
+
 
 preguntas_frases_populares = [
     {
@@ -234,5 +377,76 @@ preguntas_frases_populares = [
         "respuesta_correcta": "sacaran los ojos",
         "categoria": "Frases populares",
         "puntos": 2
+    },
+    {
+        "enunciado": "'No por mucho madrugar...' se completa con...",
+        "opciones": ["se amanece más temprano", "alcanza el éxito", "sale el sol", "se duerme mejor"],
+        "respuesta_correcta": "amanece más temprano",
+        "categoria": "Frases populares",
+        "puntos": 1
+    },
+    {
+        "enunciado": "'Camarón que se duerme...' termina con...",
+        "opciones": ["pierde el rumbo", "se lo come el tiburón", "se lo lleva la corriente", "no gana la marea"],
+        "respuesta_correcta": "se lo lleva la corriente",
+        "categoria": "Frases populares",
+        "puntos": 1
+    },
+    {
+        "enunciado": "'A enemigo que huye...' se completa con...",
+        "opciones": ["puente de plata", "ni agua", "mala cara", "espalda firme"],
+        "respuesta_correcta": "puente de plata",
+        "categoria": "Frases populares",
+        "puntos": 2
+    },
+    {
+        "enunciado": "'El que ríe último...' se completa con...",
+        "opciones": ["ríe mejor", "gana siempre", "llora menos", "pierde el miedo"],
+        "respuesta_correcta": "ríe mejor",
+        "categoria": "Frases populares",
+        "puntos": 1
+    },
+    {
+        "enunciado": "'Haz bien y...' se completa con...",
+        "opciones": ["no mires a quién", "Dios te ayudará", "recibirás bien", "serás feliz"],
+        "respuesta_correcta": "no mires a quién",
+        "categoria": "Frases populares",
+        "puntos": 1
+    },
+    {
+        "enunciado": "'Cuando el río suena...' se completa con...",
+        "opciones": ["es porque piedras trae", "es señal de tormenta", "alguien se ahoga", "corre el agua"],
+        "respuesta_correcta": "es porque piedras trae",
+        "categoria": "Frases populares",
+        "puntos": 2
+    },
+    {
+        "enunciado": "'Dime con quién andas y...' se completa con...",
+        "opciones": ["te diré si te conviene", "te evitaré", "te juzgaré", "te diré quién eres"],
+        "respuesta_correcta": "te diré quién eres",
+        "categoria": "Frases populares",
+        "puntos": 2
+    },
+    {
+        "enunciado": "El que mucho abarca...",
+        "opciones": ["nada aprieta", "todo lo consigue", "se cansa", "poco aprende"],
+        "respuesta_correcta": "nada aprieta",
+        "categoria": "Frases populares",
+        "puntos": 2
+    },
+    {
+        "enunciado": "A palabras necias...",
+        "opciones": ["oídos sordos", "respuestas sabias", "paciencia", "buen juicio"],
+        "respuesta_correcta": "oídos sordos",
+        "categoria": "Frases populares",
+        "puntos": 2
+    },
+    {
+        "enunciado": "Perro que ladra...",
+        "opciones": ["no muerde", "es molesto", "llama la atención", "anda suelto"],
+        "respuesta_correcta": "no muerde",
+        "categoria": "Frases populares",
+        "puntos": 1
     }
 ]
+
