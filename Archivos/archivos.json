@@ -2,14 +2,15 @@
     "usuario1": {
         "nombre": "giuli",
         "contra": "giulo10waw",
-        "ultimo_puntaje": 6.0,
-        "total_respuestas_correctas": 11,
-        "total_puntaje_acumulado": 16.5,
-        "total_de_veces_jugadas": 4,
-        "total_aciertos": 11,
-        "total_errores": 29,
+        "ultimo_puntaje": -6.75,
+        "total_respuestas_correctas": 17,
+        "total_puntaje_acumulado": 9.75,
+        "total_de_veces_jugadas": 5,
+        "total_aciertos": 17,
+        "total_errores": 43,
         "puntaje_max": 10.5,
-        "porcentaje_winrate": 27.5
+        "porcentaje_winrate": 17.0
+
     },
     "usuario2": {
         "nombre": "tobi",

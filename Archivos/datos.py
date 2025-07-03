@@ -15,7 +15,7 @@ puntaje_max = 0
 porcentaje_winrate = (total_aciertos * total_de_veces_jugadas) / 100 
 ultimo_puntaje = 0
 
-ruta_archivo = "Preguntas_y_Respuestas/Archivos/archivos.json"
+ruta_archivo = "Archivos/archivos.json"
 
 
 preguntas_cultura_general = [
