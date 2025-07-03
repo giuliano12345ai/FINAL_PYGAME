@@ -164,10 +164,20 @@ def calcular_y_guardar_estadisticas(puntaje_acumulado, respuestas_correctas, tot
                     winrate = (total_aciertos / preguntas_respondidas_en_total) * 100
                 else:
                     winrate = 0
-                user["porcentaje_winrate"] = round(winrate, 2)  
-
+                user["porcentaje_winrate"] = round(winrate, 0)  
+                
+                if user["total_de_veces_jugadas"] >= 5:
+                    if user["porcentaje_winrate"] < 20:
+                        user["rango"] = "Bronce🥉"
+                    elif user["porcentaje_winrate"] < 40:
+                        user["rango"] = "Plata🥈"
+                    elif user["porcentaje_winrate"] < 60:
+                        user["rango"] = "Oro🥇"
+                    else:
+                        user["rango"] = "Leyenda💎"       
+              
                 with open(ruta_archivo, "w") as archivo:
-                    json.dump(datos, archivo, indent=4) 
+                    json.dump(datos, archivo, indent= 4)
                       
 
 todas = preguntas_cultura_general + preguntas_frases_deportivas + preguntas_frases_populares

@@ -10,9 +10,12 @@ with open(ruta_archivo, "r") as archivo:
 
 
 def iniciar_sesion(datos):
+    with open(ruta_archivo, "r") as archivo:
+        datos = json.load(archivo)
+        
     limpiar_pantalla()
     print(Fore.YELLOW + "Seleccioná una casilla.\n" + Style.RESET_ALL)
-    print(Back.GREEN + f"Usuario  - {'Nombre':<10}|{'Puntaje Maximo':<20}|{'Ultimo Puntaje':<20}|{'Winrate'} " + Style.RESET_ALL)
+    print(Back.GREEN + f"Usuario  - {'Nombre':<10}|{'Puntaje Maximo':<20}|{'Ultimo Puntaje':<15}|{'Winrate':<20}" + Style.RESET_ALL)
     
     for intervalo in datos:
         user = datos[intervalo]
@@ -21,11 +24,14 @@ def iniciar_sesion(datos):
         puntaje_max = user["puntaje_max"]
         winrate = user["porcentaje_winrate"]
         disponible = Fore.BLACK + "Disponible" + Style.RESET_ALL
-
+        porcentaje = Fore.CYAN + Back.BLACK + "%" 
+        rango = user["rango"]
+        
+        
         if nombre == "":
-            print(Fore.CYAN + Back.BLACK + f"{intervalo} - {disponible:<10}{Fore.CYAN + Back.BLACK}|{puntaje_max:<20}|{puntaje:<20}|{winrate:<20} " + Style.RESET_ALL)
+            print(Fore.CYAN + Back.BLACK + f"{intervalo} - {disponible:<10}{Fore.CYAN + Back.BLACK}|{puntaje_max:<20}|{puntaje:<15}|{winrate} - {rango} " + Style.RESET_ALL)
         else:
-            print(Fore.CYAN + Back.BLACK + f"{intervalo} - {nombre:<10}|{puntaje_max:<20}|{puntaje:<20}|{winrate}%" + Style.RESET_ALL)
+            print(Fore.CYAN + Back.BLACK + f"{intervalo} - {nombre:<10}|{puntaje_max:<20}|{puntaje:<15}|{winrate}{porcentaje} - {rango} " + Style.RESET_ALL)
     print()
     eleccion_jugador = abrir_menu_eleccion()
     respuesta_del_menu(eleccion_jugador, datos)

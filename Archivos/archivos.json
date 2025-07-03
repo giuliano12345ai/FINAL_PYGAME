@@ -2,27 +2,28 @@
     "usuario1": {
         "nombre": "giuli",
         "contra": "giulo10waw",
-        "ultimo_puntaje": -6.75,
-        "total_respuestas_correctas": 17,
-        "total_puntaje_acumulado": 9.75,
-        "total_de_veces_jugadas": 5,
-        "total_aciertos": 17,
-        "total_errores": 43,
-        "puntaje_max": 10.5,
-        "porcentaje_winrate": 17.0
-
+        "ultimo_puntaje": 107.0,
+        "total_respuestas_correctas": 29,
+        "total_puntaje_acumulado": 116.75,
+        "total_de_veces_jugadas": 6,
+        "total_aciertos": 29,
+        "total_errores": 51,
+        "puntaje_max": 107.0,
+        "porcentaje_winrate": 24.17,
+        "rango": "Plata\ud83e\udd48"
     },
     "usuario2": {
         "nombre": "tobi",
         "contra": "123",
-        "ultimo_puntaje": 84.0,
-        "total_respuestas_correctas": 99,
-        "total_puntaje_acumulado": 711.78,
-        "total_de_veces_jugadas": 11,
-        "total_aciertos": 99,
-        "total_errores": 11,
+        "ultimo_puntaje": 17.0,
+        "total_respuestas_correctas": 117,
+        "total_puntaje_acumulado": 728.78,
+        "total_de_veces_jugadas": 12,
+        "total_aciertos": 117,
+        "total_errores": 13,
         "puntaje_max": 86.0,
-        "porcentaje_winrate": 90.0
+        "porcentaje_winrate": 49.0,
+        "rango": "Oro\ud83e\udd47"
     },
     "usuario3": {
         "nombre": "",
@@ -34,6 +35,20 @@
         "total_aciertos": 0,
         "total_errores": 0,
         "puntaje_max": 0,
-        "porcentaje_winrate": 0.0
+        "porcentaje_winrate": 0.0,
+        "rango": "Unranked"
+    },
+        "usuario4": {
+        "nombre": "",
+        "contra": "",
+        "ultimo_puntaje": 0,
+        "total_respuestas_correctas": 0,
+        "total_puntaje_acumulado": 0,
+        "total_de_veces_jugadas": 0,
+        "total_aciertos": 0,
+        "total_errores": 0,
+        "puntaje_max": 0,
+        "porcentaje_winrate": 0.0,
+        "rango": "Unranked"
     }
 }
