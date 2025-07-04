@@ -6,9 +6,10 @@ import json
 import csv
 from funciones_basicas import *
 
-ruta_archivo = "Preguntas_y_Respuestas/Archivos/archivos.json"
+ruta_archivo = "Archivos/archivos.json"
 respuestas = ["a", "b", "c", "d"]  
 
+# PRINTEA EL ENUNCIADO CON LAS OPCIONES (DEPENDE)
 def printear_enunciado(pregunta): # Muestra el Enunciado de cada pregunta.
     print("Pregunta:")
     print(Fore.BLUE + pregunta["enunciado"] + Style.RESET_ALL)
@@ -163,9 +164,10 @@ def calcular_y_guardar_estadisticas(puntaje_acumulado, respuestas_correctas, tot
                 with open(ruta_archivo, "w") as archivo:
                     json.dump(datos, archivo, indent= 4)
 
-PREGUNTAS_CSV_FILE = "preguntas_juego.csv"
 
-# --- LA FUNCIÓN cargar_preguntas_desde_csv (ESTA ES LA QUE DEBES COPIAR Y PEGAR) ---
+
+# CSV COMANDOS --------------------------
+PREGUNTAS_CSV_FILE = "preguntas_juego.csv"
 def cargar_preguntas_desde_csv():
     preguntas_cargadas = []
 
@@ -202,15 +204,6 @@ def cargar_preguntas_desde_csv():
             except KeyError as e:
                 print(Fore.YELLOW + f"Advertencia: Fila con clave faltante en CSV: {e}. Fila: {fila_dict}. Se omitirá." + Style.RESET_ALL)
     return preguntas_cargadas
-
-
-
-
-
-
-
-
-
 
 # todas = preguntas_cultura_general + preguntas_frases_deportivas + preguntas_frases_populares
 # NOMBRE_ARCHIVO_CSV = "preguntas_juego.csv"

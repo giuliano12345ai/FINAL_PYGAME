@@ -3,7 +3,8 @@ from colorama import *
 from funciones import abrir_menu
 from funciones_minimas import limpiar_pantalla
 
-ruta_archivo = "Preguntas_y_Respuestas/Archivos/archivos.json"
+ruta_archivo = "Archivos/archivos.json"
+
 
 with open(ruta_archivo, "r") as archivo:
     datos = json.load(archivo)

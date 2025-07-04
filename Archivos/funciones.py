@@ -4,6 +4,7 @@ import sys
 import time
 from colorama import Fore, Style
 from funciones_minimas import *
+from boss import empezar_boss
 
 tiempo = 120
 
@@ -149,6 +150,8 @@ def iniciar_juego(dificultad, tematica, puntaje_acumulado_inicial, nombre):
     respuestas_correctas_juego = 0
     tematica_nueva = matchear_tematica(tematica)
     
+    cantidad_respuestas_seguidas = 0
+    
     inicio = time.time()
      
     for pregunta in tematica_nueva:
@@ -164,8 +167,18 @@ def iniciar_juego(dificultad, tematica, puntaje_acumulado_inicial, nombre):
         else: # Facil o Pro
             puntaje_ganado_pregunta = preguntar_por_respuesta_pro_facil(respuesta_correcta_opcion, dificultad, pregunta)
         
+        
+        if dificultad == "Experto":
+           ejecutar_boss = 4
+        else: 
+           ejecutar_boss = 3
+           
         if puntaje_ganado_pregunta > 0:
             respuestas_correctas_juego += 1
+            cantidad_respuestas_seguidas += 1
+        
+        if cantidad_respuestas_seguidas == ejecutar_boss:
+            empezar_boss(nombre)
         
         puntaje_total_juego += puntaje_ganado_pregunta
 
