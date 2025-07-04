@@ -128,8 +128,6 @@ def abrir_ajustes(nombre):
     
     limpiar_pantalla()
 
-######################
-
 def matchear_tematica(tematica):
     
         match tematica:
@@ -144,7 +142,7 @@ def matchear_tematica(tematica):
 
 #-   INICIAR JUEGO   - ################################################################################################
 
-def iniciar_juego(dificultad, tematica, puntaje_acumulado_inicial, nombre):
+def iniciar_juego(dificultad, tematica, puntaje_acumulado_inicial, nombre, enunciados_boss):
     
     puntaje_total_juego = puntaje_acumulado_inicial
     respuestas_correctas_juego = 0
@@ -177,7 +175,7 @@ def iniciar_juego(dificultad, tematica, puntaje_acumulado_inicial, nombre):
             cantidad_respuestas_seguidas += 1
         
         if cantidad_respuestas_seguidas == ejecutar_boss:
-            ejecutar_boss = 0
+            cantidad_respuestas_seguidas = 0
             empezar_boss(nombre, dificultad)
         
         puntaje_total_juego += puntaje_ganado_pregunta

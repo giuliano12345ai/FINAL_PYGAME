@@ -136,17 +136,17 @@ def calcular_y_guardar_estadisticas(puntaje_acumulado, respuestas_correctas, tot
 
 
 
-# CSV COMANDOS --------------------------
-PREGUNTAS_CSV_FILE = "preguntas_juego.csv"
-def cargar_preguntas_desde_csv():
-    preguntas_cargadas = []
+# CSV COMANDOS ---------------
 
-    if not os.path.exists(PREGUNTAS_CSV_FILE):
-        print(Fore.RED + f"Error: El archivo '{PREGUNTAS_CSV_FILE}' no se encontró. No se pudieron cargar preguntas." + Style.RESET_ALL)
+def cargar_preguntas_desde_csv(preguntas = "preguntas_juego.csv"):
+    preguntas_cargadas = []
+ 
+    if not os.path.exists(preguntas):
+        print(Fore.RED + f"Error: El archivo '{preguntas}' no se encontró. No se pudieron cargar preguntas." + Style.RESET_ALL)
         return []
 
     # Abrir el archivo y leerlo con csv.DictReader
-    with open(PREGUNTAS_CSV_FILE, 'r', encoding='utf-8', newline='') as archivo_csv:
+    with open(preguntas, 'r', encoding='utf-8', newline='') as archivo_csv:
         lector = csv.DictReader(archivo_csv)
 
         for fila_dict in lector:

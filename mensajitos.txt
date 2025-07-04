@@ -3,36 +3,21 @@
 - LEER PREGUNTAS CSV y pasarlo a las funciones.
 - CARGAR CONFIGURACION desde JSON.
 - Pasar la configuracion al juego.
-- Mejorar Jugabilidad (si es necesario).
 
-HACER LA GUIA   \\\\
-AGREGAR BOSS \\\\razonamiento matematico  facil- c/2  , pro c/3 , experto c/4 (tiempo)
-PREGUNTAS RANDOM \\\
-
-AGREGAR TIEMPO PROMEDIO PARA RESPONDER.
-
+HACER LA GUIA 
 
 AGREGAR UN "LORE"  SI HAY TIEMPO...
 
-        <<--- COSAS PARA AGREGAR --->>
-
-IDEAS:  BOSS CADA TANTAS PREGUNTAS + MULTIPLICADOR
-
-
-   idea boss.
-
-   facil/pro : pregunta 1 , abc   pregunta2 , abc
-   al responder 3 preguntas correctas en consecutivo.
-   BOSS, el boss es una pregunta de dificultad experto, y al responderla bien
-   BOOST de 5 segundos, las respuestas en el BOOST multiplican los puntos ganados
-   por respuesta.
-
-   experto : enunciado.
-
-   al responder 4 preguntas correctas en consecutivo.
-   BOSS, el boss 
-
+        <<--- COSAS PARA TERMINAR --->>
 
 . arreglar registrarse, modularizar iniciar juego, modularizar el menu.
 . crear mini juego con matrices.
-.
+. hacer que las preguntas sean RANDOM.
+. añadir EXIT, en caso de querer suspender el juego, RESTA PUNTOS.
+. Terminar BOSS, (Restar enunciados al responderlos, agregar un x2 y sumarlos a las stats)
+. mejorar Jugabilidad e interaccion con el usuario.
+
+
+. sacar variables globales ENEMIGO DE GER
+. banderapara las respuestas la pasamos 
+  por parametrocuando llamemos ala funcion puntaje

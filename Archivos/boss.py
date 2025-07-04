@@ -1,10 +1,9 @@
 from colorama import *
 import time
 from funciones import *
-from datos import enunciados_boss
 from funciones_basicas import loading_quieto
 
-def empezar_boss(nombre, dificultad):
+def empezar_boss(nombre, dificultad, enunciados_boss):
     limpiar_pantalla()
 
     jefe =""""
@@ -41,9 +40,9 @@ def empezar_boss(nombre, dificultad):
     loading_quieto()
     time.sleep(3)    
     limpiar_pantalla()
-    preguntas_boss(dificultad)
+    preguntas_boss(dificultad, enunciados_boss)
 
-def preguntas_boss(dificultad):
+def preguntas_boss(dificultad, enunciados_boss):
     dificultad
     
     for i in enunciados_boss:
@@ -53,10 +52,15 @@ def preguntas_boss(dificultad):
         print(Fore.RED + enunciado + Style.RESET_ALL)   
         print()
         respuesta = input(Fore.YELLOW + "Escribi la respuesta al Dr: " + Style.RESET_ALL)
+        
         if respuesta == i["respuesta_correcta"]:
            print(Fore.GREEN + "EXCELENTE !" + Style.RESET_ALL)
            print(Fore.YELLOW + "obtienes un boost de x2 de puntaje" + Style.RESET_ALL) 
            break
+        
         else:
            break   
+     
+#DR.SANO
+#DR.GONZA     
            
