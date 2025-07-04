@@ -1,14 +1,11 @@
 import json
 from colorama import *
 from funciones import abrir_menu
-from funciones_minimas import limpiar_pantalla
+from funciones_basicas import limpiar_pantalla 
+from funciones_minimas import  ruta_archivo
 import time
 
-ruta_archivo = "Archivos/archivos.json"
-with open(ruta_archivo, "r") as archivo:
-    datos = json.load(archivo)
-
-def iniciar_sesion(datos):
+def iniciar_sesion():
     with open(ruta_archivo, "r") as archivo:
         datos = json.load(archivo)
         
@@ -22,17 +19,16 @@ def iniciar_sesion(datos):
         puntaje = user["ultimo_puntaje"]
         puntaje_max = user["puntaje_max"]
         winrate = user["porcentaje_winrate"]
-        disponible = Fore.BLACK + "Disponible" + Style.RESET_ALL
         porcentaje = Fore.CYAN + Back.BLACK + "%" 
         rango = user["rango"]
-        
+        barra = Fore.CYAN + "|" + Fore.BLACK
         
         if nombre == "":
-            print(Fore.CYAN + Back.BLACK + f"{intervalo} - {disponible:<10}{Fore.CYAN + Back.BLACK}|{puntaje_max:<20}|{puntaje:<15}|{winrate} - {rango} " + Style.RESET_ALL)
+            print(Fore.BLACK  + f"{intervalo} - {"disponible":<10}{barra}{puntaje_max:<20}{barra}{puntaje:<15}{barra}{winrate} - {rango} " + Style.RESET_ALL)
         else:
-            print(Fore.CYAN + Back.BLACK + f"{intervalo} - {nombre:<10}|{puntaje_max:<20}|{puntaje:<15}|{winrate}{porcentaje} - {rango} " + Style.RESET_ALL)
-    print()
-    eleccion_jugador = abrir_menu_eleccion()
+            print(Fore.CYAN + f"{intervalo} - {nombre:<10}|{puntaje_max:<20}|{puntaje:<15}|{winrate}{porcentaje} - {rango} " + Style.RESET_ALL)
+    print(Fore.YELLOW + "-" * 80 + Style.RESET_ALL )
+    eleccion_jugador = abrir_menu_eleccion(datos)
     respuesta_del_menu(eleccion_jugador, datos)
      
 def pedir_contra(nombre, contraseña, datos):
@@ -53,7 +49,7 @@ def pedir_contra(nombre, contraseña, datos):
             intentos -= 1
             print(f"Incorrecta. Te quedan {intentos} intentos.")
     print("Te quedaste sin intentos...")
-    iniciar_sesion(datos)
+    iniciar_sesion()
 
 def contraseña_tachada(contraseña):
     return contraseña[0] + "*" * (len(contraseña) - 1)
@@ -62,7 +58,7 @@ def abrir_juego():
     with open(ruta_archivo, "r") as archivo:
         datos = json.load(archivo)
 
-    limpiar_pantalla()
+    
     while True:
         espacio_disponible = False
         for i in datos:
@@ -83,17 +79,18 @@ def abrir_juego():
         match inicio_registro:
             case "a":
                 limpiar_pantalla()
-                iniciar_sesion(datos)
+                iniciar_sesion()
             case "b":
                 if espacio_disponible:
                     limpiar_pantalla()
                     registrarse(datos)
                 else:
-                    print("No hay espacios disponibles para registrarse!")    
+                    limpiar_pantalla()
+                    print(Fore.YELLOW + "No hay espacios disponibles para registrarse!" + Style.RESET_ALL)    
             case _:
                 print("¡Elegí una opción válida! (a/b)")
 
-def abrir_menu_eleccion():
+def abrir_menu_eleccion(datos):
 
     print("seleccionar usuario")
     print("Enter para volver ..\n")
@@ -160,11 +157,11 @@ def crear_usuario(nombre, contraseña, datos):
             limpiar_pantalla()
             print("Usuario creado exitosamente!")
             time.sleep(1)
-            iniciar_sesion(datos)
+            iniciar_sesion()
             return
 
     print("No hay espacios disponibles para nuevos usuarios.")
-    iniciar_sesion(datos)
+    iniciar_sesion()
 
 def elegir_usuario(datos):
     while True:

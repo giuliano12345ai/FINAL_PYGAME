@@ -1,7 +1,7 @@
 #ruta_archivo = "Preguntas_y_Respuestas/Archivos/archivos.json"
 #ruta_archivo = "Archivos/archivos.json"
 
-from funciones_minimas import cargar_preguntas_desde_csv
+from cargar_preguntas import cargar_preguntas_desde_csv
 
 respuestas = ("a", "b", "c", "d")
 
@@ -29,155 +29,116 @@ preguntas_frases_populares = [
     p for p in todas_las_preguntas_del_csv if p["categoria"] == "Frases populares"
 ]
 
-enunciados_boss = [
-    {
-        "enunciado": "Si Juan tiene el doble de edad que Ana y la suma de sus edades es 36, entonces la edad de Ana es...",
-        "opcion_1": "10",
-        "opcion_2": "12",
-        "opcion_3": "14",
-        "opcion_4": "18",
-        "respuesta_correcta": "12",
-        "categoria": "Razonamiento matematico",
-        "puntos": 2
+from colorama import *
+enunciados_boss = {
+    "dr_insano": {
+        "nombre": "Dr.Insano👿",
+        "dibujo": Fore.RED + """" 
+            \ __________ /      
+             · --.  .-- ·
+            | (o)/  \(o) |
+            |     /\     |        
+            \__|IIIIII|__/
+             | \IIIIII/ |
+             \__________/          
+        """ + Style.RESET_ALL, 
+        "dibujo_abierto": Fore.RED +""""
+            \ __________ /      
+             · --.  .-- ·
+            | (o)/  \(o) |
+            |     /\     |        
+            \__|IIIIII|__/
+             | |      | |
+             | \IIIIII/ |
+             \__________/          
+        """ + Style.RESET_ALL, 
+        "porcentaje": 30,
+        "categoria": "Razonamiento matemático",
+        "preguntas": [
+            {
+                "enunciado": "Si Juan tiene el doble de edad que Ana y la suma de sus edades es 36, entonces la edad de Ana es...",
+                "opciones": ["10", "12", "14", "18"],
+                "respuesta_correcta": "12",
+                "puntos": 2
+            },
+            {
+                "enunciado": "Un número más su triple da 48. Ese número es...",
+                "opciones": ["12", "16", "18", "24"],
+                "respuesta_correcta": "12",
+                "puntos": 2
+            },
+            {
+                "enunciado": "Un número multiplicado por 6 da 72. Ese número es...",
+                "opciones": ["10", "12", "14", "16"],
+                "respuesta_correcta": "12",
+                "puntos": 1
+            },
+            {
+                "enunciado": "Si restás 15 a un número y el resultado es 5, ese número es...",
+                "opciones": ["10", "15", "20", "25"],
+                "respuesta_correcta": "20",
+                "puntos": 1
+            },
+            {
+                "enunciado": "Si duplicás un número y le sumás 10, da 34. ¿Cuál es el número?",
+                "opciones": ["10", "11", "12", "13"],
+                "respuesta_correcta": "12",
+                "puntos": 2
+            }
+        ]
     },
-    {
-        "enunciado": "Si un tren viaja a 60 km por hora y recorre 180 km, el tiempo que tarda en llegar es...",
-        "opcion_1": "2",
-        "opcion_2": "3",
-        "opcion_3": "4",
-        "opcion_4": "5",
-        "respuesta_correcta": "3",
-        "categoria": "Razonamiento matematico",
-        "puntos": 2
-    },
-    {
-        "enunciado": "Un numero mas su triple da 48. Ese numero es...",
-        "opcion_1": "12",
-        "opcion_2": "16",
-        "opcion_3": "18",
-        "opcion_4": "24",
-        "respuesta_correcta": "12",
-        "categoria": "Razonamiento matematico",
-        "puntos": 2
-    },
-    {
-        "enunciado": "Un auto consume 8 litros cada 100 km. Cuantos litros usara para recorrer 250 km?",
-        "opcion_1": "20",
-        "opcion_2": "18",
-        "opcion_3": "16",
-        "opcion_4": "22",
-        "respuesta_correcta": "20",
-        "categoria": "Razonamiento matematico",
-        "puntos": 2
-    },
-    {
-        "enunciado": "En una bolsa hay 5 bolas rojas y 7 azules. La probabilidad de sacar una bola azul es...",
-        "opcion_1": "5/12",
-        "opcion_2": "7/12",
-        "opcion_3": "1/2",
-        "opcion_4": "2/5",
-        "respuesta_correcta": "7/12",
-        "categoria": "Razonamiento matematico",
-        "puntos": 2
-    },
-    {
-        "enunciado": "Si un producto cuesta 120 y tiene un descuento del 25 por ciento, el precio final es...",
-        "opcion_1": "100",
-        "opcion_2": "90",
-        "opcion_3": "85",
-        "opcion_4": "95",
-        "respuesta_correcta": "90",
-        "categoria": "Razonamiento matematico",
-        "puntos": 2
-    },
-    {
-        "enunciado": "Si Pedro corre 3 km en 20 minutos, cuantos km recorrera en 1 hora al mismo ritmo?",
-        "opcion_1": "6",
-        "opcion_2": "7.5",
-        "opcion_3": "9",
-        "opcion_4": "10",
-        "respuesta_correcta": "9",
-        "categoria": "Razonamiento matematico",
-        "puntos": 2
-    },
-    {
-        "enunciado": "Un numero multiplicado por 6 da 72. Ese numero es...",
-        "opcion_1": "10",
-        "opcion_2": "12",
-        "opcion_3": "14",
-        "opcion_4": "16",
-        "respuesta_correcta": "12",
-        "categoria": "Razonamiento matematico",
-        "puntos": 1
-    },
-    {
-        "enunciado": "Si 4 personas hacen un trabajo en 6 dias, cuantos dias les tomaria a 2 personas?",
-        "opcion_1": "10",
-        "opcion_2": "12",
-        "opcion_3": "6",
-        "opcion_4": "8",
-        "respuesta_correcta": "12",
-        "categoria": "Razonamiento matematico",
-        "puntos": 2
-    },
-    {
-        "enunciado": "Si hoy es martes, dentro de 17 dias sera...",
-        "opcion_1": "viernes",
-        "opcion_2": "jueves",
-        "opcion_3": "sabado",
-        "opcion_4": "domingo",
-        "respuesta_correcta": "sabado",
-        "categoria": "Razonamiento matematico",
-        "puntos": 1
-    },
-    {
-        "enunciado": "Un estudiante obtiene 70, 85 y 95 en tres examenes. Su promedio es...",
-        "opcion_1": "83.3",
-        "opcion_2": "85",
-        "opcion_3": "80",
-        "opcion_4": "82",
-        "respuesta_correcta": "83.3",
-        "categoria": "Razonamiento matematico",
-        "puntos": 2
-    },
-    {
-        "enunciado": "Un rectangulo tiene 6 metros de largo y 4 metros de ancho. Su area es...",
-        "opcion_1": "20",
-        "opcion_2": "24",
-        "opcion_3": "26",
-        "opcion_4": "28",
-        "respuesta_correcta": "24",
-        "categoria": "Razonamiento matematico",
-        "puntos": 1
-    },
-    {
-        "enunciado": "Si un celular baja su precio un 40 por ciento y ahora cuesta 300, su precio original era...",
-        "opcion_1": "400",
-        "opcion_2": "500",
-        "opcion_3": "450",
-        "opcion_4": "600",
-        "respuesta_correcta": "500",
-        "categoria": "Razonamiento matematico",
-        "puntos": 3
-    },
-    {
-        "enunciado": "Una tienda tiene oferta 3x2 en remeras de 150. Cuanto pagare por 3 remeras?",
-        "opcion_1": "150",
-        "opcion_2": "300",
-        "opcion_3": "450",
-        "opcion_4": "350",
-        "respuesta_correcta": "300",
-        "categoria": "Razonamiento matematico",
-        "puntos": 2
-    },
-    {
-        "enunciado": "Si un auto tarda 2 horas en ir y 3 en volver, el tiempo total del viaje es...",
-        "opcion_1": "4",
-        "opcion_2": "5",
-        "opcion_3": "6",
-        "opcion_4": "3.5",
-        "respuesta_correcta": "5",
-        "categoria": "Razonamiento matematico",
-        "puntos": 1
+    "jefe_gonza": {
+        "nombre": "Profesor Gonza👨‍🎓",
+        "dibujo":Fore.GREEN + """"
+            ,--.       ,--.
+           ((O ))-._.-(( O))
+            \__/       \__/
+            /   _______   \.
+           | _||  __.  ||_ |
+           \___\_______/___/        
+        """ + Style.RESET_ALL, 
+        "dibujo_abierto":Fore.GREEN +""""
+            ,--.       ,--.
+           ((O ))-._.-(( O))
+            \__/       \__/
+            /   _______   \.
+           | _||       ||_ |
+           |   |  ( )  |   |
+           \___\_______/___/       
+        """+ Style.RESET_ALL, 
+        "porcentaje": 35,
+        "categoria": "Programacion",
+        "preguntas": [
+        {
+            "enunciado": "¿Que tipo de dato **no permite elementos repetidos**?",
+            "opciones": ["list", "tuple", "set", "dict"],
+            "respuesta_correcta": "set",
+            "puntos": 2
+        },
+        {
+            "enunciado": "¿Qué estructura es **inmutable**?",
+            "opciones": ["list", "tuple", "set", "dict"],
+            "respuesta_correcta": "tuple",
+            "puntos": 2
+        },
+        {
+            "enunciado": "¿Qué palabra clave se usa para **definir una función** en Python?",
+            "opciones": ["def", "fun", "function", "lambda"],
+            "respuesta_correcta": "def",
+            "puntos": 1
+        },
+        {
+            "enunciado": "¿Cuál es el resultado del tipo de dato de `type(True)`?",
+            "opciones": ["bool", "str", "int", "list"],
+            "respuesta_correcta": "bool",
+            "puntos": 2
+        },
+        {
+            "enunciado": "¿Qué letra representa comúnmente a una **variable iteradora** en un bucle `for`?",
+            "opciones": ["x", "i", "v", "z"],
+            "respuesta_correcta": "i",
+            "puntos": 1
+        }
+        ]
     }
-]
+}

@@ -1,12 +1,11 @@
-from datos import preguntas_frases_populares, preguntas_frases_deportivas, preguntas_cultura_general
-import os
-import sys
+from datos import enunciados_boss
 import time
 from colorama import Fore, Style
 from funciones_minimas import *
 from boss import empezar_boss
-
-tiempo = 120
+from datos import preguntas_cultura_general,preguntas_frases_deportivas,preguntas_frases_populares
+import random
+from funciones_basicas import loading_quieto,crear_loading
 
 def abrir_menu(nombre):
     
@@ -39,59 +38,56 @@ def comenzar_juego(nombre):
     
     limpiar_pantalla()
     print(Fore.RED + "--- JUEGO COMENZADO ---" + Style.RESET_ALL)
-    # Inicializamos el puntaje aquí para cada juego nuevo
+
     puntaje_acumulado = 0.00
     tematica = elegir_tematica()
     dificultad = elegir_dificultad()
-    
+    limpiar_pantalla()
+    print(f"tematica elegida {tematica} en {dificultad}")
     crear_loading()
     limpiar_pantalla()
 
-    # Pasar los acumuladores para que puedan ser actualizados por referencia si fueran mutables
-    # o para que se actualicen en el bucle si las funciones devuelven el valor incrementado.
-    # En este caso, iniciar_juego acumulará los retornos de las funciones de pregunta.
-    iniciar_juego(dificultad, tematica, puntaje_acumulado,nombre)
+    iniciar_juego(dificultad, tematica, puntaje_acumulado, nombre)
                    
 def elegir_tematica():
-    print(Fore.BLUE + "Tematicas Disponibles : Deportes, Cultura General o Frases Populares" + Style.RESET_ALL)
-    
+    print(Fore.BLUE + "Tematicas Disponibles : Deportes, Cultura General o Frases Populares\n" + Style.RESET_ALL)
     while True:
+        print(Fore.YELLOW + "(a, b, c)" + Style.RESET_ALL) 
         tematica = input("Elegi la tematica: ")
-        
         match tematica:
-            
-            case "Frases Populares":
-                print(f"Temática elegida: {tematica}")
-                return tematica 
-            
-            case "Cultura General":
-                print(f"Temática elegida: {tematica}")
-                return tematica 
-            
-            case "Deportes":
-                print(f"Temática elegida: {tematica}")
-                return tematica 
-            
+            case "a":
+                tematica = "Frases Populares"
+                return tematica
+            case "b":
+                tematica = "Cultura General"
+                return tematica
+            case "c":
+                tematica = "Deportes"
+                return tematica
             case _:
                 print("Elegi una opcion valida! ")
               
 def elegir_dificultad():
-    print(Fore.GREEN + "Dificultades disponibles: Facil / Pro / Experto" + Style.RESET_ALL)
+    print(Fore.GREEN + "Dificultades disponibles: Facil / Pro / Experto\n" + Style.RESET_ALL)
 
     while True:
-        dificultad = input("Elegí la dificultad: ")
+        print(Fore.YELLOW + "(a, b, c)" + Style.RESET_ALL) 
+        dificultad = input("Elegi la dificultad: ")
         match dificultad:
-            case "Facil":
-                print("Modo Fácil: Multiple choice con pistas")
+            case "a":
+                print(Fore.CYAN + "Modo Facil: Multiple choice, Sabes el resultado de tu respuesta" + Style.RESET_ALL)
+                dificultad = "Facil"
                 return dificultad
-            case "Pro":
-                print("Modo Pro: Multiple choice sin pistas")
+            case "b":
+                print(Fore.CYAN + "Modo Pro: Multiple choice sin pistas" + Style.RESET_ALL)
+                dificultad = "Pro"
                 return dificultad
-            case "Experto":
-                print("Modo Experto: Completá la palabra")
+            case "c":
+                print(Fore.CYAN + "Modo Experto: Escribi la respuesta." + Style.RESET_ALL)
+                dificultad = "Experto"
                 return dificultad
             case _:
-                print(Fore.RED + "Elegi una dificultad valida ! " + Style.RESET_ALL)
+                print(Fore.YELLOW + "Elegi una dificultad valida ! " + Style.RESET_ALL)
 
 def abrir_guia():
     limpiar_pantalla()
@@ -134,25 +130,25 @@ def matchear_tematica(tematica):
             case "Frases Populares":
                 tematica_preguntas = preguntas_frases_populares
             case "Deportes":
-                tematica_preguntas = preguntas_frases_deportivas # Corregido: se importan como 'preguntas_deportes'
+                tematica_preguntas = preguntas_frases_deportivas
             case "Cultura General":
                 tematica_preguntas = preguntas_cultura_general    
                 
-        return tematica_preguntas        
-
+        return tematica_preguntas   
 #-   INICIAR JUEGO   - ################################################################################################
 
-def iniciar_juego(dificultad, tematica, puntaje_acumulado_inicial, nombre, enunciados_boss):
+def iniciar_juego(dificultad, tematica, puntaje_acumulado_inicial, nombre):
     
     puntaje_total_juego = puntaje_acumulado_inicial
     respuestas_correctas_juego = 0
     tematica_nueva = matchear_tematica(tematica)
     
     cantidad_respuestas_seguidas = 0
+    jefe = ""
     
     inicio = time.time()
-     
-    for pregunta in tematica_nueva:
+    random.shuffle(tematica_nueva)
+    for pregunta in tematica_nueva[:9]:
         limpiar_pantalla()
         
         printear_enunciado(pregunta)
@@ -160,29 +156,41 @@ def iniciar_juego(dificultad, tematica, puntaje_acumulado_inicial, nombre, enunc
         respuesta_correcta_opcion = printear_respuestas(dificultad, pregunta)
         puntaje_ganado_pregunta = 0 
         
+        # CORREGIR "PREGUNTAR POR"
         if dificultad == "Experto":
-            puntaje_ganado_pregunta = preguntar_por_respuesta_experto(pregunta) 
+            puntaje_ganado_pregunta = preguntar_por_respuesta_experto(pregunta, jefe) 
         else: # Facil o Pro
-            puntaje_ganado_pregunta = preguntar_por_respuesta_pro_facil(respuesta_correcta_opcion, dificultad, pregunta)
+            puntaje_ganado_pregunta = preguntar_por_respuesta_pro_facil(respuesta_correcta_opcion, dificultad, pregunta, jefe)
         
-        if dificultad == "Experto":
-           ejecutar_boss = 4
-        else: 
-           ejecutar_boss = 3
-           
+        match jefe:
+            case "jefe_gonza":
+                puntaje_ganado_pregunta = puntaje_ganado_pregunta * 1.30
+            case "dr_insano":
+                puntaje_ganado_pregunta = puntaje_ganado_pregunta * 1.30
+            case _:
+                pass    
+    
+        ejecutar_boss = 4
+        
         if puntaje_ganado_pregunta > 0:
             respuestas_correctas_juego += 1
             cantidad_respuestas_seguidas += 1
         
-        if cantidad_respuestas_seguidas == ejecutar_boss:
+        if cantidad_respuestas_seguidas == ejecutar_boss - 1:
+            print(Fore.LIGHTWHITE_EX + "\n se escucha de fondo.." + Style.RESET_ALL)
+            print(Fore.LIGHTRED_EX + "HMM interesante... veo que se te da bien esto😡" + Style.RESET_ALL)
+            time.sleep(1)    
+        elif cantidad_respuestas_seguidas == ejecutar_boss:
             cantidad_respuestas_seguidas = 0
-            empezar_boss(nombre, dificultad)
+            print(Fore.LIGHTRED_EX + "\nAHORA ME TOCA A MI 👀‼ " + Style.RESET_ALL)  
+            time.sleep(2)
+            jefe = empezar_boss(nombre, enunciados_boss)
         
+         
         puntaje_total_juego += puntaje_ganado_pregunta
-
-        loading_quieto()
-
+        loading_quieto()   
+    
     final = time.time()    
     tiempo = final - inicio
-    
-    terminar_juego(puntaje_total_juego, respuestas_correctas_juego, len(tematica_nueva) , nombre, tiempo)
+        
+    terminar_juego(puntaje_total_juego, respuestas_correctas_juego, 9 , nombre, tiempo)

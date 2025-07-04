@@ -1,14 +1,14 @@
 import os
-import time
 from colorama import *
 import json
 import csv
-from funciones_basicas import *
+from funciones_basicas import limpiar_pantalla
 
 ruta_archivo = "Archivos/archivos.json"
 respuestas = ["a", "b", "c", "d"]  
 
-# PRINTEA EL ENUNCIADO CON LAS OPCIONES (DEPENDE)
+
+# PRINTEA EL ENUNCIADO CON LAS OPCIONES (DEPENDE)     
 def printear_enunciado(pregunta): 
     print("Pregunta:")
     print(Fore.BLUE + pregunta["enunciado"] + Style.RESET_ALL)
@@ -28,24 +28,28 @@ def printear_respuestas(dificultad, pregunta):
     return respuesta_correcta_opcion # Devuelve la letra de la opción correcta ('a', 'b', 'c', 'd')
 
 # VERIFICA LA RESPUESTA DEL JUGADOR
-def preguntar_por_respuesta_experto(pregunta): 
+def preguntar_por_respuesta_experto(pregunta, jefe): 
     
     puntaje_ganado = 0
     respuesta_usuario = validar_respuesta_experto()
 
     if respuesta_usuario.lower() == pregunta["respuesta_correcta"].lower():
+        if jefe != "":
+            print(Fore.GREEN + "Sumando el boost del +30% por vencer al Dr.Insano! " + Style.RESET_ALL)
         puntaje_ganado = pregunta["puntos"] * 5 
     else:
         puntaje_ganado = - (pregunta["puntos"] - 1)
         print(Fore.YELLOW + "Siguiente !!" + Style.RESET_ALL)  
     return puntaje_ganado 
             
-def preguntar_por_respuesta_pro_facil(respuesta_correcta_opcion, dificultad, pregunta):
+def preguntar_por_respuesta_pro_facil(respuesta_correcta_opcion, dificultad, pregunta, jefe):
 
     puntaje_ganado = 0
     respuesta_usuario = validar_respuesta_facil_pro() # a, b, c, d.
     
     if respuesta_usuario == respuesta_correcta_opcion: 
+        if jefe != "":
+            print(Fore.GREEN + "Sumando el boost del +30% por vencer al Dr.Insano! " + Style.RESET_ALL)
         print(Fore.GREEN + "¡Correcto!" + Style.RESET_ALL)
         puntaje_ganado = calcular_puntaje(dificultad, pregunta) # Calcula el puntaje
     else:
@@ -102,7 +106,8 @@ def calcular_y_guardar_estadisticas(puntaje_acumulado, respuestas_correctas, tot
             user = datos[intervalo]
             nombre_user = user["nombre"]
             if nombre_user == nombre:
-                user["ultimo_puntaje"] = puntaje_acumulado
+                
+                user["ultimo_puntaje"] = round(puntaje_acumulado,2)
                 user["total_respuestas_correctas"] += respuestas_correctas
                 user["total_puntaje_acumulado"] += puntaje_acumulado
                 user["total_de_veces_jugadas"] += 1
@@ -134,90 +139,3 @@ def calcular_y_guardar_estadisticas(puntaje_acumulado, respuestas_correctas, tot
                 with open(ruta_archivo, "w") as archivo:
                     json.dump(datos, archivo, indent= 4)
 
-
-
-# CSV COMANDOS ---------------
-
-def cargar_preguntas_desde_csv(preguntas = "preguntas_juego.csv"):
-    preguntas_cargadas = []
- 
-    if not os.path.exists(preguntas):
-        print(Fore.RED + f"Error: El archivo '{preguntas}' no se encontró. No se pudieron cargar preguntas." + Style.RESET_ALL)
-        return []
-
-    # Abrir el archivo y leerlo con csv.DictReader
-    with open(preguntas, 'r', encoding='utf-8', newline='') as archivo_csv:
-        lector = csv.DictReader(archivo_csv)
-
-        for fila_dict in lector:
-            try:
-                # Estas claves deben coincidir EXACTAMENTE con los encabezados de tu CSV
-                enunciado = fila_dict['enunciado'].strip()
-                opciones = [
-                    fila_dict['opcion1'].strip(),
-                    fila_dict['opcion2'].strip(),
-                    fila_dict['opcion3'].strip(),
-                    fila_dict['opcion4'].strip()
-                ]
-                respuesta_correcta = fila_dict['respuesta_correcta'].strip()
-                categoria = fila_dict['categoria'].strip()
-                puntos = int(fila_dict['puntos'].strip()) # Asegúrate de que 'puntos' siempre sea un número en tu CSV
-
-                pregunta_dict = {
-                    "enunciado": enunciado,
-                    "opciones": opciones,
-                    "respuesta_correcta": respuesta_correcta,
-                    "categoria": categoria,
-                    "puntos": puntos
-                }
-                preguntas_cargadas.append(pregunta_dict)
-            except KeyError as e:
-                print(Fore.YELLOW + f"Advertencia: Fila con clave faltante en CSV: {e}. Fila: {fila_dict}. Se omitirá." + Style.RESET_ALL)
-    return preguntas_cargadas
-
-# todas = preguntas_cultura_general + preguntas_frases_deportivas + preguntas_frases_populares
-# NOMBRE_ARCHIVO_CSV = "preguntas_juego.csv"
-
-# def archivo_csv(texto):
-#     # Convertir a cadena si no lo es (por ejemplo, si se pasa un número)
-#     texto = str(texto)
-#     if "," in texto or '"' in texto:
-#         # Reemplazar comillas dobles por guiones para evitar conflictos
-#         texto = texto.replace('"', "-")
-#         # Si el texto aún contiene comas, encerrar el campo entre comillas dobles
-#         if "," in texto:
-#             texto = f'"{texto}"'
-#     return texto
-
-# with open(NOMBRE_ARCHIVO_CSV, "w", encoding="utf-8", newline="") as archivo:
-#     # Crear un escritor CSV
-#     escritor_csv = csv.writer(archivo)
-
-#     # Escribir la fila de encabezado (nombres de las columnas)
-#     encabezado = [
-#         "enunciado",
-#         "opcion1",
-#         "opcion2",
-#         "opcion3",
-#         "opcion4",
-#         "respuesta_correcta",
-#         "categoria",
-#         "puntos"
-#     ]
-#     escritor_csv.writerow(encabezado)
-
-#     # Escribir cada pregunta en una nueva fila
-#     for pregunta in todas:
-#         # Preparar los datos de la fila
-#         fila_datos = [
-#             archivo_csv(pregunta["enunciado"]),
-#             archivo_csv(pregunta["opciones"][0]),
-#             archivo_csv(pregunta["opciones"][1]),
-#             archivo_csv(pregunta["opciones"][2]),
-#             archivo_csv(pregunta["opciones"][3]),
-#             archivo_csv(pregunta["respuesta_correcta"]),
-#             archivo_csv(pregunta["categoria"]),
-#             archivo_csv(pregunta["puntos"]) # Los puntos se manejan como texto para archivo_csv
-#         ]
-#         escritor_csv.writerow(fila_datos) # Escribir la fila de datos  
-                

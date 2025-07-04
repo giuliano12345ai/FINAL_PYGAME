@@ -2,6 +2,7 @@ import time
 from colorama import *
 import os
 
+
 def limpiar_pantalla():
     os.system('cls' if os.name == 'nt' else 'clear') # Mejorado para compatibilidad con Windows y Linux/macOS
     print(Back.RED + "ESTAS JUGANDO DESAFIO MENTAL" + Style.RESET_ALL)
@@ -15,7 +16,7 @@ def crear_loading():
 
 def limpiar_pantalla():
     os.system('cls' if os.name == 'nt' else 'clear') # Mejorado para compatibilidad con Windows y Linux/macOS
-    print(Back.RED + "ESTAS JUGANDO DESAFIO MENTAL" + Style.RESET_ALL)
+    print(Back.RED + "ESTAS JUGANDO DESAFIO MENTAL\n" + Style.RESET_ALL)
             
 def agregar_puntos_loading(load_text):
     temp_load = load_text 

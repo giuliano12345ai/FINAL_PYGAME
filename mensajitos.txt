@@ -21,3 +21,5 @@ AGREGAR UN "LORE"  SI HAY TIEMPO...
 . sacar variables globales ENEMIGO DE GER
 . banderapara las respuestas la pasamos 
   por parametrocuando llamemos ala funcion puntaje
+
+ACORTAR FUNCINOES IMPORTANTE
