@@ -1,6 +1,5 @@
 import os
 import time
-
 from colorama import *
 import json
 import csv
@@ -10,12 +9,12 @@ ruta_archivo = "Archivos/archivos.json"
 respuestas = ["a", "b", "c", "d"]  
 
 # PRINTEA EL ENUNCIADO CON LAS OPCIONES (DEPENDE)
-def printear_enunciado(pregunta): # Muestra el Enunciado de cada pregunta.
+def printear_enunciado(pregunta): 
     print("Pregunta:")
     print(Fore.BLUE + pregunta["enunciado"] + Style.RESET_ALL)
     print() 
     
-def printear_respuestas(dificultad, pregunta): # Muestra las respuestas, si dificultad =! experto, a,b,c,d.
+def printear_respuestas(dificultad, pregunta): 
 
     respuesta_correcta_opcion = ""
     if dificultad != "Experto":
@@ -57,14 +56,7 @@ def preguntar_por_respuesta_pro_facil(respuesta_correcta_opcion, dificultad, pre
             print(Fore.RED + "Incorrecto." + Style.RESET_ALL)
     return puntaje_ganado # Devolver el puntaje ganado por esta pregunta
 
-def limpiar_pantalla():
-    os.system('cls' if os.name == 'nt' else 'clear') # Mejorado para compatibilidad con Windows y Linux/macOS
-    print(Back.RED + "ESTAS JUGANDO DESAFIO MENTAL" + Style.RESET_ALL)
-
-def loading_quieto():
-    print(Fore.LIGHTMAGENTA_EX + "\nLOADING..." + Style.RESET_ALL)
-    time.sleep(1.5)
-    
+# VALIDA QUE LA RESPUESTA SE VALIDA O VERDADERA
 def validar_respuesta_facil_pro():     
     while True:
         print(Fore.YELLOW + "Elegi una opción válida (a, b, c, d)." + Style.RESET_ALL) 
@@ -79,29 +71,7 @@ def validar_respuesta_experto():
     respuesta_usuario = input("\nTu respuesta: ")
     return respuesta_usuario
                         
-def crear_loading():
-    limpiar_pantalla()
-    load_text = "LOADING" # Renombrado para claridad
-    for i in range(3):
-        agregar_puntos_loading(load_text)
-        quitar_puntos_loading(load_text)
-            
-def agregar_puntos_loading(load_text):
-    temp_load = load_text 
-    for j in range(3):
-        temp_load += "."
-        print(Fore.LIGHTMAGENTA_EX + temp_load + Style.RESET_ALL)
-        time.sleep(0.08)
-        limpiar_pantalla()
-                
-def quitar_puntos_loading(load_text): 
-    temp_load = load_text + "..." 
-    for j in range(3):
-        temp_load = temp_load[:-1]
-        print(Fore.LIGHTMAGENTA_EX + temp_load + Style.RESET_ALL)
-        time.sleep(0.2)
-        limpiar_pantalla()          
-
+# CALCULA EL PUNTAJE
 def calcular_puntaje(dificultad, pregunta):
     
     if dificultad == "Facil": 
@@ -149,7 +119,7 @@ def calcular_y_guardar_estadisticas(puntaje_acumulado, respuestas_correctas, tot
                     winrate = (total_aciertos / preguntas_respondidas_en_total) * 100
                 else:
                     winrate = 0
-                user["porcentaje_winrate"] = round(winrate, 0)  
+                user["porcentaje_winrate"] = round(winrate, 1)  
                 
                 if user["total_de_veces_jugadas"] >= 5:
                     if user["porcentaje_winrate"] < 20:

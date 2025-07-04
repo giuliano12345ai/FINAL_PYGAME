@@ -1,6 +1,7 @@
 from colorama import *
 import time
 from funciones import *
+from datos import enunciados_boss
 
 def empezar_boss(nombre):
     limpiar_pantalla()
@@ -42,5 +43,17 @@ def empezar_boss(nombre):
     preguntas_boss()
 
 def preguntas_boss():
-    print("deberiamos poner una pregunta del boss aca xd")    
-    input("enter...")
+    for i in enunciados_boss:
+        
+        print(Fore.RED + "----👿 Dr.Insano 👿----" + Style.RESET_ALL)
+        enunciado = i["enunciado"] 
+        print(Fore.RED + enunciado + Style.RESET_ALL)   
+        print()
+        respuesta = input(Fore.YELLOW + "Escribi la respuesta al Dr: " + Style.RESET_ALL)
+        if respuesta == i["respuesta_correcta"]:
+           print(Fore.GREEN + "EXCELENTE !" + Style.RESET_ALL)
+           print(Fore.YELLOW + "obtienes un boost de x2 de puntaje" + Style.RESET_ALL) 
+           break
+        else:
+           break   
+           

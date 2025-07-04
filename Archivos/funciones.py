@@ -167,7 +167,6 @@ def iniciar_juego(dificultad, tematica, puntaje_acumulado_inicial, nombre):
         else: # Facil o Pro
             puntaje_ganado_pregunta = preguntar_por_respuesta_pro_facil(respuesta_correcta_opcion, dificultad, pregunta)
         
-        
         if dificultad == "Experto":
            ejecutar_boss = 4
         else: 
@@ -178,6 +177,7 @@ def iniciar_juego(dificultad, tematica, puntaje_acumulado_inicial, nombre):
             cantidad_respuestas_seguidas += 1
         
         if cantidad_respuestas_seguidas == ejecutar_boss:
+            ejecutar_boss = 0
             empezar_boss(nombre)
         
         puntaje_total_juego += puntaje_ganado_pregunta
