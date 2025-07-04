@@ -15,7 +15,7 @@ def abrir_menu(nombre):
         print(Fore.RED + "-- DESAFIO MENTAL --" + Style.RESET_ALL)
         print("1 - Comenzar Juego")
         print("2 - Guia")
-        print("3 - Ajustes")
+        print("3 - Estadisticas")
         print("4 - Salir")
         respuesta = input(Fore.LIGHTGREEN_EX + "Elegi una opcion: " + Style.RESET_ALL)
 

@@ -5,7 +5,8 @@ from funciones_minimas import limpiar_pantalla
 import time
 
 ruta_archivo = "Archivos/archivos.json"
-
+with open(ruta_archivo, "r") as archivo:
+    datos = json.load(archivo)
 
 def iniciar_sesion(datos):
     with open(ruta_archivo, "r") as archivo:

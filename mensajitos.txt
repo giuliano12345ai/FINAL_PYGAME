@@ -31,3 +31,8 @@ IDEAS:  BOSS CADA TANTAS PREGUNTAS + MULTIPLICADOR
 
    al responder 4 preguntas correctas en consecutivo.
    BOSS, el boss 
+
+
+. arreglar registrarse, modularizar iniciar juego, modularizar el menu.
+. crear mini juego con matrices.
+.
