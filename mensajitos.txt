@@ -5,11 +5,6 @@
 - Pasar la configuracion al juego.
 - Mejorar Jugabilidad (si es necesario).
 
-- En PRO, al finalizar, reintentar preguntas incorrectas.
-
-historial de estadisticas c/u.
-
-EN EL MENU, VER TODAS LAS ESTADISTICAS  \\\\
 HACER LA GUIA   \\\\
 AGREGAR BOSS \\\\razonamiento matematico  facil- c/2  , pro c/3 , experto c/4 (tiempo)
 PREGUNTAS RANDOM \\\
@@ -20,12 +15,9 @@ AGREGAR TIEMPO PROMEDIO PARA RESPONDER.
 AGREGAR UN "LORE"  SI HAY TIEMPO...
 
         <<--- COSAS PARA AGREGAR --->>
-- AGREGAR RANGOS (BRONCE,PLATA,ORO,DIAMANTE) EL JUGADOR VA SUBIENDO DE RANGO A 
-  MEDIDA DE LOS PUNTOS Q SAQUE EN LAS CIERTAS DIFICULTADES
-   
 
 IDEAS:  BOSS CADA TANTAS PREGUNTAS + MULTIPLICADOR
-IDEAS: 2 PISTAS, UNA QUE TE BORRE UNA PREGUNTAS, 
+
 
    idea boss.
 
