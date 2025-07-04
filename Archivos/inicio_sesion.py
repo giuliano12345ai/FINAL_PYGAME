@@ -2,12 +2,9 @@ import json
 from colorama import *
 from funciones import abrir_menu
 from funciones_minimas import limpiar_pantalla
+import time
 
 ruta_archivo = "Archivos/archivos.json"
-
-
-with open(ruta_archivo, "r") as archivo:
-    datos = json.load(archivo)
 
 
 def iniciar_sesion(datos):
@@ -61,6 +58,9 @@ def contraseña_tachada(contraseña):
     return contraseña[0] + "*" * (len(contraseña) - 1)
 
 def abrir_juego():
+    with open(ruta_archivo, "r") as archivo:
+        datos = json.load(archivo)
+
     limpiar_pantalla()
     while True:
         espacio_disponible = False
@@ -153,11 +153,12 @@ def crear_usuario(nombre, contraseña, datos):
         if user["nombre"] == "":
             user["nombre"] = nombre
             user["contra"] = contraseña
-            with open("archivos.json", "w") as archivo:
+            with open(ruta_archivo, "w") as archivo:
                 json.dump(datos, archivo, indent=4)
 
             limpiar_pantalla()
             print("Usuario creado exitosamente!")
+            time.sleep(1)
             iniciar_sesion(datos)
             return
 

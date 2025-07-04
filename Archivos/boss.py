@@ -2,8 +2,9 @@ from colorama import *
 import time
 from funciones import *
 from datos import enunciados_boss
+from funciones_basicas import loading_quieto
 
-def empezar_boss(nombre):
+def empezar_boss(nombre, dificultad):
     limpiar_pantalla()
 
     jefe =""""
@@ -33,16 +34,18 @@ def empezar_boss(nombre):
         limpiar_pantalla()
         print(Fore.YELLOW + f"\r⏳ Esta por aparecer Dr.Insano en {i} segundos... ", end="" + Style.RESET_ALL)
         print(Fore.RED + jefe_abierto + Style.RESET_ALL )
-     
+        
     
     print(Fore.RED + f"\n Estas preparado {nombre}?" + Style.RESET_ALL)
     time.sleep(1)
-    print(Fore.MAGENTA + "LOADING..." + Style.RESET_ALL)
+    loading_quieto()
     time.sleep(3)    
     limpiar_pantalla()
-    preguntas_boss()
+    preguntas_boss(dificultad)
 
-def preguntas_boss():
+def preguntas_boss(dificultad):
+    dificultad
+    
     for i in enunciados_boss:
         
         print(Fore.RED + "----👿 Dr.Insano 👿----" + Style.RESET_ALL)

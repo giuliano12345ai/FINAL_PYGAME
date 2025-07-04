@@ -178,7 +178,7 @@ def iniciar_juego(dificultad, tematica, puntaje_acumulado_inicial, nombre):
         
         if cantidad_respuestas_seguidas == ejecutar_boss:
             ejecutar_boss = 0
-            empezar_boss(nombre)
+            empezar_boss(nombre, dificultad)
         
         puntaje_total_juego += puntaje_ganado_pregunta
 
