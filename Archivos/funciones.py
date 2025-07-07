@@ -42,6 +42,8 @@ def comenzar_juego(nombre):
     puntaje_acumulado = 0.00
     tematica = elegir_tematica()
     dificultad = elegir_dificultad()
+    time.sleep(1.5)
+    
     limpiar_pantalla()
     print(f"tematica elegida {tematica} en {dificultad}")
     crear_loading()
@@ -148,7 +150,7 @@ def iniciar_juego(dificultad, tematica, puntaje_acumulado_inicial, nombre):
     
     inicio = time.time()
     random.shuffle(tematica_nueva)
-    for pregunta in tematica_nueva[:9]:
+    for pregunta in tematica_nueva:
         limpiar_pantalla()
         
         printear_enunciado(pregunta)

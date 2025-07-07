@@ -11,7 +11,7 @@ def iniciar_sesion():
         
     limpiar_pantalla()
     print(Fore.YELLOW + "Seleccioná una casilla.\n" + Style.RESET_ALL)
-    print(Back.GREEN + f"Usuario  - {'Nombre':<10}|{'Puntaje Maximo':<20}|{'Ultimo Puntaje':<15}|{'Winrate':<20}" + Style.RESET_ALL)
+    titulo = print(Back.GREEN + f"Usuario  - {'Nombre':<10}|{'Puntaje Maximo':<20}|{'Ultimo Puntaje':<15}|{'Winrate':<20}" + Style.RESET_ALL)
     
     for intervalo in datos:
         user = datos[intervalo]
@@ -27,7 +27,7 @@ def iniciar_sesion():
             print(Fore.BLACK  + f"{intervalo} - {"disponible":<10}{barra}{puntaje_max:<20}{barra}{puntaje:<15}{barra}{winrate} - {rango} " + Style.RESET_ALL)
         else:
             print(Fore.CYAN + f"{intervalo} - {nombre:<10}|{puntaje_max:<20}|{puntaje:<15}|{winrate}{porcentaje} - {rango} " + Style.RESET_ALL)
-    print(Fore.YELLOW + "-" * 80 + Style.RESET_ALL )
+    print(Fore.YELLOW + "-" * (len(titulo)) + Style.RESET_ALL )
     eleccion_jugador = abrir_menu_eleccion(datos)
     respuesta_del_menu(eleccion_jugador, datos)
      
@@ -88,6 +88,7 @@ def abrir_juego():
                     limpiar_pantalla()
                     print(Fore.YELLOW + "No hay espacios disponibles para registrarse!" + Style.RESET_ALL)    
             case _:
+                limpiar_pantalla()
                 print("¡Elegí una opción válida! (a/b)")
 
 def abrir_menu_eleccion(datos):

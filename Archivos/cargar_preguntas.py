@@ -1,31 +1,40 @@
 from colorama import *
 import os
-import csv
 
-def cargar_preguntas_desde_csv(preguntas = "preguntas_juego.csv"):
+def cargar_preguntas_desde_csv(preguntas="preguntas_juego.csv"):
     preguntas_cargadas = []
- 
+
     if not os.path.exists(preguntas):
         print(Fore.RED + f"Error: El archivo '{preguntas}' no se encontró. No se pudieron cargar preguntas." + Style.RESET_ALL)
         return []
 
-    # Abrir el archivo y leerlo con csv.DictReader
-    with open(preguntas, 'r', encoding='utf-8', newline='') as archivo_csv:
-        lector = csv.DictReader(archivo_csv)
+    with open(preguntas, 'r', encoding='utf-8') as archivo_csv:
+        lineas = archivo_csv.readlines()
 
-        for fila_dict in lector:
+        if len(lineas) < 2:
+            print(Fore.RED + "Error: El archivo CSV no contiene suficientes líneas." + Style.RESET_ALL)
+            return []
+
+        encabezados = lineas[0].strip().split(',')
+
+        for linea in lineas[1:]:  # saltamos la primera línea de encabezado
+            datos = linea.strip().split(',')
+
+            if len(datos) != len(encabezados):
+                print(Fore.YELLOW + f"Advertencia: La línea no tiene el número correcto de columnas. Se omitirá: {linea}" + Style.RESET_ALL)
+                continue
+
             try:
-                # Estas claves deben coincidir EXACTAMENTE con los encabezados de tu CSV
-                enunciado = fila_dict['enunciado'].strip()
+                enunciado = datos[encabezados.index('enunciado')].strip()
                 opciones = [
-                    fila_dict['opcion1'].strip(),
-                    fila_dict['opcion2'].strip(),
-                    fila_dict['opcion3'].strip(),
-                    fila_dict['opcion4'].strip()
+                    datos[encabezados.index('opcion1')].strip(),
+                    datos[encabezados.index('opcion2')].strip(),
+                    datos[encabezados.index('opcion3')].strip(),
+                    datos[encabezados.index('opcion4')].strip()
                 ]
-                respuesta_correcta = fila_dict['respuesta_correcta'].strip()
-                categoria = fila_dict['categoria'].strip()
-                puntos = int(fila_dict['puntos'].strip()) # Asegúrate de que 'puntos' siempre sea un número en tu CSV
+                respuesta_correcta = datos[encabezados.index('respuesta_correcta')].strip()
+                categoria = datos[encabezados.index('categoria')].strip()
+                puntos = int(datos[encabezados.index('puntos')].strip())
 
                 pregunta_dict = {
                     "enunciado": enunciado,
@@ -35,7 +44,8 @@ def cargar_preguntas_desde_csv(preguntas = "preguntas_juego.csv"):
                     "puntos": puntos
                 }
                 preguntas_cargadas.append(pregunta_dict)
-            except KeyError as e:
-                print(Fore.YELLOW + f"Advertencia: Fila con clave faltante en CSV: {e}. Fila: {fila_dict}. Se omitirá." + Style.RESET_ALL)
-    return preguntas_cargadas
 
+            except (ValueError, IndexError) as e:
+                print(Fore.YELLOW + f"Advertencia: Error procesando la línea: {linea}. Error: {e}. Se omitirá." + Style.RESET_ALL)
+
+    return preguntas_cargadas

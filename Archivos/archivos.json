@@ -2,15 +2,15 @@
     "usuario1": {
         "nombre": "giuli",
         "contra": "giulo10waw",
-        "ultimo_puntaje": 18.6,
-        "total_respuestas_correctas": 96,
-        "total_puntaje_acumulado": 232.625,
-        "total_de_veces_jugadas": 12,
-        "total_aciertos": 96,
-        "total_errores": 104,
+        "ultimo_puntaje": 7.5,
+        "total_respuestas_correctas": 112,
+        "total_puntaje_acumulado": 247.625,
+        "total_de_veces_jugadas": 14,
+        "total_aciertos": 112,
+        "total_errores": 106,
         "puntaje_max": 107.0,
-        "porcentaje_winrate": 40.0,
-        "rango": "Oro\ud83e\udd47"
+        "porcentaje_winrate": 88.9,
+        "rango": "Leyenda\ud83d\udc8e"
     },
     "usuario2": {
         "nombre": "tobi",
@@ -26,17 +26,17 @@
         "rango": "Oro\ud83e\udd47"
     },
     "usuario3": {
-        "nombre": "",
-        "contra": "",
-        "ultimo_puntaje": 0,
-        "total_respuestas_correctas": 0,
-        "total_puntaje_acumulado": 0,
-        "total_de_veces_jugadas": 0,
-        "total_aciertos": 0,
-        "total_errores": 0,
-        "puntaje_max": 0,
-        "porcentaje_winrate": 0.0,
-        "rango": "Unranked"
+        "nombre": "jano",
+        "contra": "janoputo",
+        "ultimo_puntaje": 76.44,
+        "total_respuestas_correctas": 60,
+        "total_puntaje_acumulado": 240.42000000000002,
+        "total_de_veces_jugadas": 7,
+        "total_aciertos": 60,
+        "total_errores": 3,
+        "puntaje_max": 84.0,
+        "porcentaje_winrate": 95.2,
+        "rango": "Leyenda\ud83d\udc8e"
     },
     "usuario4": {
         "nombre": "",

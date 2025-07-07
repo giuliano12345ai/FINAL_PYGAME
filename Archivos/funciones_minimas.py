@@ -1,12 +1,9 @@
-import os
 from colorama import *
 import json
-import csv
 from funciones_basicas import limpiar_pantalla
 
 ruta_archivo = "Archivos/archivos.json"
 respuestas = ["a", "b", "c", "d"]  
-
 
 # PRINTEA EL ENUNCIADO CON LAS OPCIONES (DEPENDE)     
 def printear_enunciado(pregunta): 
