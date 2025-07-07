@@ -2,8 +2,10 @@
 #ruta_archivo = "Archivos/archivos.json"
 
 from cargar_preguntas import cargar_preguntas_desde_csv
+from colorama import *
 
 respuestas = ("a", "b", "c", "d")
+ruta_archivo = "Archivos/archivos.json"
 
 respuestas_correctas = 0
 puntaje_acumulado = 0.00   
@@ -17,7 +19,7 @@ puntaje_max = 0
 porcentaje_winrate = 0 
 ultimo_puntaje = 0
 
-# LECTURA -----------------
+# LECTURA ---
 todas_las_preguntas_del_csv = cargar_preguntas_desde_csv()
 preguntas_cultura_general = [
     p for p in todas_las_preguntas_del_csv if p["categoria"] == "Cultura general"
@@ -28,8 +30,8 @@ preguntas_frases_deportivas = [
 preguntas_frases_populares = [
     p for p in todas_las_preguntas_del_csv if p["categoria"] == "Frases populares"
 ]
+# ---------
 
-from colorama import *
 enunciados_boss = {
     "dr_insano": {
         "nombre": "Dr.Insano👿",

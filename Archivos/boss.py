@@ -6,9 +6,10 @@ from funciones_basicas import limpiar_pantalla, loading_quieto
 def matchear_boss(enunciados_boss):
     matchear = random.randint(1, 2)
     if matchear == 1:
-        return enunciados_boss["dr_insano"]
+        boss = enunciados_boss["dr_insano"]
     else:
-        return enunciados_boss["jefe_gonza"]
+        boss = enunciados_boss["jefe_gonza"]
+    return boss    
 
 def printear_jefe(jefe, mensaje, bienvenida):
     jefe_cerrado = jefe["dibujo"]
@@ -26,7 +27,7 @@ def printear_jefe(jefe, mensaje, bienvenida):
         print(f"{mensaje}")
         time.sleep(0.2)
 
-def empezar_boss(nombre,enunciados_boss):
+def empezar_boss(nombre,enunciados_boss, puntaje_total_juego):
     limpiar_pantalla()
     jefe = matchear_boss(enunciados_boss)
     bienvenida = "Esta por aparecer"
@@ -36,10 +37,10 @@ def empezar_boss(nombre,enunciados_boss):
     loading_quieto()
     time.sleep(3)
     limpiar_pantalla()
-    jefe = preguntas_boss(enunciados_boss, jefe["nombre"])
+    jefe = preguntas_boss(enunciados_boss, jefe["nombre"], puntaje_total_juego)
     return jefe
 
-def preguntas_boss(enunciados_boss, jefe):
+def preguntas_boss(enunciados_boss, jefe, puntaje_total_juego):
     preguntas = []
     categoria = Fore.BLUE + "" + Style.RESET_ALL
     cara = ""
@@ -52,23 +53,34 @@ def preguntas_boss(enunciados_boss, jefe):
 
     if preguntas:
         pregunta = random.choice(preguntas)
-        print(Fore.RED + f"---- {jefe} ----\n {Fore.BLUE}Experto en: {categoria} \n" + Style.RESET_ALL)
+        print(Fore.RED + f"{cara}\n {Fore.BLUE} Experto en: {categoria} \n" + Style.RESET_ALL)
         enunciado = pregunta["enunciado"]
         print(Fore.RED + enunciado + Style.RESET_ALL)
         print()
-        respuesta = input(Fore.YELLOW + "A ver que tan bueno sos🤣: " + Style.RESET_ALL)
+        respuesta = input(Fore.YELLOW + "A ver que tan bueno sos 🤣: " + Style.RESET_ALL)
         if respuesta == pregunta["respuesta_correcta"]:
             print(Fore.GREEN + "EXCELENTE !\n" + Style.RESET_ALL)
             if jefe == "jefe_gonza":
-                print(Fore.YELLOW + "Obtenes un boost de +25% por pregunta! " + Style.RESET_ALL)
+                print(Fore.GREEN + "Obtenes un boost de +25% por pregunta! " + Style.RESET_ALL)
+                extraer_boost(jefe)
             else:
-                print(Fore.YELLOW + "Obtenes un boost de +35% por pregunta! " + Style.RESET_ALL)
+                print(Fore.GREEN + "Obtenes un boost de +35% por pregunta! " + Style.RESET_ALL)
+                extraer_boost(jefe)
             return jefe
         else:
             respuesta_incorrecta_boss(cara)
-            
-            
+            retornar_puntaje(puntaje_total_juego)
+            jefe = "pierde"
+            return jefe
+           
     return ""
+
+def extraer_boost(jefe):
+    if jefe == "jefe_gonza":
+       boost = 25
+    else:
+        boost = 35
+    return boost            
 
 def respuesta_incorrecta_boss(cara):
     limpiar_pantalla()
@@ -82,4 +94,10 @@ def respuesta_incorrecta_boss(cara):
         time.sleep(0.1)
         limpiar_pantalla()
     
-    Style.RESET_ALL    
+    Style.RESET_ALL   
+
+def retornar_puntaje(puntaje_total_juego):
+    puntaje_total_juego -= puntaje_total_juego * 0.25
+    print(Fore.YELLOW + f"\n Acabas de perder el 25% del puntaje total 💔😢")
+    time.sleep(3)
+    return puntaje_total_juego

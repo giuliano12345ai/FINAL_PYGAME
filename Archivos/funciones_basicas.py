@@ -5,7 +5,7 @@ import os
 
 def limpiar_pantalla():
     os.system('cls' if os.name == 'nt' else 'clear') # Mejorado para compatibilidad con Windows y Linux/macOS
-    print(Back.RED + "ESTAS JUGANDO DESAFIO MENTAL" + Style.RESET_ALL)
+    print(Fore.RED + f"ESTAS JUGANDO.. {Fore.WHITE + Back.RED}🔥💎DESAFIO MENTAL💎🔥" + Style.RESET_ALL)
 
 def crear_loading():
     limpiar_pantalla()
@@ -14,10 +14,6 @@ def crear_loading():
         agregar_puntos_loading(load_text)
         quitar_puntos_loading(load_text)
 
-def limpiar_pantalla():
-    os.system('cls' if os.name == 'nt' else 'clear') # Mejorado para compatibilidad con Windows y Linux/macOS
-    print(Back.RED + "ESTAS JUGANDO DESAFIO MENTAL\n" + Style.RESET_ALL)
-            
 def agregar_puntos_loading(load_text):
     temp_load = load_text 
     for j in range(3):

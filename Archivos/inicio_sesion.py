@@ -27,7 +27,7 @@ def iniciar_sesion():
             print(Fore.BLACK  + f"{intervalo} - {"disponible":<10}{barra}{puntaje_max:<20}{barra}{puntaje:<15}{barra}{winrate} - {rango} " + Style.RESET_ALL)
         else:
             print(Fore.CYAN + f"{intervalo} - {nombre:<10}|{puntaje_max:<20}|{puntaje:<15}|{winrate}{porcentaje} - {rango} " + Style.RESET_ALL)
-    print(Fore.YELLOW + "-" * (len(titulo)) + Style.RESET_ALL )
+    print(Fore.YELLOW + "-" * 80 + Style.RESET_ALL )
     eleccion_jugador = abrir_menu_eleccion(datos)
     respuesta_del_menu(eleccion_jugador, datos)
      

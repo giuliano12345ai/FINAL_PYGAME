@@ -2,7 +2,7 @@ from datos import enunciados_boss
 import time
 from colorama import Fore, Style
 from funciones_minimas import *
-from boss import empezar_boss
+from boss import empezar_boss, retornar_puntaje
 from datos import preguntas_cultura_general,preguntas_frases_deportivas,preguntas_frases_populares
 import random
 from funciones_basicas import loading_quieto,crear_loading
@@ -35,57 +35,58 @@ def abrir_menu(nombre):
 # PARTE DEL MENU
 
 def comenzar_juego(nombre):
-    
-    limpiar_pantalla()
-    print(Fore.RED + "--- JUEGO COMENZADO ---" + Style.RESET_ALL)
 
+    limpiar_pantalla()
     puntaje_acumulado = 0.00
     tematica = elegir_tematica()
     dificultad = elegir_dificultad()
-    time.sleep(1.5)
-    
+
     limpiar_pantalla()
-    print(f"tematica elegida {tematica} en {dificultad}")
+    print(Fore.RED + f"\ntematica elegida {Fore.CYAN + tematica + Fore.RED}🤔 en {Fore.GREEN + dificultad + Style.RESET_ALL} ❗ " + Style.RESET_ALL)
+    time.sleep(3)
     crear_loading()
     limpiar_pantalla()
 
     iniciar_juego(dificultad, tematica, puntaje_acumulado, nombre)
                    
 def elegir_tematica():
-    print(Fore.BLUE + "Tematicas Disponibles : Deportes, Cultura General o Frases Populares\n" + Style.RESET_ALL)
+    print(Fore.CYAN + "Tematicas Disponibles: " + Style.RESET_ALL)
+    print("""
+    A- Deportes.
+    B- Cultura General.
+    C- Frases Populares.""")
     while True:
-        print(Fore.YELLOW + "(a, b, c)" + Style.RESET_ALL) 
-        tematica = input("Elegi la tematica: ")
+        tematica = input(Fore.YELLOW + "\nelegi con (a, b, c): " + Style.RESET_ALL)
         match tematica:
             case "a":
-                tematica = "Frases Populares"
+                tematica = "Deportes"
                 return tematica
             case "b":
                 tematica = "Cultura General"
                 return tematica
             case "c":
-                tematica = "Deportes"
+                tematica = "Frases Populares"
                 return tematica
             case _:
                 print("Elegi una opcion valida! ")
               
 def elegir_dificultad():
-    print(Fore.GREEN + "Dificultades disponibles: Facil / Pro / Experto\n" + Style.RESET_ALL)
+    print(Fore.CYAN + "Dificultades disponibles:" + Style.RESET_ALL)
+    print(Fore.GREEN + """ 
+    A- Facil.
+    B- Pro. 
+    C- Experto.""" + Style.RESET_ALL)
 
     while True:
-        print(Fore.YELLOW + "(a, b, c)" + Style.RESET_ALL) 
-        dificultad = input("Elegi la dificultad: ")
+        dificultad = input(Fore.YELLOW + "\nelegi con (a, b, c): " + Style.RESET_ALL)
         match dificultad:
             case "a":
-                print(Fore.CYAN + "Modo Facil: Multiple choice, Sabes el resultado de tu respuesta" + Style.RESET_ALL)
                 dificultad = "Facil"
                 return dificultad
             case "b":
-                print(Fore.CYAN + "Modo Pro: Multiple choice sin pistas" + Style.RESET_ALL)
                 dificultad = "Pro"
                 return dificultad
             case "c":
-                print(Fore.CYAN + "Modo Experto: Escribi la respuesta." + Style.RESET_ALL)
                 dificultad = "Experto"
                 return dificultad
             case _:
@@ -137,62 +138,65 @@ def matchear_tematica(tematica):
                 tematica_preguntas = preguntas_cultura_general    
                 
         return tematica_preguntas   
+
 #-   INICIAR JUEGO   - ################################################################################################
 
 def iniciar_juego(dificultad, tematica, puntaje_acumulado_inicial, nombre):
     
     puntaje_total_juego = puntaje_acumulado_inicial
     respuestas_correctas_juego = 0
-    tematica_nueva = matchear_tematica(tematica)
-    
-    cantidad_respuestas_seguidas = 0
+    tematica_csv = matchear_tematica(tematica)
     jefe = ""
-    
     inicio = time.time()
-    random.shuffle(tematica_nueva)
-    for pregunta in tematica_nueva:
+    respuestas_ejecutar_boss = 3
+    cantidad_respuestas_seguidas = 0
+    
+    random.shuffle(tematica_csv)
+    
+    for pregunta in tematica_csv[:12]:
         limpiar_pantalla()
-        
         printear_enunciado(pregunta)
-        
         respuesta_correcta_opcion = printear_respuestas(dificultad, pregunta)
         puntaje_ganado_pregunta = 0 
         
-        # CORREGIR "PREGUNTAR POR"
-        if dificultad == "Experto":
-            puntaje_ganado_pregunta = preguntar_por_respuesta_experto(pregunta, jefe) 
-        else: # Facil o Pro
-            puntaje_ganado_pregunta = preguntar_por_respuesta_pro_facil(respuesta_correcta_opcion, dificultad, pregunta, jefe)
+        puntaje_ganado_pregunta = preguntar_por_respuesta(respuesta_correcta_opcion, dificultad, pregunta, jefe)
         
         match jefe:
             case "jefe_gonza":
-                puntaje_ganado_pregunta = puntaje_ganado_pregunta * 1.30
+                puntaje_ganado_pregunta = puntaje_ganado_pregunta * 1.25
             case "dr_insano":
                 puntaje_ganado_pregunta = puntaje_ganado_pregunta * 1.30
+            case "pierde":
+                puntaje_total_juego = retornar_puntaje(puntaje_total_juego)
             case _:
-                pass    
-    
-        ejecutar_boss = 4
-        
+                pass
+     
         if puntaje_ganado_pregunta > 0:
             respuestas_correctas_juego += 1
             cantidad_respuestas_seguidas += 1
+        else:
+            cantidad_respuestas_seguidas = 0    
         
-        if cantidad_respuestas_seguidas == ejecutar_boss - 1:
-            print(Fore.LIGHTWHITE_EX + "\n se escucha de fondo.." + Style.RESET_ALL)
-            print(Fore.LIGHTRED_EX + "HMM interesante... veo que se te da bien esto😡" + Style.RESET_ALL)
+        if cantidad_respuestas_seguidas == respuestas_ejecutar_boss - 1:
+            print(Fore.LIGHTWHITE_EX + "\nse escucha de fondo*" + Style.RESET_ALL)
+            print(Fore.LIGHTRED_EX + "HMM interesante... solo una mas para conocernos.. 😡" + Style.RESET_ALL)
             time.sleep(1)    
-        elif cantidad_respuestas_seguidas == ejecutar_boss:
+        elif cantidad_respuestas_seguidas == respuestas_ejecutar_boss:
             cantidad_respuestas_seguidas = 0
             print(Fore.LIGHTRED_EX + "\nAHORA ME TOCA A MI 👀‼ " + Style.RESET_ALL)  
             time.sleep(2)
-            jefe = empezar_boss(nombre, enunciados_boss)
-        
+            jefe = empezar_boss(nombre, enunciados_boss, puntaje_total_juego)
          
         puntaje_total_juego += puntaje_ganado_pregunta
         loading_quieto()   
-    
+        
     final = time.time()    
     tiempo = final - inicio
         
     terminar_juego(puntaje_total_juego, respuestas_correctas_juego, 9 , nombre, tiempo)
+
+
+   
+        
+
+    
