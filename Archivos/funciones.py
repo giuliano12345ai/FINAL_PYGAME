@@ -155,6 +155,7 @@ def iniciar_juego(dificultad, tematica, puntaje_acumulado_inicial, nombre):
     
     # cuando perdemos contra el boss, aparece que ganamos.
     for pregunta in tematica_csv[:12]:
+       
         limpiar_pantalla()
         printear_enunciado(pregunta)
         respuesta_correcta_opcion = printear_respuestas(dificultad, pregunta)
@@ -168,8 +169,10 @@ def iniciar_juego(dificultad, tematica, puntaje_acumulado_inicial, nombre):
             case "dr_insano":
                 puntaje_ganado_pregunta = puntaje_ganado_pregunta * 1.30
             case "pierde":
-                puntaje_total_juego = retornar_puntaje(puntaje_total_juego)
+                puntaje_perdido = retornar_puntaje(puntaje_total_juego)
+                puntaje_total_juego -= puntaje_perdido
                 jefe = ""
+            
             case _:
                 pass
      

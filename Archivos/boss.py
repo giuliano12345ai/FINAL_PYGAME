@@ -97,7 +97,8 @@ def respuesta_incorrecta_boss(cara):
     Style.RESET_ALL   
 
 def retornar_puntaje(puntaje_total_juego):
-    puntaje_total_juego -= puntaje_total_juego * 0.25
-    print(Fore.YELLOW + f"\n Acabas de perder el 25% del puntaje total 💔😢")
-    time.sleep(3)
-    return puntaje_total_juego
+    
+    puntaje_perdido = puntaje_total_juego * 0.25
+    print(Fore.YELLOW + f"\n Acabas de perder el 25% del puntaje sumado 💔😢")
+    input(Fore.YELLOW + "\nEnter.." + Style.RESET_ALL)
+    return puntaje_perdido
