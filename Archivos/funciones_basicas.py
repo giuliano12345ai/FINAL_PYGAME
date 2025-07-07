@@ -4,7 +4,7 @@ import os
 
 def limpiar_pantalla():
     os.system('cls' if os.name == 'nt' else 'clear') # Mejorado para compatibilidad con Windows y Linux/macOS
-    print(Fore.RED + f"ESTAS JUGANDO.. {Fore.WHITE + Back.RED}🔥💎DESAFIO MENTAL💎🔥" + Style.RESET_ALL)
+    print(Fore.RED + f"ESTAS JUGANDO.. {Fore.WHITE + Back.RED}🔥💎DESAFIO MENTAL💎🔥\n" + Style.RESET_ALL)
 
 def crear_loading():
     limpiar_pantalla()

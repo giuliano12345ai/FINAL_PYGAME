@@ -72,7 +72,7 @@ def elegir_tematica():
               
 def elegir_dificultad():
     print(Fore.CYAN + "Dificultades disponibles:" + Style.RESET_ALL)
-    print(Fore.GREEN + """ 
+    print(""" 
     A- Facil.
     B- Pro. 
     C- Experto.""" + Style.RESET_ALL)
@@ -153,6 +153,7 @@ def iniciar_juego(dificultad, tematica, puntaje_acumulado_inicial, nombre):
     
     random.shuffle(tematica_csv)
     
+    # cuando perdemos contra el boss, aparece que ganamos.
     for pregunta in tematica_csv[:12]:
         limpiar_pantalla()
         printear_enunciado(pregunta)
@@ -168,6 +169,7 @@ def iniciar_juego(dificultad, tematica, puntaje_acumulado_inicial, nombre):
                 puntaje_ganado_pregunta = puntaje_ganado_pregunta * 1.30
             case "pierde":
                 puntaje_total_juego = retornar_puntaje(puntaje_total_juego)
+                jefe = ""
             case _:
                 pass
      

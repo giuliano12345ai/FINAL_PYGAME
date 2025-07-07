@@ -7,7 +7,7 @@ def cargar_preguntas_desde_csv(preguntas="preguntas_juego.csv"):
     if not os.path.exists(preguntas):
         print(Fore.RED + f"Error: El archivo '{preguntas}' no se encontró. No se pudieron cargar preguntas." + Style.RESET_ALL)
         return []
-
+    
     with open(preguntas, 'r', encoding='utf-8') as archivo_csv:
         lineas = archivo_csv.readlines()
 

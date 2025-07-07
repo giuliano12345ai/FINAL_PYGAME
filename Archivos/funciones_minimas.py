@@ -40,7 +40,7 @@ def preguntar_por_respuesta(respuesta_correcta_opcion, dificultad, pregunta, jef
         puntaje_ganado = calcular_puntaje(dificultad, pregunta) # Calcula el puntaje
         
     elif respuesta_usuario == pregunta["respuesta_correcta"]:
-        if jefe != "":
+        if jefe != "" or jefe != "pierde":
             print(color + f"Sumando el boost del {boost}% por vencer al {jefe}" + Style.RESET_ALL)
             puntaje_ganado = pregunta["puntos"] * 5
         else:
