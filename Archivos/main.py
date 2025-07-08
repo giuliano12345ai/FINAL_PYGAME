@@ -1,6 +1,12 @@
 from funciones_basicas import limpiar_pantalla
 from inicio_sesion import abrir_juego
+import sys
 
-limpiar_pantalla()
-abrir_juego()
+def main() -> None:
+    limpiar_pantalla()
+    abrir_juego()
 
+main()
+
+if __name__ == "_main_":
+    sys.exit(main())

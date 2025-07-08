@@ -1,9 +1,9 @@
-from Archivos.datos import enunciados_boss
+from datos import enunciados_boss
 import time
 from colorama import Fore, Style
 from funciones_minimas import *
 from boss import empezar_boss, retornar_puntaje
-from Archivos.datos import preguntas_cultura_general,preguntas_frases_deportivas,preguntas_frases_populares
+from datos import preguntas_cultura_general,preguntas_frases_deportivas,preguntas_frases_populares
 import random
 from funciones_basicas import loading_quieto,crear_loading
 
@@ -87,23 +87,76 @@ def elegir_dificultad():
         match dificultad:
             case "a":
                 dificultad = "Facil"
-                return dificultad
             case "b":
                 dificultad = "Pro"
-                return dificultad
             case "c":
                 dificultad = "Experto"
-                return dificultad
             case _:
                 print(Fore.YELLOW + "Elegi una dificultad valida ! " + Style.RESET_ALL)
-
+        return dificultad
+    
 def abrir_guia():
     limpiar_pantalla()
     
     print("--- GUIA ---")
-    print(" ACA HAY QUE PONER UN TEXTO CON LA GUIA ")
-    input("\n ENTER para volver al menu...")
+    def pausar_y_limpiar():
+        input(Fore.LIGHTBLACK_EX + "\nPresioná Enter para continuar..." + Style.RESET_ALL)
+        limpiar_pantalla()
     
+    limpiar_pantalla()
+    
+    print(Fore.CYAN + "--- GUÍA DEL JUEGO: COMPLETA LA FRASE ---" + Style.RESET_ALL)
+    print("Este juego pone a prueba tu conocimiento con frases populares, cultura general y deportes.")
+    print("Tu misión: completar correctamente la frase o responder bien la pregunta.")
+    pausar_y_limpiar()
+
+    print(Fore.YELLOW + "1️⃣ Inicio del juego:" + Style.RESET_ALL)
+    print("Al iniciar, elegís una temática y una dificultad.")
+    print("Temáticas: Frases populares, Cultura general, Deportes.")
+    print("Dificultades: Fácil, Pro y Experto.")
+    pausar_y_limpiar()
+
+    print(Fore.YELLOW + "2️⃣ Desarrollo de la partida:" + Style.RESET_ALL)
+    print("Se te harán 12 preguntas según la temática y dificultad elegidas.")
+    print("- Fácil: 4 opciones.")
+    print("- Pro: 4 opciones.")
+    print("- Experto: sin opciones, escribís toda la frase.")
+    pausar_y_limpiar()
+
+    print(Fore.YELLOW + "3️⃣ Cómo responder:" + Style.RESET_ALL)
+    print("- En modos Fácil/Pro, respondés con la letra (a, b, c o d).")
+    print("- En Experto, escribís la frase completa.")
+    print("- Si acertás, sumás puntos. Si fallás, se restaran puntos.")
+    print("   ✔ Fácil: +1 punto\n   ✔ Pro: +2 puntos\n   ✔ Experto: +5 puntos")
+    pausar_y_limpiar()
+
+    print(Fore.YELLOW + "4️⃣ Resultados y final del juego:" + Style.RESET_ALL)
+    print("Al terminar las 12 preguntas, verás:")
+    print("- Tus aciertos y errores.")
+    print("- Tu puntaje final.")
+    print("- El promedio de tiempo que tardaste por pregunta.")
+    pausar_y_limpiar()
+
+    limpiar_pantalla()
+    print(Fore.MAGENTA + "--- GUÍA RÁPIDA: JEFES DEL JUEGO ---" + Style.RESET_ALL)
+    print("✔ Cada vez que acertás 3 preguntas seguidas, aparece un JEFE.")
+    print("✔ Hay 2 tipos: uno de razonamiento matemático y otro de programación.")
+    pausar_y_limpiar()
+
+    print("✅ Si acertás la pregunta del jefe:")
+    print("- Ganás un BOOST de puntaje:")
+    print("   🧠 Razonamiento: +35%")
+    print("   💻 Programación: +25%")
+    print("- El boost se mantiene hasta que falles una pregunta.")
+    pausar_y_limpiar()
+
+    print("❌ Si fallás:")
+    print("- Perdés el boost.")
+    print("- Tenés que volver a acertar 3 seguidas para otro intento.")
+    pausar_y_limpiar()
+
+    print(Fore.CYAN + "¡Listo! Ya sabés cómo se juega." + Style.RESET_ALL)
+    input(Fore.LIGHTBLACK_EX + "\nPresioná Enter para volver al menú..." + Style.RESET_ALL)
     limpiar_pantalla()
 
 def abrir_ajustes(nombre):

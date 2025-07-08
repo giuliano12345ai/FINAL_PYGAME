@@ -66,14 +66,13 @@ def preguntas_boss(enunciados_boss, jefe, puntaje_total_juego):
             else:
                 print(Fore.GREEN + "Obtenes un boost de +35% por pregunta! " + Style.RESET_ALL)
                 extraer_boost(jefe)
-            return jefe
+           
         else:
             respuesta_incorrecta_boss(cara)
             retornar_puntaje(puntaje_total_juego)
             jefe = "pierde"
-            return jefe
-           
-    return ""
+            
+    return jefe
 
 def extraer_boost(jefe):
     if jefe == "jefe_gonza":
