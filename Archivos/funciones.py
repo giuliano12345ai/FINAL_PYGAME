@@ -1,9 +1,9 @@
-from datos import enunciados_boss
+from Archivos.datos import enunciados_boss
 import time
 from colorama import Fore, Style
 from funciones_minimas import *
 from boss import empezar_boss, retornar_puntaje
-from datos import preguntas_cultura_general,preguntas_frases_deportivas,preguntas_frases_populares
+from Archivos.datos import preguntas_cultura_general,preguntas_frases_deportivas,preguntas_frases_populares
 import random
 from funciones_basicas import loading_quieto,crear_loading
 

@@ -2,7 +2,7 @@ from colorama import *
 import json
 from funciones_basicas import limpiar_pantalla
 from boss import extraer_boost
-from datos import ruta_archivo, respuestas
+from Archivos.datos import ruta_archivo, respuestas
 
 # PRINTEA EL ENUNCIADO CON LAS OPCIONES (DEPENDE)     
 def printear_enunciado(pregunta): 
