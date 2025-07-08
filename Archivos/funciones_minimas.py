@@ -11,17 +11,15 @@ def printear_enunciado(pregunta):
     print() 
     
 def printear_respuestas(dificultad, pregunta): 
-
     respuesta_correcta_opcion = ""
     if dificultad != "Experto":
         for j in range(len(respuestas)):
-            if "opciones" in pregunta and j < len(pregunta["opciones"]):
-                print(f"({respuestas[j]}) {pregunta["opciones"][j]}")
-                if pregunta["opciones"][j] == pregunta["respuesta_correcta"]:
-                    respuesta_correcta_opcion = respuestas[j]
+            print(f"({respuestas[j]}) {pregunta["opciones"][j]}")
+            if pregunta["opciones"][j] == pregunta["respuesta_correcta"]:
+                respuesta_correcta_opcion = respuestas[j]
     else:
         print(Fore.LIGHTCYAN_EX + "Recorda: escribi la respuesta exacta, sin opciones multiples." + Style.RESET_ALL)
-    return respuesta_correcta_opcion # Devuelve la letra de la opción correcta ('a', 'b', 'c', 'd')
+    return respuesta_correcta_opcion
 
 def preguntar_por_respuesta(respuesta_correcta_opcion, dificultad, pregunta, jefe):
     puntaje_ganado = 0
