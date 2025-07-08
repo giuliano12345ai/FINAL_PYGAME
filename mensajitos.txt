@@ -1,25 +1,2 @@
         <<--- PASOS QUE NOS QUEDAN --->>
 
-- LEER PREGUNTAS CSV y pasarlo a las funciones.
-- CARGAR CONFIGURACION desde JSON.
-- Pasar la configuracion al juego.
-
-HACER LA GUIA 
-
-AGREGAR UN "LORE"  SI HAY TIEMPO...
-
-        <<--- COSAS PARA TERMINAR --->>
-
-. arreglar registrarse, modularizar iniciar juego, modularizar el menu.
-. crear mini juego con matrices.
-. hacer que las preguntas sean RANDOM.
-. añadir EXIT, en caso de querer suspender el juego, RESTA PUNTOS.
-. Terminar BOSS, (Restar enunciados al responderlos, agregar un x2 y sumarlos a las stats)
-. mejorar Jugabilidad e interaccion con el usuario.
-
-
-. sacar variables globales ENEMIGO DE GER
-. banderapara las respuestas la pasamos 
-  por parametrocuando llamemos ala funcion puntaje
-
-ACORTAR FUNCINOES IMPORTANTE
