@@ -22,10 +22,10 @@ ultimo_puntaje = 0
 # LECTURA ---
 todas_las_preguntas_del_csv = cargar_preguntas_desde_csv()
 preguntas_cultura_general = [
-    p for p in todas_las_preguntas_del_csv if p["categoria"] == "Cultura general"
+    pregunta for pregunta in todas_las_preguntas_del_csv if pregunta["categoria"] == "Cultura general"
 ]
 preguntas_frases_deportivas = [
-    p for p in todas_las_preguntas_del_csv if p["categoria"] == "Frases deportivas"
+    pregunta for pregunta in todas_las_preguntas_del_csv if pregunta["categoria"] == "Frases deportivas"
 ]
 preguntas_frases_populares = [
     pregunta for pregunta in todas_las_preguntas_del_csv if pregunta["categoria"] == "Frases populares"
