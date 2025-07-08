@@ -48,7 +48,7 @@ def preguntar_por_respuesta(respuesta_correcta_opcion, dificultad, pregunta, jef
     else:
         puntaje_ganado = - (pregunta["puntos"] - 1)
         if dificultad == "Facil":
-            print(Fore.RED + f"Incorrecto. La respuesta correcta era: {respuesta_correcta_opcion}- {pregunta['respuesta_correcta']}" + Style.RESET_ALL)
+            print(Fore.RED + f"Incorrecto. La respuesta correcta era: ({respuesta_correcta_opcion}) {pregunta['respuesta_correcta']}" + Style.RESET_ALL)
         elif dificultad == "Pro":
             print(Fore.RED + "Incorrecto." + Style.RESET_ALL)
     return puntaje_ganado # aca devolvemos el puntaje ganado por pregunta
