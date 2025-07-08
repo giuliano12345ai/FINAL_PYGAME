@@ -34,13 +34,13 @@ def preguntar_por_respuesta(respuesta_correcta_opcion, dificultad, pregunta, jef
     respuesta_usuario = validar_respuesta(dificultad)
     
     if respuesta_usuario == respuesta_correcta_opcion: 
-        if jefe != "":
+        if jefe != "" and jefe != "pierde":
             print(color + f"Sumando el boost del {boost}% por vencer al {jefe}" + Style.RESET_ALL)
         print(Fore.GREEN + "¡Correcto!" + Style.RESET_ALL)
         puntaje_ganado = calcular_puntaje(dificultad, pregunta) # Calcula el puntaje
         
     elif respuesta_usuario == pregunta["respuesta_correcta"]:
-        if jefe != "" or jefe != "pierde":
+        if jefe != "" and jefe != "pierde":
             print(color + f"Sumando el boost del {boost}% por vencer al {jefe}" + Style.RESET_ALL)
             puntaje_ganado = pregunta["puntos"] * 5
         else:

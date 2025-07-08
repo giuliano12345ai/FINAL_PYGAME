@@ -8,14 +8,17 @@ import random
 from funciones_basicas import loading_quieto,crear_loading
 
 def abrir_menu(nombre):
-    
+
     while True:
         
         print(Fore.RED + "-- DESAFIO MENTAL --" + Style.RESET_ALL)
-        print("1 - Comenzar Juego")
-        print("2 - Guia")
-        print("3 - Estadisticas")
-        print("4 - Salir")
+        print("""
+1 - Comenzar Juego.
+2 - Guia.
+3 - Estadisticas.
+4 - Mini Juego.
+5 - Salir.""")
+       
         respuesta = input(Fore.LIGHTGREEN_EX + "Elegi una opcion: " + Style.RESET_ALL)
 
         match respuesta:
@@ -26,12 +29,14 @@ def abrir_menu(nombre):
             case "3":
                 abrir_ajustes(nombre)
             case "4":
+                abrir_mini_juego(nombre)
+            case "5":
                 break
             case _:
                 print("Elegi una opcion valida")
-                limpiar_pantalla()
                 time.sleep(1)
-
+                limpiar_pantalla()
+            
 # PARTE DEL MENU
 
 def comenzar_juego(nombre):
@@ -127,6 +132,11 @@ def abrir_ajustes(nombre):
     
     limpiar_pantalla()
 
+def abrir_mini_juego(nombre):
+    limpiar_pantalla()
+    print("hola")
+    input("Enter")
+
 def matchear_tematica(tematica):
     
         match tematica:
@@ -171,10 +181,9 @@ def iniciar_juego(dificultad, tematica, puntaje_acumulado_inicial, nombre):
             case "pierde":
                 puntaje_perdido = retornar_puntaje(puntaje_total_juego)
                 puntaje_total_juego -= puntaje_perdido
-                jefe = ""
-            
             case _:
                 pass
+    
      
         if puntaje_ganado_pregunta > 0:
             respuestas_correctas_juego += 1
@@ -184,13 +193,14 @@ def iniciar_juego(dificultad, tematica, puntaje_acumulado_inicial, nombre):
         
         if cantidad_respuestas_seguidas == respuestas_ejecutar_boss - 1:
             print(Fore.LIGHTWHITE_EX + "\nse escucha de fondo*" + Style.RESET_ALL)
-            print(Fore.LIGHTRED_EX + "HMM interesante... solo una mas para conocernos.. 😡" + Style.RESET_ALL)
-            time.sleep(1)    
+            print(Fore.LIGHTRED_EX + "HMM interesante... solo una mas para conocernos.. 😡\n" + Style.RESET_ALL)
+            input(Fore.YELLOW + "Enter para continuar.. " + Style.RESET_ALL)   
         elif cantidad_respuestas_seguidas == respuestas_ejecutar_boss:
             cantidad_respuestas_seguidas = 0
             print(Fore.LIGHTRED_EX + "\nAHORA ME TOCA A MI 👀‼ " + Style.RESET_ALL)  
-            time.sleep(2)
+            time.sleep(3)
             jefe = empezar_boss(nombre, enunciados_boss, puntaje_total_juego)
+            jefe = ""
          
         puntaje_total_juego += puntaje_ganado_pregunta
         loading_quieto()   
@@ -198,7 +208,7 @@ def iniciar_juego(dificultad, tematica, puntaje_acumulado_inicial, nombre):
     final = time.time()    
     tiempo = final - inicio
         
-    terminar_juego(puntaje_total_juego, respuestas_correctas_juego, 9 , nombre, tiempo)
+    terminar_juego(puntaje_total_juego, respuestas_correctas_juego, 12 , nombre, tiempo)
 
 
    
