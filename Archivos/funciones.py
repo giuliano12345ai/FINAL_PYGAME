@@ -187,8 +187,9 @@ def abrir_ajustes(nombre):
 
 def abrir_mini_juego(nombre):
     limpiar_pantalla()
-    print("hola")
-    input("Enter")
+    print(Fore.YELLOW + f"\n Hola {nombre} Aca deberiamos agregar un minijuego con matriz para recuperar el primer parcial." + Style.RESET_ALL)
+    input("Enter... : ")
+    limpiar_pantalla()
 
 def matchear_tematica(tematica):
     
