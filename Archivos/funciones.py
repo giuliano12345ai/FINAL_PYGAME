@@ -65,15 +65,16 @@ def elegir_tematica():
         match tematica:
             case "a":
                 tematica = "Deportes"
-                return tematica
+                break
             case "b":
                 tematica = "Cultura General"
-                return tematica
+                break
             case "c":
                 tematica = "Frases Populares"
-                return tematica
+                break
             case _:
-                print("Elegi una opcion valida! ")
+                print("Elegi una opcion valida! ")              
+    return tematica            
               
 def elegir_dificultad():
     print(Fore.CYAN + "Dificultades disponibles:" + Style.RESET_ALL)
