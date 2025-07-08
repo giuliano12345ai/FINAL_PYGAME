@@ -51,19 +51,19 @@ def preguntar_por_respuesta(respuesta_correcta_opcion, dificultad, pregunta, jef
             print(Fore.RED + f"Incorrecto. La respuesta correcta era: {respuesta_correcta_opcion}- {pregunta['respuesta_correcta']}" + Style.RESET_ALL)
         elif dificultad == "Pro":
             print(Fore.RED + "Incorrecto." + Style.RESET_ALL)
-    return puntaje_ganado # Devolver el puntaje ganado por esta pregunta
+    return puntaje_ganado # aca devolvemos el puntaje ganado por pregunta
 
 # VALIDA QUE LA RESPUESTA SE VALIDA
 def validar_respuesta(dificultad):
     if dificultad != "Experto":     
         while True:
-            print(Fore.YELLOW + "Elegi una opción válida (a, b, c, d)." + Style.RESET_ALL) 
-            respuesta_usuario = input("\nTu respuesta: ").lower() # Convertir a minúsculas
+            print(Fore.YELLOW + "Elegi una opción valida (a, b, c, d)." + Style.RESET_ALL) 
+            respuesta_usuario = input("\nTu respuesta: ").lower() 
             
             if respuesta_usuario in respuestas: 
                 return respuesta_usuario
             else:
-                print(Fore.RED + "Opción inválida. Intenta de nuevo." + Style.RESET_ALL)
+                print(Fore.RED + "Opción invalida. Intenta de nuevo." + Style.RESET_ALL)
     else: 
         respuesta_usuario = input("\nTu respuesta: ")
         return respuesta_usuario           
