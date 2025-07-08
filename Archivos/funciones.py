@@ -214,11 +214,11 @@ def iniciar_juego(dificultad, tematica, puntaje_acumulado_inicial, nombre):
     inicio = time.time()
     respuestas_ejecutar_boss = 3
     cantidad_respuestas_seguidas = 0
+    preguntas = 12
     
     random.shuffle(tematica_csv)
     
-    # cuando perdemos contra el boss, aparece que ganamos.
-    for pregunta in tematica_csv[:12]:
+    for pregunta in tematica_csv[:preguntas]:
        
         limpiar_pantalla()
         printear_enunciado(pregunta)
@@ -262,7 +262,7 @@ def iniciar_juego(dificultad, tematica, puntaje_acumulado_inicial, nombre):
     final = time.time()    
     tiempo = final - inicio
         
-    terminar_juego(puntaje_total_juego, respuestas_correctas_juego, 12 , nombre, tiempo)
+    terminar_juego(puntaje_total_juego, respuestas_correctas_juego, preguntas , nombre, tiempo)
 
 
    
