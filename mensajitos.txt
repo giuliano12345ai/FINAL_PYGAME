@@ -1,2 +1,12 @@
         <<--- PASOS QUE NOS QUEDAN --->>
 
+validacion lectura y escritura.
+tupla y sets. una de cada.
+
+preguntar por respuesta achicar. <--
+
+retocar funciones. lo mas cortas, lo menos acoplables
+
+agregar matrices, recu tema 1.
+
+lenguaje tecnico. <---
