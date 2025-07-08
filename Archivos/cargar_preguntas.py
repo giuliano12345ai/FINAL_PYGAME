@@ -6,9 +6,6 @@ def cargar_preguntas_desde_csv(preguntas="preguntas_juego.csv"):
     with open(preguntas, 'r', encoding='utf-8') as archivo_csv:
         lineas = archivo_csv.readlines()
 
-        if len(lineas) < 2:
-            return []
-
         encabezados = lineas[0].strip().split(',')
 
         for linea in lineas[1:]:  
