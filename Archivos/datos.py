@@ -28,7 +28,7 @@ preguntas_frases_deportivas = [
     p for p in todas_las_preguntas_del_csv if p["categoria"] == "Frases deportivas"
 ]
 preguntas_frases_populares = [
-    p for p in todas_las_preguntas_del_csv if p["categoria"] == "Frases populares"
+    pregunta for pregunta in todas_las_preguntas_del_csv if pregunta["categoria"] == "Frases populares"
 ]
 # ---------
 
