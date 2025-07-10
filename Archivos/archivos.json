@@ -15,15 +15,15 @@
     "usuario2": {
         "nombre": "tobi",
         "contra": "123",
-        "ultimo_puntaje": 140.0,
-        "total_respuestas_correctas": 145,
-        "total_puntaje_acumulado": 889,
-        "total_de_veces_jugadas": 15,
-        "total_aciertos": 145,
-        "total_errores": 45,
+        "ultimo_puntaje": 48.51,
+        "total_respuestas_correctas": 192,
+        "total_puntaje_acumulado": 987.51,
+        "total_de_veces_jugadas": 19,
+        "total_aciertos": 192,
+        "total_errores": 46,
         "puntaje_max": 140.0,
-        "porcentaje_winrate": 48.0,
-        "rango": "Oro\ud83e\udd47"
+        "porcentaje_winrate": 84.2,
+        "rango": "Leyenda\ud83d\udc8e"
     },
     "usuario3": {
         "nombre": "gonza",

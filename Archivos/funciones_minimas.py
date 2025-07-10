@@ -22,52 +22,56 @@ def printear_respuestas(dificultad, pregunta):
     return respuesta_correcta_opcion
 
 def preguntar_por_respuesta(respuesta_correcta_opcion, dificultad, pregunta, jefe):
-    puntaje_ganado = 0
-    boost = extraer_boost(jefe)  
-    if boost == 25:
-        color = Fore.GREEN
-    else:
-        color = Fore.RED
-      
-    respuesta_usuario = validar_respuesta(dificultad)
-    
-    if respuesta_usuario == respuesta_correcta_opcion: 
-        if jefe != "" and jefe != "pierde":
-            print(color + f"Sumando el boost del {boost}% por vencer al {jefe}" + Style.RESET_ALL)
-        print(Fore.GREEN + "¡Correcto!" + Style.RESET_ALL)
-        puntaje_ganado = calcular_puntaje(dificultad, pregunta) # Calcula el puntaje
-        
-    elif respuesta_usuario == pregunta["respuesta_correcta"]:
-        if jefe != "" and jefe != "pierde":
-            print(color + f"Sumando el boost del {boost}% por vencer al {jefe}" + Style.RESET_ALL)
-            puntaje_ganado = pregunta["puntos"] * 5
+        puntaje_ganado = 0
+        boost = extraer_boost(jefe)  
+        if boost == 25:
+            color = Fore.GREEN
         else:
-            puntaje_ganado = - (pregunta["puntos"] - 1)    
-        print(Fore.YELLOW + "Siguiente..." + Style.RESET_ALL)     
+            color = Fore.RED
         
-    else:
-        puntaje_ganado = - (pregunta["puntos"] - 1)
-        if dificultad == "Facil":
-            print(Fore.RED + f"Incorrecto. La respuesta correcta era: ({respuesta_correcta_opcion}) {pregunta['respuesta_correcta']}" + Style.RESET_ALL)
-        elif dificultad == "Pro":
-            print(Fore.RED + "Incorrecto." + Style.RESET_ALL)
-    return puntaje_ganado # aca devolvemos el puntaje ganado por pregunta
+        respuesta_usuario = validar_respuesta(dificultad)
+        
+        if respuesta_usuario == respuesta_correcta_opcion: 
+            if jefe != "" and jefe != "pierde":
+                print(color + f"Sumando el boost del {boost}% por vencer al {jefe}" + Style.RESET_ALL)
+            print(Fore.GREEN + "¡Correcto!" + Style.RESET_ALL)
+            puntaje_ganado = calcular_puntaje(dificultad, pregunta) # Calcula el puntaje
+            
+        elif respuesta_usuario == pregunta["respuesta_correcta"]:
+            if jefe != "" and jefe != "pierde":
+                print(color + f"Sumando el boost del {boost}% por vencer al {jefe}" + Style.RESET_ALL)
+                puntaje_ganado = pregunta["puntos"] * 5
+            else:
+                puntaje_ganado = - (pregunta["puntos"] - 1)    
+            print(Fore.YELLOW  + "Siguiente..." + Style.RESET_ALL)     
+            
+        else:
+            puntaje_ganado = - (pregunta["puntos"] - 1)
+            if dificultad == "Facil":
+                print(Fore.RED + f"Incorrecto. La respuesta correcta era: ({respuesta_correcta_opcion}) {pregunta['respuesta_correcta']}" + Style.RESET_ALL)
+            elif dificultad == "Pro":
+                print(Fore.RED + "Incorrecto." + Style.RESET_ALL)
+        return puntaje_ganado # aca devolvemos el puntaje ganado por pregunta
 
 # VALIDA QUE LA RESPUESTA SE VALIDA
 def validar_respuesta(dificultad):
-    if dificultad != "Experto":     
-        while True:
-            print(Fore.YELLOW + "Elegi una opción valida (a, b, c, d)." + Style.RESET_ALL) 
-            respuesta_usuario = input("\nTu respuesta: ").lower() 
-            
-            if respuesta_usuario in respuestas: 
-                return respuesta_usuario
-            else:
-                print(Fore.RED + "Opción invalida. Intenta de nuevo." + Style.RESET_ALL)
-    else: 
-        respuesta_usuario = input("\nTu respuesta: ")
-        return respuesta_usuario           
-                 
+    try:
+        if dificultad != "Experto":
+            while True:
+                print(Fore.YELLOW + "Elegí una opción válida (a, b, c, d)." + Style.RESET_ALL)
+                respuesta_usuario = input("\nTu respuesta: ").lower()
+
+                if respuesta_usuario in respuestas:
+                    return respuesta_usuario
+                else:
+                    print(Fore.RED + "Opción inválida. Intentá de nuevo." + Style.RESET_ALL)
+        else:
+            respuesta_usuario = input("\nTu respuesta: ")
+            return respuesta_usuario
+
+    except Exception as e:
+        print(Fore.RED + f"Error inesperado al leer la respuesta: {e}" + Style.RESET_ALL)
+              
 # CALCULA EL PUNTAJE
 def calcular_puntaje(dificultad, pregunta):
     

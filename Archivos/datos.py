@@ -5,7 +5,7 @@ from cargar_preguntas import cargar_preguntas_desde_csv
 from colorama import *
 
 respuestas = ("a", "b", "c", "d")
-ruta_archivo = "Archivos/archivos.json"
+ruta_archivo = "Preguntas_y_Respuestas/Archivos/archivos.json"
 
 respuestas_correctas = 0
 puntaje_acumulado = 0.00   

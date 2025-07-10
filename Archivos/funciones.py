@@ -6,6 +6,9 @@ from boss import empezar_boss, retornar_puntaje
 from datos import preguntas_cultura_general,preguntas_frases_deportivas,preguntas_frases_populares
 import random
 from funciones_basicas import loading_quieto,crear_loading
+from datos_minijuego import generar_matriz_frutas
+import os
+from minijuego import *
 
 def abrir_menu(nombre):
 
@@ -29,7 +32,7 @@ def abrir_menu(nombre):
             case "3":
                 abrir_ajustes(nombre)
             case "4":
-                abrir_mini_juego(nombre)
+                abrir_mini_juego()
             case "5":
                 break
             case _:
@@ -186,11 +189,7 @@ def abrir_ajustes(nombre):
     
     limpiar_pantalla()
 
-def abrir_mini_juego(nombre):
-    limpiar_pantalla()
-    print(Fore.YELLOW + f"\n Hola {nombre} Aca deberiamos agregar un minijuego con matriz para recuperar el primer parcial." + Style.RESET_ALL)
-    input("Enter... : ")
-    limpiar_pantalla()
+
 
 def matchear_tematica(tematica):
     
@@ -207,7 +206,6 @@ def matchear_tematica(tematica):
 #-   INICIAR JUEGO   - ################################################################################################
 
 def iniciar_juego(dificultad, tematica, puntaje_acumulado_inicial, nombre):
-    
     puntaje_total_juego = puntaje_acumulado_inicial
     respuestas_correctas_juego = 0
     tematica_csv = matchear_tematica(tematica)
@@ -216,54 +214,67 @@ def iniciar_juego(dificultad, tematica, puntaje_acumulado_inicial, nombre):
     respuestas_ejecutar_boss = 3
     cantidad_respuestas_seguidas = 0
     preguntas = 12
-    
+
     random.shuffle(tematica_csv)
-    
+
     for pregunta in tematica_csv[:preguntas]:
-       
-        limpiar_pantalla()
-        printear_enunciado(pregunta)
-        respuesta_correcta_opcion = printear_respuestas(dificultad, pregunta)
-        puntaje_ganado_pregunta = 0 
-        
-        puntaje_ganado_pregunta = preguntar_por_respuesta(respuesta_correcta_opcion, dificultad, pregunta, jefe)
-        
-        match jefe:
-            case "jefe_gonza":
-                puntaje_ganado_pregunta = puntaje_ganado_pregunta * 1.25
-            case "dr_insano":
-                puntaje_ganado_pregunta = puntaje_ganado_pregunta * 1.30
-            case "pierde":
-                puntaje_perdido = retornar_puntaje(puntaje_total_juego)
-                puntaje_total_juego -= puntaje_perdido
-            case _:
-                pass
-    
-     
-        if puntaje_ganado_pregunta > 0:
-            respuestas_correctas_juego += 1
-            cantidad_respuestas_seguidas += 1
-        else:
-            cantidad_respuestas_seguidas = 0    
-        
-        if cantidad_respuestas_seguidas == respuestas_ejecutar_boss - 1:
-            print(Fore.LIGHTWHITE_EX + "\nse escucha de fondo*" + Style.RESET_ALL)
-            print(Fore.LIGHTRED_EX + "HMM interesante... solo una mas para conocernos.. 😡\n" + Style.RESET_ALL)
-            input(Fore.YELLOW + "Enter para continuar.. " + Style.RESET_ALL)   
-        elif cantidad_respuestas_seguidas == respuestas_ejecutar_boss:
-            cantidad_respuestas_seguidas = 0
-            print(Fore.LIGHTRED_EX + "\nAHORA ME TOCA A MI 👀‼ " + Style.RESET_ALL)  
-            time.sleep(3)
-            jefe = empezar_boss(nombre, enunciados_boss, puntaje_total_juego)
-            jefe = ""
-         
-        puntaje_total_juego += puntaje_ganado_pregunta
-        loading_quieto()   
-        
-    final = time.time()    
+        puntaje_total_juego, respuestas_correctas_juego, cantidad_respuestas_seguidas, jefe = manejar_pregunta(
+            pregunta, dificultad, jefe, cantidad_respuestas_seguidas,
+            respuestas_ejecutar_boss, nombre, puntaje_total_juego,
+            respuestas_correctas_juego
+        )
+        loading_quieto()
+
+    final = time.time()
     tiempo = final - inicio
-        
-    terminar_juego(puntaje_total_juego, respuestas_correctas_juego, preguntas , nombre, tiempo)
+
+    terminar_juego(puntaje_total_juego, respuestas_correctas_juego, preguntas, nombre, tiempo)
+
+def manejar_pregunta(pregunta, dificultad, jefe, respuestas_seguidas, limite_boss, nombre, puntaje_total, respuestas_correctas):
+    limpiar_pantalla()
+    printear_enunciado(pregunta)
+    respuesta_correcta_opcion = printear_respuestas(dificultad, pregunta)
+    puntaje_ganado = preguntar_por_respuesta(respuesta_correcta_opcion, dificultad, pregunta, jefe)
+
+    puntaje_ganado = aplicar_boost_jefe(jefe, puntaje_ganado, puntaje_total)
+
+    if puntaje_ganado > 0:
+        respuestas_correctas += 1
+        respuestas_seguidas += 1
+    else:
+        respuestas_seguidas = 0
+
+    if respuestas_seguidas == limite_boss - 1:
+        anunciar_boss_cercano()
+    elif respuestas_seguidas == limite_boss:
+        respuestas_seguidas = 0
+        jefe = iniciar_boss(nombre, puntaje_total)
+    else:
+        jefe = ""
+
+    puntaje_total += puntaje_ganado
+    return puntaje_total, respuestas_correctas, respuestas_seguidas, jefe
+
+def aplicar_boost_jefe(jefe, puntaje, puntaje_total):
+    match jefe:
+        case "jefe_gonza":
+            return puntaje * 1.25
+        case "dr_insano":
+            return puntaje * 1.30
+        case "pierde":
+            return puntaje_total - retornar_puntaje(puntaje_total)
+        case _:
+            return puntaje
+
+def anunciar_boss_cercano():
+    print(Fore.LIGHTWHITE_EX + "\nse escucha de fondo*" + Style.RESET_ALL)
+    print(Fore.LIGHTRED_EX + "HMM interesante... solo una mas para conocernos.. 😡\n" + Style.RESET_ALL)
+    input(Fore.YELLOW + "Enter para continuar.. " + Style.RESET_ALL)
+
+def iniciar_boss(nombre, puntaje_total):
+    print(Fore.LIGHTRED_EX + "\nAHORA ME TOCA A MI 👀‼ " + Style.RESET_ALL)
+    time.sleep(3)
+    return empezar_boss(nombre, enunciados_boss, puntaje_total)
 
 
    
