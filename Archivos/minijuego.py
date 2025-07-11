@@ -1,132 +1,128 @@
-import random
-import time
+from datos_minijuego import generar_matriz_frutas
 from funciones_basicas import limpiar_pantalla
+import time
 
-def crear_tablero():
-    frutas = ["🍎", "🍌", "🍓", "🍇"]
-    frutas = frutas * 2
-    random.shuffle(frutas)
+def crear_visibles(tam=4):
+    matriz = []
+    for i in range(tam):
+        fila = []
+        for j in range(tam):
+            fila.append(False)
+        matriz.append(fila)
+    return matriz
 
-    tablero = []
-    indice = 0
-    for fila in range(3):
-        nueva_fila = []
-        for col in range(3):
-            if fila == 1 and col == 1:
-                nueva_fila.append("  ")
+def mostrar_tablero(tablero, visibles, ocultar=True):
+    print("   " + "  ".join(str(i) for i in range(4)))
+    for i in range(4):
+        fila = []
+        for j in range(4):
+            if visibles[i][j] or not ocultar:
+                fila.append(tablero[i][j])
             else:
-                nueva_fila.append(frutas[indice])
-                indice += 1
-        tablero.append(nueva_fila)
-    return tablero
+                fila.append("⬜")
+        print(f"{i}  " + " ".join(fila))
 
-def crear_visibles():
-    visibles = []
-    for fila in range(3):
-        nueva_fila = []
-        for col in range(3):
-            if fila == 1 and col == 1:
-                nueva_fila.append(True)
-            else:
-                nueva_fila.append(False)
-        visibles.append(nueva_fila)
-    return visibles
-
-def mostrar_tablero(tablero, visibles):
-    print("   0  1  2")
-    for i in range(3):
-        fila_mostrar = f"{i} "
-        for j in range(3):
-            if visibles[i][j]:
-                fila_mostrar += tablero[i][j] + " "
-            else:
-                fila_mostrar += "⬜ "
-        print(fila_mostrar)
-    print()
-
-def pedir_coordenada(texto, visibles):
-    
-    
-    while True:
-        entrada = input(texto).strip().lower()
-        if entrada == "exit":
-            return "exit", "exit"
-        partes = entrada.split()
-        if len(partes) != 2:
-            print("fila columna (ej: 0 1)")
-            continue
-        try:
-            fila = int(partes[0])
-            col = int(partes[1])
-            if fila < 0 or fila > 2 or col < 0 or col > 2:
-                print("Coordenadas fuera de rango.")
-                continue
-            if fila == 1 and col == 1:
-                print("No podes elegir el espacio del medio.")
-                continue
-            if visibles[fila][col]:
-                print("Ya esta descubierta.")
-                continue
-            return fila, col
-        except ValueError:
-            print("Ingresa solo numeros o (exit) para salir.")
-
-def tablero_completo(visibles):
-    for i in range(3):
-        for j in range(3):
-            if not visibles[i][j] and not (i == 1 and j == 1):
-                return False
+def tablero_completo(visibles):  # verifica que se descubrieron todas las frutas
+    for fila in visibles:
+        if not all(fila):
+            return False
     return True
 
-def jugar_memoria():
-    tablero = crear_tablero()
-    visibles = crear_visibles()
-    puntos = 0
+# RECURSIVA
+def pedir_coordenada(mensaje, visibles):
+    entrada = input(mensaje).strip().lower()
     
+
+    partes = entrada.split()
+    if len(partes) != 2:
+        print("Formato inválido. Usá: fila columna (ej: 1 2)")
+        return pedir_coordenada(mensaje, visibles)
+    try:
+        fila = int(partes[0])
+        col = int(partes[1])
+        if fila < 0 or fila >= 4 or col < 0 or col >= 4:
+            print("Coordenadas fuera de rango.")
+            return pedir_coordenada(mensaje, visibles)
+        if visibles[fila][col]:
+            print("Ya está descubierta.")
+            return pedir_coordenada(mensaje, visibles)
+        return fila, col
+    except ValueError:
+        print("Debés ingresar números.")
+        return pedir_coordenada(mensaje, visibles)
+
+# ORDENAMIENTO BURBUJA
+def contar_y_ordenar_frutas(tablero):
+    frutas = ["🍎", "🍌", "🍓", "🍇"]
+    cantidades = [0, 0, 0, 0]
+
+    for i in range(4):
+        for j in range(4):
+            fruta = tablero[i][j]
+            for k in range(len(frutas)):
+                if fruta == frutas[k]:
+                    cantidades[k] += 1
+
+    # Ordenamiento burbuja (de mayor a menor)
+    for i in range(len(cantidades)):
+        for j in range(0, len(cantidades) - i - 1):
+            if cantidades[j] < cantidades[j + 1]:
+                cantidades[j], cantidades[j + 1] = cantidades[j + 1], cantidades[j]
+                frutas[j], frutas[j + 1] = frutas[j + 1], frutas[j]
+
+    print("\nFrutas ordenadas por cantidad:")
+    for i in range(len(frutas)):
+        print(frutas[i], ":", cantidades[i])
+
+def juego_memoria():
+    intentos = 1
+    puntos = 0
+
+    tablero = generar_matriz_frutas()  # debería generar matriz 4x4 con 8 pares mezclados
+    visibles = crear_visibles()
+
     limpiar_pantalla()
 
-    while True:
-                    
+    while intentos > 0:
         mostrar_tablero(tablero, visibles)
-        print(f"Puntos: {puntos} | Escribi (exit) para salir")
+        print(f"Puntos: {puntos} | Intentos restantes: {intentos} | Escribí (exit) para salir")
 
         fila1, col1 = pedir_coordenada("Primera coordenada (fila col): ", visibles)
-        if fila1 == "exit":
-            print("Saliste del juego.")
-            break
+      
         visibles[fila1][col1] = True
+
         limpiar_pantalla()
         mostrar_tablero(tablero, visibles)
 
         fila2, col2 = pedir_coordenada("Segunda coordenada (fila col): ", visibles)
-        if fila2 == "exit":
-            print("Saliste del juego.")
-            break
+        
         visibles[fila2][col2] = True
+
         limpiar_pantalla()
         mostrar_tablero(tablero, visibles)
-    
+
         if tablero[fila1][col1] == tablero[fila2][col2]:
-            print("Correcto ✅")
+            print("¡Correcto! ✅")
             puntos += 1
         else:
             print("Incorrecto ❌")
             visibles[fila1][col1] = False
             visibles[fila2][col2] = False
-        
-        time.sleep(1)
-        if tablero_completo(visibles):
-            print("Ganaste el juego 🎉")
-            break
+            intentos -= 1
 
-        time.sleep(1)
+        time.sleep(1.5)
+
+        if tablero_completo(visibles):
+            print("¡Ganaste! 🎉")
+            mostrar_tablero(tablero, visibles, ocultar=False)
+            print(f"Puntos totales: {puntos}")
+            contar_y_ordenar_frutas(tablero)
+            return
+
         limpiar_pantalla()
 
-    print("Tablero final:")
-    for i in range(3):
-        for j in range(3):
-            visibles[i][j] = True
-    mostrar_tablero(tablero, visibles)
-    print(f"Puntos obtenidos: {puntos}")
-
-
+    print("Te quedaste sin intentos.")
+    print("Este era el tablero:")
+    mostrar_tablero(tablero, visibles, ocultar=False)
+    print(f"Puntos totales: {puntos}")
+    contar_y_ordenar_frutas(tablero)

@@ -30,7 +30,7 @@ def abrir_menu(nombre):
             case "3":
                 abrir_ajustes(nombre)
             case "4":
-                jugar_memoria()
+                juego_memoria()
             case "5":
                 break
             case _:
@@ -186,7 +186,6 @@ def abrir_ajustes(nombre):
     input(Fore.YELLOW + "\n ENTER para volver al menu..." + Style.RESET_ALL)
     
     limpiar_pantalla()
-
 
 
 def matchear_tematica(tematica):
