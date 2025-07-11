@@ -6,8 +6,6 @@ from boss import empezar_boss, retornar_puntaje
 from datos import preguntas_cultura_general,preguntas_frases_deportivas,preguntas_frases_populares
 import random
 from funciones_basicas import loading_quieto,crear_loading
-from datos_minijuego import generar_matriz_frutas
-import os
 from minijuego import *
 
 def abrir_menu(nombre):
@@ -32,7 +30,7 @@ def abrir_menu(nombre):
             case "3":
                 abrir_ajustes(nombre)
             case "4":
-                abrir_mini_juego()
+                jugar_memoria()
             case "5":
                 break
             case _:
@@ -218,6 +216,7 @@ def iniciar_juego(dificultad, tematica, puntaje_acumulado_inicial, nombre):
     random.shuffle(tematica_csv)
 
     for pregunta in tematica_csv[:preguntas]:
+        
         puntaje_total_juego, respuestas_correctas_juego, cantidad_respuestas_seguidas, jefe = manejar_pregunta(
             pregunta, dificultad, jefe, cantidad_respuestas_seguidas,
             respuestas_ejecutar_boss, nombre, puntaje_total_juego,
