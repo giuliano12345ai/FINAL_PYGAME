@@ -1,6 +1,4 @@
-# pantalla_juego.py
-# DIBUJO Y EVENTOS de la pantalla del juego (HUD, pregunta, opciones, feedback).
-# Las reglas de la partida estan en partida.py (separacion logica / presentacion).
+# el dibujo y los clicks de la pantalla donde se juega (las reglas estan en partida.py)
 
 import pygame
 import nucleo
@@ -11,12 +9,11 @@ from datos import respuestas
 from boss import extraer_boost
 
 
+# responde con click en una opcion o con las teclas a, b, c y d (en experto se escribe)
 def eventos_juego(evento):
-    # se responde con click en un boton o con las teclas a, b, c, d
     p = ESTADO["partida"]
     fb = p["feedback"]
     if fb is not None:
-        # con un cartel "click para continuar" esperamos el click
         if fb["hasta"] is None and evento.type == pygame.MOUSEBUTTONDOWN and evento.button == 1:
             fb["hasta"] = 0
             partida.procesar_feedback()
@@ -27,7 +24,6 @@ def eventos_juego(evento):
             if ui.boton_apretado(boton, evento):
                 partida.responder(respuestas[j])
                 return
-        # tambien se puede responder con las teclas a, b, c, d (eventos de teclado)
         if evento.type == pygame.KEYDOWN:
             teclas = {pygame.K_a: "a", pygame.K_b: "b", pygame.K_c: "c", pygame.K_d: "d"}
             if evento.key in teclas:
@@ -40,8 +36,8 @@ def eventos_juego(evento):
             partida.responder(p["entrada"]["texto"])
 
 
+# dibuja la parte de arriba: tematica, numero de pregunta, puntaje, racha y la barra de tiempo
 def dibujar_hud_juego():
-    # parte de arriba: tematica, numero de pregunta, puntaje, racha y el timer
     p = ESTADO["partida"]
     ui.dibujar_texto(pantalla, f"{ESTADO['tematica']}  |  {ESTADO['dificultad']}", "chica", ui.GRIS_CLARO, 30, 20)
     ui.dibujar_texto(pantalla, f"Pregunta {p['indice'] + 1}/{len(p['preguntas'])}", "texto", ui.BLANCO, 30, 55)
@@ -50,7 +46,6 @@ def dibujar_hud_juego():
     if p["jefe"] != "":
         ui.dibujar_texto(pantalla, f"BOOST +{extraer_boost(p['jefe'])}% ACTIVO", "texto", ui.VERDE_OK, 1020, 100)
 
-    # temporizador visible: barra que se achica (animacion basica + movimiento en X)
     if p["feedback"] is None:
         limite = tiempo_limite()
         pasado = (pygame.time.get_ticks() - p["t_pregunta"]) / 1000
@@ -64,13 +59,12 @@ def dibujar_hud_juego():
         ui.dibujar_texto(pantalla, f"{restante:.0f}s", "texto", ui.BLANCO, 905, 28)
 
 
+# dibuja la pregunta con sus opciones, o el cartel de feedback si hay uno
 def dibujar_juego():
-    # pantalla de la pregunta: enunciado + opciones (o caja de texto en experto)
     ui.dibujar_fondo(pantalla, "juego")
     p = ESTADO["partida"]
     dibujar_hud_juego()
 
-    # mientras hay feedback se muestra solo el cartel (feedback inmediato y claro)
     if p["feedback"] is not None:
         y = ui.ALTO // 2 - 35 * len(p["feedback"]["lineas"])
         for texto, color in p["feedback"]["lineas"]:

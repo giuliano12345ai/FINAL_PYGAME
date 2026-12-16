@@ -1,5 +1,4 @@
-# pantalla_estadisticas.py
-# ESTADISTICAS del jugador logueado (los mismos datos que la version de consola).
+# la pantalla que muestra las estadisticas guardadas del jugador
 
 import pygame
 import nucleo
@@ -7,8 +6,8 @@ import interfaz_pygame as ui
 from nucleo import pantalla, ESTADO, IR_A, leer_usuarios
 
 
+# busca al jugador logueado dentro del json de usuarios
 def ir_a_estadisticas():
-    # busca al jugador logueado dentro del json de usuarios
     datos = leer_usuarios()
     usuario = None
     for clave in datos:
@@ -21,6 +20,7 @@ def ir_a_estadisticas():
     }
 
 
+# con volver o escape volves al menu
 def eventos_estadisticas(evento):
     if ui.boton_apretado(ESTADO["estadisticas"]["boton_volver"], evento):
         IR_A["menu"]()
@@ -28,8 +28,8 @@ def eventos_estadisticas(evento):
         IR_A["menu"]()
 
 
+# muestra todas las estadisticas guardadas del jugador, una por fila
 def dibujar_estadisticas():
-    # muestra todas las stats guardadas del jugador, una por fila
     ui.dibujar_fondo(pantalla, "menu")
     st = ESTADO["estadisticas"]
     usuario = st["usuario"]

@@ -1,6 +1,4 @@
-# pantalla_resultados.py
-# RESULTADOS de la partida. Guarda las estadisticas con la MISMA funcion
-# que usa la version de consola (calcular_y_guardar_estadisticas).
+# la pantalla final con el resumen de como te fue en la partida
 
 import time
 import pygame
@@ -10,8 +8,8 @@ from nucleo import pantalla, ESTADO, IR_A, leer_usuarios
 from funciones_minimas import calcular_y_guardar_estadisticas
 
 
+# elige la frase final segun cuantos puntos hiciste
 def mensaje_final(puntaje):
-    # mensajes personalizados segun el documento de diseño
     if puntaje <= 3:
         return "Medio flojo..."
     elif puntaje <= 6:
@@ -24,8 +22,9 @@ def mensaje_final(puntaje):
         return "Sos dios"
 
 
+# junta los numeros de la partida y guarda las estadisticas en el json
+# las categorias jugadas se juntan en un set para que no aparezcan repetidas
 def ir_a_resultados():
-    # calcula los numeros finales y guarda las estadisticas en el json
     p = ESTADO["partida"]
     tiempo = time.time() - p["inicio"]
     total = len(p["preguntas"])
@@ -35,7 +34,6 @@ def ir_a_resultados():
     for clave in datos:
         if datos[clave]["nombre"] == ESTADO["jugador"]:
             puntaje_max = datos[clave]["puntaje_max"]
-    # set por comprension: las categorias jugadas, sin repetidos
     categorias = {pregunta["categoria"] for pregunta in p["preguntas"]}
     ESTADO["pantalla"] = "resultados"
     ESTADO["resultados"] = {
@@ -50,6 +48,7 @@ def ir_a_resultados():
     ui.sonar("ganar")
 
 
+# con el boton o escape volves al menu
 def eventos_resultados(evento):
     if ui.boton_apretado(ESTADO["resultados"]["boton_volver"], evento):
         IR_A["menu"]()
@@ -57,8 +56,8 @@ def eventos_resultados(evento):
         IR_A["menu"]()
 
 
+# muestra el resumen final: puntos, aciertos, errores, tiempo y categorias
 def dibujar_resultados():
-    # muestra el resumen de la partida, una fila por dato
     ui.dibujar_fondo(pantalla, "menu")
     r = ESTADO["resultados"]
     ui.dibujar_texto(pantalla, "TUS RESULTADOS", "titulo", ui.AMARILLO, ui.ANCHO // 2, 100, centrado=True)

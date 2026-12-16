@@ -1,6 +1,4 @@
-# pantalla_seleccion.py
-# Pantalla GENERICA de seleccion: sirve para elegir tematica Y dificultad (DRY).
-# Recibe el titulo, las opciones y que funcion ejecutar al elegir.
+# una pantalla generica de eleccion que sirve tanto para tematica como para dificultad
 
 import pygame
 import nucleo
@@ -8,8 +6,9 @@ import interfaz_pygame as ui
 from nucleo import pantalla, ESTADO, IR_A
 
 
+# arma una pantalla de eleccion generica: le pasas el titulo, las opciones
+# y que funcion llamar cuando eligen (asi no se repite codigo)
 def ir_a_seleccion(titulo, opciones, al_elegir, al_volver):
-    # arma una pantalla con un boton por opcion
     ESTADO["pantalla"] = "seleccion"
     botones = []
     y = 260
@@ -21,30 +20,32 @@ def ir_a_seleccion(titulo, opciones, al_elegir, al_volver):
                            "volver": ui.crear_boton(530, 630, 220, 56, "VOLVER", (214, 69, 48))}
 
 
+# te muestra las tres tematicas para elegir
 def ir_a_tematica():
     ir_a_seleccion("TEMATICAS DISPONIBLES", ("Deportes", "Cultura General", "Frases Populares"),
                    elegir_tematica, IR_A["menu"])
 
 
+# guarda la tematica elegida y te manda a elegir dificultad
 def elegir_tematica(opcion):
-    # guarda la tematica y pasa a elegir dificultad
     ESTADO["tematica"] = opcion
     ir_a_dificultad()
 
 
+# te muestra las tres dificultades
 def ir_a_dificultad():
     ir_a_seleccion("DIFICULTADES DISPONIBLES", ("Facil", "Pro", "Experto"),
                    elegir_dificultad, ir_a_tematica)
 
 
+# guarda la dificultad y arranca la partida
 def elegir_dificultad(opcion):
-    # guarda la dificultad y arranca la partida
     ESTADO["dificultad"] = opcion
     IR_A["juego"]()
 
 
+# si tocas una opcion se llama a la funcion que corresponda, con volver retrocedes
 def eventos_seleccion(evento):
-    # al clickear una opcion se llama a la funcion que corresponda
     sel = ESTADO["seleccion"]
     for i, boton in enumerate(sel["botones"]):
         if ui.boton_apretado(boton, evento):
@@ -56,6 +57,7 @@ def eventos_seleccion(evento):
         sel["al_volver"]()
 
 
+# dibuja el titulo y un boton por cada opcion
 def dibujar_seleccion():
     ui.dibujar_fondo(pantalla, "menu")
     sel = ESTADO["seleccion"]

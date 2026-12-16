@@ -1,6 +1,4 @@
-# pantalla_boss.py
-# JEFES (boss.py grafico): el dibujo ASCII del jefe + su pregunta.
-# Ganar da un boost por pregunta; perder descuenta el 25% del puntaje.
+# la pelea contra el jefe: su dibujo ascii, su pregunta y el premio o castigo
 
 import random
 import pygame
@@ -12,23 +10,23 @@ from datos import enunciados_boss, respuestas
 from boss import matchear_boss, extraer_boost
 
 
+# averigua que clave tiene este jefe dentro del diccionario de jefes
 def clave_del_jefe(jefe_dict):
-    # busca que clave tiene este jefe dentro del diccionario de jefes
     for clave in enunciados_boss:
         if enunciados_boss[clave] is jefe_dict:
             return clave
     return "dr_insano"
 
 
+# agarra el dibujo ascii del jefe y lo deja limpio para dibujarlo linea por linea
 def arte_jefe(jefe_dict):
-    # pasa el dibujo ascii del jefe a lineas limpias, sin codigos de color
     lineas = ui.quitar_ansi(jefe_dict["dibujo"]).split("\n")
     return [linea.rstrip() for linea in lineas if linea.strip() not in ("", '"')]
 
 
+# prepara la pelea: elige al jefe, una pregunta al azar y arma los botones
 def ir_a_boss():
-    # elige el jefe y arma su pregunta con los botones
-    jefe_dict = matchear_boss(enunciados_boss)     # funcion original de boss.py
+    jefe_dict = matchear_boss(enunciados_boss)
     pregunta = random.choice(jefe_dict["preguntas"])
     botones = []
     y = 300
@@ -42,13 +40,13 @@ def ir_a_boss():
         "clave": clave_del_jefe(jefe_dict),
         "pregunta": pregunta,
         "botones": botones,
-        "resultado": None,      # lineas del cartel final
+        "resultado": None,
     }
     ui.sonar("boss")
 
 
+# si le acertas te llevas su boost de puntos, si no te saca el 25% del puntaje
 def resolver_boss(opcion_elegida):
-    # si acertas te queda el boost activo, si no perdes el 25% del puntaje
     b = ESTADO["boss"]
     p = ESTADO["partida"]
     nombre_jefe = ui.quitar_emojis(b["dict"]["nombre"])
@@ -62,7 +60,7 @@ def resolver_boss(opcion_elegida):
         ui.sonar("ganar")
     else:
         p["jefe"] = ""
-        p["puntaje"] -= p["puntaje"] * 0.25      # perdes el 25% del puntaje acumulado
+        p["puntaje"] -= p["puntaje"] * 0.25
         b["resultado"] = [("RESPUESTA INCORRECTA JAJAJAJA!", ui.ROJO_MAL),
                           (f"{nombre_jefe} se rie de vos...", ui.ROJO_MAL),
                           ("Acabas de perder el 25% del puntaje sumado", ui.AMARILLO),
@@ -70,8 +68,8 @@ def resolver_boss(opcion_elegida):
         ui.sonar("incorrecto")
 
 
+# clickeas una opcion para responder; con el resultado en pantalla, otro click te devuelve al juego
 def eventos_boss(evento):
-    # con el resultado en pantalla, un click vuelve al juego
     b = ESTADO["boss"]
     if b["resultado"] is not None:
         if evento.type == pygame.MOUSEBUTTONDOWN and evento.button == 1:
@@ -84,6 +82,7 @@ def eventos_boss(evento):
             return
 
 
+# dibuja al jefe con su arte ascii a la izquierda y la pregunta con sus opciones a la derecha
 def dibujar_boss():
     ui.dibujar_fondo(pantalla, "juego")
     b = ESTADO["boss"]
@@ -98,7 +97,6 @@ def dibujar_boss():
     ui.dibujar_parrafo(pantalla, b["pregunta"]["enunciado"].replace("**", ""), "texto",
                        ui.BLANCO, ui.ANCHO // 2, 170, 1000, centrado=True)
 
-    # la cara ASCII del jefe a la izquierda y las opciones a la derecha
     y = 280
     for linea in arte_jefe(jefe_dict):
         ui.dibujar_texto(pantalla, linea, "mono", color_jefe, 110, y)

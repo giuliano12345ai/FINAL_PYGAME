@@ -1,7 +1,4 @@
-# main_pygame.py
-# BUCLE PRINCIPAL de la version grafica (Sprint 5 - Pygame). Se abre con main.py
-# Junta todas las pantallas en MANEJADORES: cada una tiene su funcion de
-# eventos y su funcion de dibujo.
+# el archivo principal: junta todas las pantallas y corre el bucle del juego
 
 import pygame
 import nucleo
@@ -16,6 +13,7 @@ import pantalla_juego
 import pantalla_boss
 import pantalla_resultados
 
+# que par de funciones (eventos, dibujo) atiende cada pantalla
 MANEJADORES = {
     "login": (pantalla_login.eventos_login, pantalla_login.dibujar_login),
     "contra": (pantalla_login.eventos_contra, pantalla_login.dibujar_contra),
@@ -29,8 +27,8 @@ MANEJADORES = {
 }
 
 
+# el bucle principal: agarra los eventos, actualiza la partida y dibuja, 60 veces por segundo
 def main():
-    # bucle principal: eventos -> actualizar -> dibujar, 60 veces por segundo
     pantalla_login.ir_a_login()
     while True:
         manejar_eventos, _ = MANEJADORES[ESTADO["pantalla"]]
@@ -38,7 +36,6 @@ def main():
             if evento.type == pygame.QUIT:
                 cerrar_juego()
             manejar_eventos(evento)
-            # por si la pantalla cambio en medio de los eventos
             manejar_eventos, _ = MANEJADORES[ESTADO["pantalla"]]
 
         if ESTADO["pantalla"] == "juego":

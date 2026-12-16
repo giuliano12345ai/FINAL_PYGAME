@@ -1,6 +1,4 @@
-# pantalla_ajustes.py
-# AJUSTES DE ACCESIBILIDAD (Sprint 6).
-# La adaptacion para TDAH se guarda en configuracion.json y se aplica al instante.
+# la pantalla de ajustes de accesibilidad (el modo tdah)
 
 import pygame
 import nucleo
@@ -8,8 +6,8 @@ import interfaz_pygame as ui
 from nucleo import pantalla, ESTADO, IR_A, ACC
 
 
+# prepara la pantalla de ajustes con el boton del modo tdah
 def ir_a_ajustes():
-    # arma el boton que prende y apaga el modo TDAH
     ESTADO["pantalla"] = "ajustes"
     ESTADO["ajustes"] = {
         "boton_tdah": ui.crear_boton(870, 300, 330, 62, ""),
@@ -17,8 +15,8 @@ def ir_a_ajustes():
     }
 
 
+# el boton prende o apaga el modo tdah y lo deja guardado en el json
 def eventos_ajustes(evento):
-    # el boton invierte el modo y lo deja guardado en el json
     aj = ESTADO["ajustes"]
     if ui.boton_apretado(aj["boton_tdah"], evento):
         ACC["tdah"] = not ACC["tdah"]
@@ -29,6 +27,7 @@ def eventos_ajustes(evento):
         IR_A["menu"]()
 
 
+# dibuja los ajustes, el boton cambia de texto y color segun este activado o no
 def dibujar_ajustes():
     ui.dibujar_fondo(pantalla, "menu")
     aj = ESTADO["ajustes"]
@@ -39,7 +38,6 @@ def dibujar_ajustes():
     ui.dibujar_texto(pantalla, "Preguntas de 15 segundos, pausas cada 4 preguntas,", "chica", ui.GRIS_CLARO, 140, 345)
     ui.dibujar_texto(pantalla, "feedback inmediato y mensajes motivadores.", "chica", ui.GRIS_CLARO, 140, 370)
 
-    # el texto y color del boton sale del estado actual de la configuracion
     aj["boton_tdah"]["texto"] = "ACTIVADO" if ACC["tdah"] else "DESACTIVADO"
     aj["boton_tdah"]["color"] = (46, 160, 67) if ACC["tdah"] else (75, 85, 90)
 
