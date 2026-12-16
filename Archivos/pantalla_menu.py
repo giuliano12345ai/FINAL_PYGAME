@@ -10,6 +10,7 @@ OPCIONES_MENU = ("COMENZAR JUEGO", "ESTADISTICAS", "AJUSTES", "SALIR")
 
 
 def ir_a_menu():
+    # arma los 4 botones del menu, uno abajo del otro
     ESTADO["pantalla"] = "menu"
     botones = []
     y = 280
@@ -29,6 +30,7 @@ def eventos_menu(evento):
 
 
 def dibujar_menu():
+    # titulo, quien esta jugando y los botones
     ui.dibujar_fondo(pantalla, "menu")
     ui.dibujar_texto(pantalla, "DESAFIO MENTAL", "titulo", ui.ROJO_TITULO, ui.ANCHO // 2, 120, centrado=True)
     ui.dibujar_texto(pantalla, f"Jugando como: {ESTADO['jugador']}", "chica", ui.GRIS_CLARO,

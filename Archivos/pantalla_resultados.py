@@ -25,6 +25,7 @@ def mensaje_final(puntaje):
 
 
 def ir_a_resultados():
+    # calcula los numeros finales y guarda las estadisticas en el json
     p = ESTADO["partida"]
     tiempo = time.time() - p["inicio"]
     total = len(p["preguntas"])
@@ -57,6 +58,7 @@ def eventos_resultados(evento):
 
 
 def dibujar_resultados():
+    # muestra el resumen de la partida, una fila por dato
     ui.dibujar_fondo(pantalla, "menu")
     r = ESTADO["resultados"]
     ui.dibujar_texto(pantalla, "TUS RESULTADOS", "titulo", ui.AMARILLO, ui.ANCHO // 2, 100, centrado=True)

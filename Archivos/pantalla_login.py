@@ -11,6 +11,7 @@ from inicio_sesion import contraseña_tachada
 # --------------------------- LOGIN ---------------------------
 
 def ir_a_login():
+    # arma la tabla de usuarios leyendo el json
     ESTADO["pantalla"] = "login"
     ESTADO["login"] = {
         "datos": leer_usuarios(),
@@ -21,6 +22,7 @@ def ir_a_login():
 
 
 def eventos_login(evento):
+    # click en una fila = elegir ese usuario, click en SALIR = cerrar el juego
     lg = ESTADO["login"]
     if ui.boton_apretado(lg["boton_salir"], evento):
         cerrar_juego()
@@ -35,6 +37,7 @@ def eventos_login(evento):
 
 
 def dibujar_login():
+    # dibuja la tabla con los datos de cada usuario
     ui.dibujar_fondo(pantalla, "menu")
     lg = ESTADO["login"]
     ui.dibujar_texto(pantalla, "DESAFIO MENTAL", "titulo", ui.ROJO_TITULO, ui.ANCHO // 2, 70, centrado=True)
@@ -70,6 +73,7 @@ def dibujar_login():
 # --------------------------- CONTRASEÑA ---------------------------
 
 def ir_a_contra(usuario):
+    # pantalla para escribir la contraseña del usuario elegido
     ESTADO["pantalla"] = "contra"
     ESTADO["contra"] = {
         "usuario": usuario,
@@ -83,6 +87,7 @@ def ir_a_contra(usuario):
 
 
 def probar_contra():
+    # compara lo escrito con la contraseña del json, hay 3 intentos
     ct = ESTADO["contra"]
     if ct["entrada"]["texto"] == ct["usuario"]["contra"]:
         ESTADO["jugador"] = ct["usuario"]["nombre"]
@@ -100,6 +105,7 @@ def probar_contra():
 
 
 def eventos_contra(evento):
+    # enter o el boton ENTRAR prueban la contraseña, ESC vuelve al login
     ct = ESTADO["contra"]
     if ui.manejar_entrada(ct["entrada"], evento):
         probar_contra()
@@ -113,6 +119,7 @@ def eventos_contra(evento):
 
 
 def dibujar_contra():
+    # muestra la pista de la contraseña y la caja para escribirla
     ui.dibujar_fondo(pantalla, "menu")
     ct = ESTADO["contra"]
     ui.dibujar_texto(pantalla, "INICIAR SESION", "titulo", ui.BLANCO, ui.ANCHO // 2, 120, centrado=True)

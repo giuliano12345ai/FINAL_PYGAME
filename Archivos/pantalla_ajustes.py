@@ -9,6 +9,7 @@ from nucleo import pantalla, ESTADO, IR_A, ACC
 
 
 def ir_a_ajustes():
+    # arma el boton que prende y apaga el modo TDAH
     ESTADO["pantalla"] = "ajustes"
     ESTADO["ajustes"] = {
         "boton_tdah": ui.crear_boton(870, 300, 330, 62, ""),
@@ -17,6 +18,7 @@ def ir_a_ajustes():
 
 
 def eventos_ajustes(evento):
+    # el boton invierte el modo y lo deja guardado en el json
     aj = ESTADO["ajustes"]
     if ui.boton_apretado(aj["boton_tdah"], evento):
         ACC["tdah"] = not ACC["tdah"]

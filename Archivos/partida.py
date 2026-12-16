@@ -20,6 +20,7 @@ MENSAJES_ANIMO = ("¡La proxima la sacas!", "¡Vamos que se puede!")
 
 
 def ir_a_juego():
+    # arma una partida nueva: mezcla las preguntas y resetea todo
     tematica_csv = matchear_tematica(ESTADO["tematica"])
     random.shuffle(tematica_csv)     # igual que en consola
     ESTADO["pantalla"] = "juego"
@@ -42,11 +43,13 @@ def ir_a_juego():
 
 
 def pregunta_actual():
+    # la pregunta que toca segun el indice
     p = ESTADO["partida"]
     return p["preguntas"][p["indice"]]
 
 
 def armar_botones_opciones():
+    # un boton por opcion; en experto no hay botones, se escribe
     p = ESTADO["partida"]
     p["botones_opciones"] = []
     if ESTADO["dificultad"] == "Experto":
@@ -131,6 +134,7 @@ def responder(eleccion):
 
 
 def avanzar_pregunta():
+    # pasa a la siguiente pregunta, o a resultados si ya no quedan
     p = ESTADO["partida"]
     p["feedback"] = None
     p["indice"] += 1
@@ -168,6 +172,7 @@ def procesar_feedback():
 
 
 def actualizar_juego():
+    # corre en cada vuelta del bucle: cierra el feedback o corta por tiempo
     p = ESTADO["partida"]
     if p["feedback"] is not None:
         procesar_feedback()

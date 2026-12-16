@@ -33,6 +33,7 @@ FONDOS = {}
 # --------------------------------------------------------------------------
 
 def iniciar_ventana():
+    # crea la ventana y deja cargado todo: fuentes, fondos y sonidos
     try:
         pygame.mixer.pre_init(22050, -16, 1, 512)
     except pygame.error:
@@ -62,6 +63,7 @@ def cargar_fondos():
 
 
 def dibujar_fondo(pantalla, nombre):
+    # dibuja la imagen de fondo, o el color liso si no habia imagen
     if FONDOS.get(nombre) is not None:
         pantalla.blit(FONDOS[nombre], (0, 0))
     else:
@@ -69,6 +71,7 @@ def dibujar_fondo(pantalla, nombre):
 
 
 def cargar_fuentes():
+    # fuentes del sistema en los tamaños que usa el juego
     FUENTES["titulo"] = pygame.font.SysFont("impact", 70)
     FUENTES["subtitulo"] = pygame.font.SysFont("impact", 46)
     FUENTES["boton"] = pygame.font.SysFont("impact", 32)
@@ -91,6 +94,7 @@ def _crear_tono(frecuencia, duracion):
 
 
 def cargar_sonidos():
+    # arma los sonidos del juego como tonos simples
     try:
         if pygame.mixer.get_init() is None:
             return
@@ -104,6 +108,7 @@ def cargar_sonidos():
 
 
 def sonar(nombre):
+    # reproduce un sonido si esta cargado
     if nombre in SONIDOS:
         SONIDOS[nombre].play()
 
@@ -125,6 +130,7 @@ def quitar_emojis(texto):
 # --------------------------------------------------------------------------
 
 def dibujar_texto(pantalla, texto, fuente, color, x, y, centrado=False):
+    # renderiza el texto y lo dibuja donde se pida (centrado opcional)
     render = FUENTES[fuente].render(texto, True, color)
     rect = render.get_rect()
     if centrado:
@@ -151,6 +157,7 @@ def partir_texto(texto, fuente, ancho_max):
 
 
 def dibujar_parrafo(pantalla, texto, fuente, color, x, y, ancho_max, centrado=False):
+    # dibuja un texto largo partido en varias lineas
     alto_linea = FUENTES[fuente].get_height() + 8
     for i, linea in enumerate(partir_texto(texto, fuente, ancho_max)):
         dibujar_texto(pantalla, linea, fuente, color, x, y + i * alto_linea, centrado=centrado)
@@ -161,6 +168,7 @@ def dibujar_parrafo(pantalla, texto, fuente, color, x, y, ancho_max, centrado=Fa
 # --------------------------------------------------------------------------
 
 def crear_boton(x, y, ancho, alto, texto, color=(26, 122, 120)):
+    # el boton es un diccionario simple con su rect, texto y color
     return {"rect": pygame.Rect(x, y, ancho, alto), "texto": texto, "color": color}
 
 
@@ -184,6 +192,7 @@ def boton_apretado(boton, evento):
 
 
 def crear_entrada(x, y, ancho, alto, oculta=False):
+    # caja de texto; oculta = se muestra con asteriscos (contraseñas)
     return {"rect": pygame.Rect(x, y, ancho, alto), "texto": "", "activa": False, "oculta": oculta}
 
 
@@ -203,6 +212,7 @@ def manejar_entrada(entrada, evento):
 
 
 def dibujar_caja_entrada(pantalla, entrada):
+    # la caja se pinta con borde amarillo cuando esta activa
     rect = entrada["rect"]
     pygame.draw.rect(pantalla, (18, 24, 22), rect, border_radius=8)
     color_borde = AMARILLO if entrada["activa"] else (90, 100, 95)

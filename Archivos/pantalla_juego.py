@@ -12,6 +12,7 @@ from boss import extraer_boost
 
 
 def eventos_juego(evento):
+    # se responde con click en un boton o con las teclas a, b, c, d
     p = ESTADO["partida"]
     fb = p["feedback"]
     if fb is not None:
@@ -40,6 +41,7 @@ def eventos_juego(evento):
 
 
 def dibujar_hud_juego():
+    # parte de arriba: tematica, numero de pregunta, puntaje, racha y el timer
     p = ESTADO["partida"]
     ui.dibujar_texto(pantalla, f"{ESTADO['tematica']}  |  {ESTADO['dificultad']}", "chica", ui.GRIS_CLARO, 30, 20)
     ui.dibujar_texto(pantalla, f"Pregunta {p['indice'] + 1}/{len(p['preguntas'])}", "texto", ui.BLANCO, 30, 55)
@@ -63,6 +65,7 @@ def dibujar_hud_juego():
 
 
 def dibujar_juego():
+    # pantalla de la pregunta: enunciado + opciones (o caja de texto en experto)
     ui.dibujar_fondo(pantalla, "juego")
     p = ESTADO["partida"]
     dibujar_hud_juego()

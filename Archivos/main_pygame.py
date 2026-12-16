@@ -30,6 +30,7 @@ MANEJADORES = {
 
 
 def main():
+    # bucle principal: eventos -> actualizar -> dibujar, 60 veces por segundo
     pantalla_login.ir_a_login()
     while True:
         manejar_eventos, _ = MANEJADORES[ESTADO["pantalla"]]

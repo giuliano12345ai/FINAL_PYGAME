@@ -9,6 +9,7 @@ from nucleo import pantalla, ESTADO, IR_A
 
 
 def ir_a_seleccion(titulo, opciones, al_elegir, al_volver):
+    # arma una pantalla con un boton por opcion
     ESTADO["pantalla"] = "seleccion"
     botones = []
     y = 260
@@ -26,6 +27,7 @@ def ir_a_tematica():
 
 
 def elegir_tematica(opcion):
+    # guarda la tematica y pasa a elegir dificultad
     ESTADO["tematica"] = opcion
     ir_a_dificultad()
 
@@ -36,11 +38,13 @@ def ir_a_dificultad():
 
 
 def elegir_dificultad(opcion):
+    # guarda la dificultad y arranca la partida
     ESTADO["dificultad"] = opcion
     IR_A["juego"]()
 
 
 def eventos_seleccion(evento):
+    # al clickear una opcion se llama a la funcion que corresponda
     sel = ESTADO["seleccion"]
     for i, boton in enumerate(sel["botones"]):
         if ui.boton_apretado(boton, evento):

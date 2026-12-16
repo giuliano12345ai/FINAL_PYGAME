@@ -30,6 +30,7 @@ ACC.setdefault("tdah", False)
 
 
 def guardar_configuracion():
+    # escribe la configuracion actual al json
     with open("Archivos/configuracion.json", "w", encoding="utf-8") as archivo:
         json.dump(CONFIG, archivo, indent=2, ensure_ascii=False)
 
@@ -45,11 +46,13 @@ def duracion_feedback():
 
 
 def leer_usuarios():
+    # lee el json de usuarios, el mismo archivo que usa la consola
     with open(ruta_archivo, "r") as archivo:
         return json.load(archivo)
 
 
 def cerrar_juego():
+    # cierra pygame y termina el programa
     pygame.quit()
     sys.exit()
 

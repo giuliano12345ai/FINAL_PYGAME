@@ -13,6 +13,7 @@ from boss import matchear_boss, extraer_boost
 
 
 def clave_del_jefe(jefe_dict):
+    # busca que clave tiene este jefe dentro del diccionario de jefes
     for clave in enunciados_boss:
         if enunciados_boss[clave] is jefe_dict:
             return clave
@@ -20,11 +21,13 @@ def clave_del_jefe(jefe_dict):
 
 
 def arte_jefe(jefe_dict):
+    # pasa el dibujo ascii del jefe a lineas limpias, sin codigos de color
     lineas = ui.quitar_ansi(jefe_dict["dibujo"]).split("\n")
     return [linea.rstrip() for linea in lineas if linea.strip() not in ("", '"')]
 
 
 def ir_a_boss():
+    # elige el jefe y arma su pregunta con los botones
     jefe_dict = matchear_boss(enunciados_boss)     # funcion original de boss.py
     pregunta = random.choice(jefe_dict["preguntas"])
     botones = []
@@ -45,6 +48,7 @@ def ir_a_boss():
 
 
 def resolver_boss(opcion_elegida):
+    # si acertas te queda el boost activo, si no perdes el 25% del puntaje
     b = ESTADO["boss"]
     p = ESTADO["partida"]
     nombre_jefe = ui.quitar_emojis(b["dict"]["nombre"])
@@ -67,6 +71,7 @@ def resolver_boss(opcion_elegida):
 
 
 def eventos_boss(evento):
+    # con el resultado en pantalla, un click vuelve al juego
     b = ESTADO["boss"]
     if b["resultado"] is not None:
         if evento.type == pygame.MOUSEBUTTONDOWN and evento.button == 1:

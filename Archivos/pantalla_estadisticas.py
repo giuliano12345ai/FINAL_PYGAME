@@ -8,6 +8,7 @@ from nucleo import pantalla, ESTADO, IR_A, leer_usuarios
 
 
 def ir_a_estadisticas():
+    # busca al jugador logueado dentro del json de usuarios
     datos = leer_usuarios()
     usuario = None
     for clave in datos:
@@ -28,6 +29,7 @@ def eventos_estadisticas(evento):
 
 
 def dibujar_estadisticas():
+    # muestra todas las stats guardadas del jugador, una por fila
     ui.dibujar_fondo(pantalla, "menu")
     st = ESTADO["estadisticas"]
     usuario = st["usuario"]
