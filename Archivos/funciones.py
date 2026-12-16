@@ -6,7 +6,6 @@ from boss import empezar_boss, retornar_puntaje
 from datos import preguntas_cultura_general,preguntas_frases_deportivas,preguntas_frases_populares
 import random
 from funciones_basicas import loading_quieto,crear_loading
-from minijuego import *
 
 def abrir_menu(nombre):
 
@@ -17,8 +16,7 @@ def abrir_menu(nombre):
 1 - Comenzar Juego.
 2 - Guia.
 3 - Estadisticas.
-4 - Mini Juego.
-5 - Salir.""")
+4 - Salir.""")
        
         respuesta = input(Fore.LIGHTGREEN_EX + "Elegi una opcion: " + Style.RESET_ALL)
 
@@ -30,8 +28,6 @@ def abrir_menu(nombre):
             case "3":
                 abrir_ajustes(nombre)
             case "4":
-                juego_memoria()
-            case "5":
                 break
             case _:
                 print("Elegi una opcion valida")
